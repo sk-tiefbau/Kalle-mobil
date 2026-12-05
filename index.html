@@ -23,8 +23,27 @@
     .gps-bar { margin-top: 8px; font-size: 12px; background: rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 6px; display: flex; justify-content: space-between; }
     .container { padding: 12px; max-width: 600px; margin: 0 auto; }
     .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-    label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px; text-transform: uppercase; }
     select.proj-sel, textarea, input[type="time"], input[type="date"], input[type="text"] { width: 100%; padding: 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; background: #fff; }
+
+    /* HEUTIGE BAUSTELLEN-KARTE (2 ZEILEN, KOMPAKT) */
+    .einsatz-card {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-left: 6px solid #1A365D;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .einsatz-card.selected {
+      background: #dbeafe;
+      border-color: #1A365D;
+    }
+    .einsatz-z1 { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 800; color: #1A365D; margin-bottom: 4px; gap: 6px; }
+    .einsatz-z2 { font-size: 14px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .einsatz-hint { margin-top: 6px; font-size: 12px; font-weight: 800; color: #2563eb; display: flex; justify-content: space-between; align-items: center; }
+
     .kat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     .kat-btn { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 12px 8px; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; }
     .kat-btn.active { border-color: #1A365D; background: #dbeafe; color: #1A365D; }
@@ -62,21 +81,7 @@
     .mic-status { font-size: 13px; font-weight: 700; text-align: center; margin-top: 8px; color: #4f46e5; min-height: 18px; }
     .login-box { max-width: 420px; margin: 40px auto; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); text-align: center; }
 
-    /* KOMPAKTE 2-ZEILEN-KARTEN FÜR ARBEITSBERICHTE (DAMIT DAS DISPLAY NICHT VOLL LÄUFT) */
-    .bericht-card {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-left: 5px solid #1A365D;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
-    .bericht-card:active { background: #dbeafe; }
-    .bericht-z1 { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #1A365D; margin-bottom: 3px; }
-    .bericht-z2 { font-size: 14px; font-weight: 600; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* VOLLBILD-ANSICHT FÜR ARBEITSBERICHT + VORLESEFUNKTION */
+    /* VOLLBILD-POLIER-ANSICHT + VORLESEFUNKTION */
     .fullscreen-overlay {
       display: none;
       position: fixed;
@@ -103,6 +108,7 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
     .fs-speak {
       width: 100%;
@@ -128,7 +134,28 @@
       font-size: 18px;
       line-height: 1.55;
       color: #0f172a;
+    }
+    .fs-text-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
       white-space: pre-wrap;
+      margin-bottom: 14px;
+    }
+    .fs-skizze {
+      width: 100%;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+    .fs-action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      padding-bottom: 20px;
     }
     @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.65; } 100% { opacity: 1; } }
   </style>
@@ -148,7 +175,7 @@
   </div>
   <div class="gps-bar">
     <span id="gpsText">📍 GPS wird ermittelt...</span>
-    <span id="calText">📅 Lade Plan...</span>
+    <span id="calText">📅 Lade Auftrag...</span>
   </div>
 </div>
 
@@ -167,11 +194,19 @@
 <!-- HAUPT-APP -->
 <div id="appMain" style="display:none;">
 
-  <!-- TAB 1: BAUSTELLE MELDEN -->
+  <!-- TAB 1: HEUTIGER ARBEITSAUFTRAG & MELDEN -->
   <div id="tab-melden" class="container tab-pane active">
+
+    <!-- KOMPAKTE HEUTIGE BAUSTELLEN-KARTE (MAX. 1-2 KARTEN VON HEUTE) -->
     <div class="card">
-      <label>Aktuelle Baustelle / Projekt</label>
-      <select id="projektSelect" class="proj-sel" onchange="ladeProjektDateien()"></select>
+      <label>📋 Dein Arbeitsauftrag für heute (Antippen für Vollbild & Vorlesen)</label>
+      <div id="heuteKartenBox">Wird geladen...</div>
+
+      <!-- AUSWEICH-DROPDOWN NUR FALLS HEUTE KEIN TERMIN IM KALENDER STEHT -->
+      <div id="ausweichProjektBox" style="display:none; margin-top:8px;">
+        <label>Baustelle wählen</label>
+        <select id="projektSelect" class="proj-sel" onchange="wechsleProjektManuell()"></select>
+      </div>
     </div>
 
     <div class="card">
@@ -225,14 +260,10 @@
     </div>
   </div>
 
-  <!-- TAB 2: PLÄNE, ARBEITSBERICHTE & FOTOS (KOMPAKTE 2-ZEILEN-KARTEN) -->
+  <!-- TAB 2: PLÄNE & FOTOS DER HEUTIGEN BAUSTELLE -->
   <div id="tab-dateien" class="container tab-pane">
     <div class="card">
-      <label>📋 Arbeitsberichte & Anweisungen (Antippen für Vollbild & Vorlesen)</label>
-      <div id="berichteKartenListe">Wird geladen...</div>
-    </div>
-    <div class="card">
-      <label>📐 Pläne der ausgewählten Baustelle</label>
+      <label>📐 Pläne & Skizzen der Baustelle</label>
       <div id="plaeneListe">Wird geladen...</div>
     </div>
     <div class="card">
@@ -294,25 +325,37 @@
 
   <!-- UNTERE NAVIGATIONSLEISTE -->
   <div class="nav-bar">
-    <button class="nav-item active" id="nav-melden" onclick="zeigeTab('melden', this)"><span class="ico">🎙️</span>Melden</button>
-    <button class="nav-item" id="nav-dateien" onclick="zeigeTab('dateien', this)"><span class="ico">📐</span>Pläne & Berichte</button>
+    <button class="nav-item active" id="nav-melden" onclick="zeigeTab('melden', this)"><span class="ico">🎙️</span>Auftrag</button>
+    <button class="nav-item" id="nav-dateien" onclick="zeigeTab('dateien', this)"><span class="ico">📐</span>Pläne & Fotos</button>
     <button class="nav-item" id="nav-tickets" onclick="zeigeTab('tickets', this)"><span class="ico">📋</span>Tickets (<span id="ticCount">0</span>)</button>
     <button class="nav-item" id="nav-abwesenheit" onclick="zeigeTab('abwesenheit', this)"><span class="ico">🏖️</span>Urlaub/Krank</button>
   </div>
 </div>
 
-<!-- VOLLBILD-OVERLAY FÜR ARBEITSBERICHT + VORLESEFUNKTION -->
+<!-- VOLLBILD-POLIER-ANSICHT + VORLESEFUNKTION + SKIZZE -->
 <div id="berichtOverlay" class="fullscreen-overlay">
   <div class="fs-header">
     <div>
-      <div id="fsDatum" style="font-size:12px; color:#cbd5e1; font-weight:700;"></div>
-      <div id="fsTitel" style="font-size:17px; font-weight:800;">Arbeitsbericht</div>
+      <div id="fsZeitOrt" style="font-size:12px; color:#cbd5e1; font-weight:700;"></div>
+      <div id="fsTitel" style="font-size:17px; font-weight:800;">Arbeitsauftrag</div>
     </div>
     <button type="button" class="fs-close" onclick="schliesseBerichtVollbild()">✕ Schließen</button>
   </div>
   <div class="fs-body">
-    <button type="button" id="fsSpeakBtn" class="fs-speak" onclick="toggleBerichtVorlesen()">🔊 Bericht vorlesen</button>
-    <div id="fsInhalt"></div>
+    <button type="button" id="fsSpeakBtn" class="fs-speak" onclick="toggleBerichtVorlesen()">🔊 Arbeitsauftrag vorlesen</button>
+
+    <div id="fsTextBox" class="fs-text-box"></div>
+
+    <div id="fsSkizzeWrap" style="display:none;">
+      <label>📐 Skizze / So muss es aussehen:</label>
+      <img id="fsSkizzeImg" class="fs-skizze" alt="Baustellenskizze">
+      <div id="fsPlanLinkBox"></div>
+    </div>
+
+    <div class="fs-action-bar">
+      <button type="button" class="big-btn btn-foto" onclick="schnellAktionAusVollbild('Beweissicherung')">📷 Foto machen</button>
+      <button type="button" class="big-btn btn-mic" style="background:#d97706;" onclick="schnellAktionAusVollbild('Materialbestellung')">🚛 Material fehlt</button>
+    </div>
   </div>
 </div>
 
@@ -334,12 +377,14 @@
   var aktAbwArt = "Krankmeldung";
   var aktDauer = "1,0 Std.";
   var aktEmpf = "Madeleine / Büro";
+  var aktProjektId = "";
+  var aktProjektName = "Bauhof / Allgemein";
   var gpsCoords = "";
   var fotoData = { base64: "", mime: "" };
   var abwFotoData = { base64: "", mime: "" };
   var mediaRecorder = null;
   var audioChunks = [];
-  var geladeneBerichte = [];
+  var heutigeEinsaetze = [];
   var aktuellerVorleseText = "";
 
   if ("serviceWorker" in navigator) {
@@ -418,89 +463,106 @@
 
   function ladeDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
+      // Ausweich-Dropdown befüllen (nur sichtbar, falls heute kein Kalendereintrag existiert)
       var sel = document.getElementById("projektSelect");
       sel.innerHTML = '<option value="">-- Bauhof / Allgemein --</option>';
-      var trefferId = "";
-      var kalOrt = (res.kalenderBaustelle || "").toLowerCase();
-
       (res.projekte || []).forEach(function(p) {
         var opt = document.createElement("option");
         opt.value = p.id;
         opt.text = p.name;
         sel.appendChild(opt);
-        if (!trefferId && kalOrt && kalOrt.indexOf(p.name.toLowerCase().substring(0, 10)) !== -1) {
-          trefferId = p.id;
-        }
       });
 
-      if (trefferId) sel.value = trefferId;
-      document.getElementById("calText").innerText = res.kalenderBaustelle ? ("📅 " + res.kalenderBaustelle.substring(0, 24)) : "📅 Kein Termin";
+      heutigeEinsaetze = res.heutigeEinsaetze || [];
+      var kartenBox = document.getElementById("heuteKartenBox");
+      var ausweichBox = document.getElementById("ausweichProjektBox");
 
-      // Kompakte 2-Zeilen-Karten für Arbeitsberichte & Tagesaufgaben aufbauen (max. 3 sichtbar)
+      if (heutigeEinsaetze.length > 0) {
+        ausweichBox.style.display = "none";
+        var html = "";
+        heutigeEinsaetze.forEach(function(e, idx) {
+          var ersteZeileText = e.beschreibung.split("\n")[0] || e.beschreibung;
+          html += '<div class="einsatz-card ' + (idx === 0 ? 'selected' : '') + '" id="einsatzCard_' + idx + '" onclick="waehleUndOeffneEinsatz(' + idx + ')">' +
+                  '<div class="einsatz-z1"><span>🏗️ ' + e.titel + '</span><span>' + e.zeit + '</span></div>' +
+                  '<div class="einsatz-z2">' + ersteZeileText + '</div>' +
+                  '<div class="einsatz-hint"><span>👆 Antippen für ganzen Plan & Vorlesen</span><span>Vollbild ▸</span></div>' +
+                  '</div>';
+        });
+        kartenBox.innerHTML = html;
+
+        // Erste Baustelle von heute direkt als Ziel setzen
+        setzeAktivesProjekt(heutigeEinsaetze[0].projektId, heutigeEinsaetze[0].projektName);
+        document.getElementById("calText").innerText = "📅 " + heutigeEinsaetze[0].titel.substring(0, 22);
+      } else {
+        kartenBox.innerHTML = '<div style="padding:10px; background:#f8fafc; border-radius:8px; font-size:14px; color:#475569;">Heute steht noch kein fester Einsatz im Kalender. Bitte wähle unten kurz deine Baustelle aus:</div>';
+        ausweichBox.style.display = "block";
+        document.getElementById("calText").innerText = "📅 Freier Einsatz";
+      }
+
+      // Offene Tickets laden
       var tList = res.tickets || [];
       document.getElementById("ticCount").innerText = tList.length;
-
-      geladeneBerichte = [];
-      if (res.kalenderBaustelle) {
-        geladeneBerichte.push({
-          projekt: "Tagesplan Heute",
-          datum: new Date().toLocaleDateString("de-DE"),
-          kurz: res.kalenderBaustelle,
-          volltext: "Heutiger Einsatzplan für " + aktuellerMitarbeiter + ":\n\n" + res.kalenderBaustelle
-        });
-      }
-      tList.forEach(function(t) {
-        geladeneBerichte.push({
-          projekt: t.projekt || "Baustelle",
-          datum: t.datum || "",
-          kurz: t.aufgabe || "",
-          volltext: "Baustelle: " + (t.projekt || "Allgemein") + "\nDatum: " + (t.datum || "") + "\nKategorie: " + (t.kategorie || "Arbeitsbericht") + "\n\nArbeitsbericht / Aufgabe:\n" + (t.aufgabe || "")
-        });
-      });
-
-      renderBerichteKarten(false);
-
       var tHtml = tList.length === 0 ? "<p>Keine offenen Tickets.</p>" : "";
       tList.forEach(function(t) {
         tHtml += '<div class="list-item"><div><span class="badge">' + t.projekt + '</span><br><strong>' + t.aufgabe + '</strong><br><small>' + t.datum + ' · ' + t.zustaendig + '</small></div>' +
                  '<button onclick="hakeTicketAb(' + t.row + ')" style="background:#16a34a;color:#fff;border:none;border-radius:8px;padding:8px 10px;font-weight:700;">✓</button></div>';
       });
       document.getElementById("ticketsListe").innerHTML = tHtml;
-      ladeProjektDateien();
     }).catch(function() {
       document.getElementById("calText").innerText = "⚠️ Verbindungsfehler";
     });
   }
 
-  // ZEIGT MAX. 3 KOMPAKTE 2-ZEILEN-KARTEN AN, DAMIT DAS DISPLAY NICHT ÜBERLÄUFT
-  function renderBerichteKarten(alleZeigen) {
-    var box = document.getElementById("berichteKartenListe");
-    if (!geladeneBerichte.length) {
-      box.innerHTML = "<p style='color:#64748b;font-size:14px;'>Aktuell keine Arbeitsberichte hinterlegt.</p>";
-      return;
-    }
-    var limit = alleZeigen ? geladeneBerichte.length : Math.min(3, geladeneBerichte.length);
-    var html = "";
-    for (var i = 0; i < limit; i++) {
-      var b = geladeneBerichte[i];
-      html += '<div class="bericht-card" onclick="oeffneBerichtVollbild(' + i + ')">' +
-              '<div class="bericht-z1"><span>🏗️ ' + b.projekt + '</span><span>' + b.datum + ' ▸</span></div>' +
-              '<div class="bericht-z2">' + b.kurz + '</div>' +
-              '</div>';
-    }
-    if (!alleZeigen && geladeneBerichte.length > 3) {
-      html += '<button type="button" onclick="renderBerichteKarten(true)" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;font-weight:700;color:#1A365D;">+ Alle ' + geladeneBerichte.length + ' Berichte anzeigen</button>';
-    }
-    box.innerHTML = html;
+  function setzeAktivesProjekt(pId, pName) {
+    aktProjektId = pId || "";
+    aktProjektName = pName || "Bauhof / Allgemein";
+    ladeProjektDateien();
   }
 
-  function oeffneBerichtVollbild(idx) {
-    var b = geladeneBerichte[idx];
-    if (!b) return;
-    document.getElementById("fsDatum").innerText = b.projekt + " · " + b.datum;
-    document.getElementById("fsTitel").innerText = "Arbeitsbericht";
-    document.getElementById("fsInhalt").innerText = b.volltext;
-    aktuellerVorleseText = b.volltext;
+  function wechsleProjektManuell() {
+    var sel = document.getElementById("projektSelect");
+    setzeAktivesProjekt(sel.value, sel.options[sel.selectedIndex].text);
+  }
+
+  function waehleUndOeffneEinsatz(idx) {
+    var e = heutigeEinsaetze[idx];
+    if (!e) return;
+
+    document.querySelectorAll(".einsatz-card").forEach(function(c) { c.classList.remove("selected"); });
+    var card = document.getElementById("einsatzCard_" + idx);
+    if (card) card.classList.add("selected");
+
+    setzeAktivesProjekt(e.projektId, e.projektName);
+
+    document.getElementById("fsZeitOrt").innerText = e.zeit + (e.ort ? (" · 📍 " + e.ort) : "");
+    document.getElementById("fsTitel").innerText = e.titel;
+
+    var vollText = "Hallo " + aktuellerMitarbeiter.split(" ")[0] + ", hier ist dein Arbeitsauftrag für heute:\n\n" +
+                   "Baustelle: " + e.titel + "\n" +
+                   (e.ort ? ("Ort: " + e.ort + "\n") : "") +
+                   "Zeit: " + e.zeit + "\n\n" +
+                   e.beschreibung;
+
+    document.getElementById("fsTextBox").innerText = vollText;
+    aktuellerVorleseText = vollText;
+
+    var skizzeWrap = document.getElementById("fsSkizzeWrap");
+    if (e.skizzeUrl || e.planUrl) {
+      skizzeWrap.style.display = "block";
+      var img = document.getElementById("fsSkizzeImg");
+      if (e.skizzeUrl) {
+        img.src = e.skizzeUrl;
+        img.style.display = "block";
+      } else {
+        img.style.display = "none";
+      }
+      document.getElementById("fsPlanLinkBox").innerHTML = e.planUrl
+        ? ('<a href="' + e.planUrl + '" target="_blank" style="display:inline-block;padding:10px 14px;background:#e0f2fe;color:#075985;border-radius:8px;font-weight:800;text-decoration:none;">📄 Bauplan im Detail öffnen</a>')
+        : "";
+    } else {
+      skizzeWrap.style.display = "none";
+    }
+
     stoppeVorlesen();
     document.getElementById("berichtOverlay").style.display = "flex";
   }
@@ -510,9 +572,20 @@
     document.getElementById("berichtOverlay").style.display = "none";
   }
 
+  function schnellAktionAusVollbild(kategorie) {
+    schliesseBerichtVollbild();
+    var btn = document.querySelector('.kat-btn[data-kat="' + kategorie + '"]');
+    if (btn) waehleKat(btn, kategorie);
+    if (kategorie === "Beweissicherung") {
+      document.getElementById("fotoInput").click();
+    } else {
+      document.getElementById("meldungText").focus();
+    }
+  }
+
   function toggleBerichtVorlesen() {
     if (!("speechSynthesis" in window)) {
-      alert("Vorlesefunktion wird von diesem Browser nicht unterstützt.");
+      alert("Die Vorlesefunktion wird auf diesem Gerät leider nicht unterstützt.");
       return;
     }
     var btn = document.getElementById("fsSpeakBtn");
@@ -522,14 +595,14 @@
     }
     var utter = new SpeechSynthesisUtterance(aktuellerVorleseText);
     utter.lang = "de-DE";
-    utter.rate = 0.98;
+    utter.rate = 0.96;
     utter.onend = function() {
       btn.classList.remove("speaking");
-      btn.innerText = "🔊 Bericht vorlesen";
+      btn.innerText = "🔊 Arbeitsauftrag vorlesen";
     };
     utter.onerror = function() {
       btn.classList.remove("speaking");
-      btn.innerText = "🔊 Bericht vorlesen";
+      btn.innerText = "🔊 Arbeitsauftrag vorlesen";
     };
     btn.classList.add("speaking");
     btn.innerText = "⏹️ Vorlesen stoppen";
@@ -543,19 +616,18 @@
     var btn = document.getElementById("fsSpeakBtn");
     if (btn) {
       btn.classList.remove("speaking");
-      btn.innerText = "🔊 Bericht vorlesen";
+      btn.innerText = "🔊 Arbeitsauftrag vorlesen";
     }
   }
 
   function ladeProjektDateien() {
-    var pId = document.getElementById("projektSelect").value;
-    if (!pId) {
-      document.getElementById("plaeneListe").innerHTML = "<p>Bitte im Tab „Melden“ zuerst eine Baustelle wählen.</p>";
+    if (!aktProjektId) {
+      document.getElementById("plaeneListe").innerHTML = "<p>Für diesen Einsatz ist noch kein Projektordner verknüpft.</p>";
       document.getElementById("fotosListe").innerHTML = "";
       return;
     }
-    callBackend("dateien", { projektId: pId }).then(function(res) {
-      var pHtml = (res.plaene && res.plaene.length) ? "" : "<p>Keine Pläne in 01_Pläne hinterlegt.</p>";
+    callBackend("dateien", { projektId: aktProjektId }).then(function(res) {
+      var pHtml = (res.plaene && res.plaene.length) ? "" : "<p>Keine Pläne hinterlegt.</p>";
       (res.plaene || []).forEach(function(f) {
         pHtml += '<div class="list-item"><a href="' + f.url + '" target="_blank">📄 ' + f.name + '</a><small>' + f.datum + '</small></div>';
       });
@@ -737,7 +809,6 @@
   function abschickenBaustelle() {
     var btn = document.getElementById("sendBtn");
     var msg = document.getElementById("statusMsg");
-    var sel = document.getElementById("projektSelect");
     var text = document.getElementById("meldungText").value.trim();
 
     if (!text && !fotoData.base64) {
@@ -757,8 +828,8 @@
     var payload = {
       mitarbeiter: aktuellerMitarbeiter,
       kategorie: aktKat,
-      projektId: sel.value,
-      projektName: sel.options[sel.selectedIndex].text,
+      projektId: aktProjektId,
+      projektName: aktProjektName,
       text: text,
       gps: gpsCoords,
       regieInfo: regieInfo,
