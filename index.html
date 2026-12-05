@@ -33,4 +33,805 @@
     .abw-btn.krank.active { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
     .abw-btn.urlaub.active { border-color: #0284c7; background: #e0f2fe; color: #075985; }
     .sub-box { display: none; border-radius: 10px; padding: 10px; margin-top: 10px; }
-    .regie-box { background:
+    .regie-box { background: #fffbeb; border: 1.5px solid #f59e0b; }
+    .ticket-box { background: #f8fafc; border: 1.5px solid #64748b; }
+    .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .dauer-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .dauer-btn { flex: 1; min-width: 55px; padding: 10px 4px; border: 1.5px solid #d97706; background: #fff; border-radius: 8px; font-weight: 700; font-size: 14px; }
+    .dauer-btn.active { background: #f59e0b; color: #fff; }
+    .empf-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .empf-btn { padding: 9px 4px; border: 1.5px solid #64748b; background: #fff; border-radius: 8px; font-weight: 700; font-size: 13px; }
+    .empf-btn.active { background: #1A365D; color: #fff; border-color: #1A365D; }
+    .action-row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 4px; }
+    .big-btn { border: none; border-radius: 12px; padding: 16px 10px; font-size: 16px; font-weight: 800; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-foto { background: #0284c7; }
+    .btn-mic { background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 3px 10px rgba(124,58,237,0.3); }
+    .btn-mic.rec { background: #dc2626; animation: pulse 1s infinite; }
+    .btn-send { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 12px; padding: 16px; font-size: 18px; font-weight: 800; margin-top: 12px; cursor: pointer; }
+    .btn-send:disabled { background: #94a3b8; }
+    .preview-img { max-width: 100%; max-height: 180px; border-radius: 8px; margin-top: 8px; display: none; }
+    .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 30; }
+    .nav-item { padding: 10px 2px; text-align: center; font-size: 11px; font-weight: 700; color: #64748b; border: none; background: none; line-height: 1.25; }
+    .nav-item span.ico { display: block; font-size: 17px; margin-bottom: 2px; }
+    .nav-item.active { color: #1A365D; border-top: 3px solid #1A365D; background: #f8fafc; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .list-item { padding: 10px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .list-item a { color: #0284c7; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; background: #fef08a; }
+    .mic-status { font-size: 13px; font-weight: 700; text-align: center; margin-top: 8px; color: #4f46e5; min-height: 18px; }
+    .login-box { max-width: 420px; margin: 40px auto; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); text-align: center; }
+
+    /* KOMPAKTE 2-ZEILEN-KARTEN FÜR ARBEITSBERICHTE (DAMIT DAS DISPLAY NICHT VOLL LÄUFT) */
+    .bericht-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid #1A365D;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .bericht-card:active { background: #dbeafe; }
+    .bericht-z1 { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #1A365D; margin-bottom: 3px; }
+    .bericht-z2 { font-size: 14px; font-weight: 600; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* VOLLBILD-ANSICHT FÜR ARBEITSBERICHT + VORLESEFUNKTION */
+    .fullscreen-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #ffffff;
+      z-index: 100;
+      flex-direction: column;
+    }
+    .fs-header {
+      background: #1A365D;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .fs-close {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .fs-speak {
+      width: 100%;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .fs-speak.speaking { background: #dc2626; }
+    .fs-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 18px;
+      line-height: 1.55;
+      color: #0f172a;
+      white-space: pre-wrap;
+    }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.65; } 100% { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <img src="./icon.png" style="height: 40px; width: 40px; object-fit: cover; border-radius: 8px; background: #fff;">
+      <div>
+        <h1>Kalle Mobil</h1>
+        <small>SK Erd- und Tiefbau GmbH</small>
+      </div>
+    </div>
+    <div id="userBadge" class="user-badge">👤 ...</div>
+  </div>
+  <div class="gps-bar">
+    <span id="gpsText">📍 GPS wird ermittelt...</span>
+    <span id="calText">📅 Lade Plan...</span>
+  </div>
+</div>
+
+<!-- EINMALIGER CODE-LOGIN -->
+<div id="loginScreen" class="container" style="display:none;">
+  <div class="login-box">
+    <img src="./icon.png" style="height: 76px; width: 76px; object-fit: cover; border-radius: 16px; margin-bottom: 10px;">
+    <h2 style="margin:6px 0;">Persönlicher Zugang</h2>
+    <p style="font-size:14px; color:#475569;">Bitte deinen persönlichen Mitarbeiter-Code eingeben (wird fest auf diesem Gerät gespeichert):</p>
+    <input type="text" id="codeInput" placeholder="Dein Code..." style="text-align:center; font-weight:700; margin-top:8px;">
+    <button type="button" class="btn-send" onclick="pruefeCodeEingabe()">🔓 App freischalten</button>
+    <div id="codeErr" style="color:#dc2626; font-weight:700; margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- HAUPT-APP -->
+<div id="appMain" style="display:none;">
+
+  <!-- TAB 1: BAUSTELLE MELDEN -->
+  <div id="tab-melden" class="container tab-pane active">
+    <div class="card">
+      <label>Aktuelle Baustelle / Projekt</label>
+      <select id="projektSelect" class="proj-sel" onchange="ladeProjektDateien()"></select>
+    </div>
+
+    <div class="card">
+      <label>Was möchtest du melden?</label>
+      <div class="kat-grid">
+        <div class="kat-btn active" data-kat="Tagesaufmaß" onclick="waehleKat(this, 'Tagesaufmaß')">📏 Tagesaufmaß</div>
+        <div class="kat-btn" data-kat="Regiestunden" onclick="waehleKat(this, 'Regiestunden')">⏱️ Regiestunden</div>
+        <div class="kat-btn" data-kat="Beweissicherung" onclick="waehleKat(this, 'Beweissicherung')">📸 Beweissicherung</div>
+        <div class="kat-btn" data-kat="Materialbestellung" onclick="waehleKat(this, 'Materialbestellung')">🚛 Material</div>
+        <div class="kat-btn" data-kat="Ticket / Problem" style="grid-column: span 2;" onclick="waehleKat(this, 'Ticket / Problem')">⚠️ Ticket / Störung / Info ans Büro</div>
+      </div>
+
+      <div id="regieBox" class="sub-box regie-box">
+        <label>Beginn-Uhrzeit (Standard: Jetzt)</label>
+        <input type="time" id="regieStart">
+        <label style="margin-top:8px;">Dauer antippen</label>
+        <div class="dauer-row">
+          <button type="button" class="dauer-btn" onclick="waehleDauer(this, '0,5 Std.')">0,5 h</button>
+          <button type="button" class="dauer-btn active" onclick="waehleDauer(this, '1,0 Std.')">1,0 h</button>
+          <button type="button" class="dauer-btn" onclick="waehleDauer(this, '1,5 Std.')">1,5 h</button>
+          <button type="button" class="dauer-btn" onclick="waehleDauer(this, '2,0 Std.')">2,0 h</button>
+          <button type="button" class="dauer-btn" onclick="waehleDauer(this, '3,0 Std.')">3,0 h</button>
+        </div>
+      </div>
+
+      <div id="ticketBox" class="sub-box ticket-box">
+        <label>Zuständig / Empfänger</label>
+        <div class="empf-row">
+          <button type="button" class="empf-btn active" onclick="waehleEmpf(this, 'Madeleine / Büro')">Madeleine</button>
+          <button type="button" class="empf-btn" onclick="waehleEmpf(this, 'Sören Grüneberg')">Sören</button>
+          <button type="button" class="empf-btn" onclick="waehleEmpf(this, 'Tilo Keller')">Tilo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="action-row">
+        <button type="button" class="big-btn btn-foto" onclick="document.getElementById('fotoInput').click()">📷 Foto</button>
+        <button type="button" id="micBtn" class="big-btn btn-mic" onclick="starteSprache('melden')">🎙️ KI-Sprache</button>
+      </div>
+      <div id="micStatus" class="mic-status">Tippen & reinsprechen – Gemini erkennt Text & Kategorie</div>
+
+      <input type="file" id="fotoInput" accept="image/*" capture="environment" style="display:none;" onchange="verarbeiteFoto(this, 'melden')">
+      <img id="fotoPreview" class="preview-img">
+
+      <label style="margin-top:10px;">Erkannter Text / Nachricht</label>
+      <textarea id="meldungText" rows="3" placeholder="Einfach auf '🎙️ KI-Sprache' drücken und sprechen..."></textarea>
+
+      <button type="button" id="sendBtn" class="btn-send" onclick="abschickenBaustelle()">✅ Jetzt an Kalle senden</button>
+      <div id="statusMsg" style="margin-top:10px; font-weight:700; text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PLÄNE, ARBEITSBERICHTE & FOTOS (KOMPAKTE 2-ZEILEN-KARTEN) -->
+  <div id="tab-dateien" class="container tab-pane">
+    <div class="card">
+      <label>📋 Arbeitsberichte & Anweisungen (Antippen für Vollbild & Vorlesen)</label>
+      <div id="berichteKartenListe">Wird geladen...</div>
+    </div>
+    <div class="card">
+      <label>📐 Pläne der ausgewählten Baustelle</label>
+      <div id="plaeneListe">Wird geladen...</div>
+    </div>
+    <div class="card">
+      <label>🖼️ Fotos & Beweise der Baustelle</label>
+      <div id="fotosListe">Wird geladen...</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: TICKETS & RÜCKMELDUNGEN -->
+  <div id="tab-tickets" class="container tab-pane">
+    <div class="card">
+      <label>📋 Offene Tickets & Aufgaben</label>
+      <div id="ticketsListe">Wird geladen...</div>
+    </div>
+  </div>
+
+  <!-- TAB 4: URLAUB & KRANK -->
+  <div id="tab-abwesenheit" class="container tab-pane">
+    <div class="card">
+      <label>Art der Meldung</label>
+      <div class="abw-switch">
+        <div class="abw-btn krank active" id="btnArtKrank" onclick="waehleAbwArt('Krankmeldung')">🤒 Krankmeldung</div>
+        <div class="abw-btn urlaub" id="btnArtUrlaub" onclick="waehleAbwArt('Urlaubsantrag')">🏖️ Urlaubsantrag</div>
+      </div>
+
+      <div class="date-row">
+        <div>
+          <small style="font-weight:700;color:#475569;">Von (erster Tag)</small>
+          <input type="date" id="datumVon">
+        </div>
+        <div>
+          <small style="font-weight:700;color:#475569;">Bis (letzter Tag)</small>
+          <input type="date" id="datumBis">
+        </div>
+      </div>
+
+      <div id="abwInfoBox" style="margin-top:10px; padding:8px 10px; border-radius:8px; background:#fef2f2; color:#991b1b; font-size:12px; font-weight:700;">
+        ℹ️ Krankmeldung wird sofort in die Steuerbüro-Stundenliste & den Kalender eingetragen (keine Genehmigung nötig).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="action-row">
+        <button type="button" id="abwFotoBtn" class="big-btn btn-foto" onclick="document.getElementById('abwFotoInput').click()">📷 AU-Foto</button>
+        <button type="button" id="abwMicBtn" class="big-btn btn-mic" onclick="starteSprache('abwesenheit')">🎙️ KI-Sprache</button>
+      </div>
+      <div id="abwMicStatus" class="mic-status">z. B. „Ich bin von heute bis Freitag krank“ reinsprechen</div>
+
+      <input type="file" id="abwFotoInput" accept="image/*" capture="environment" style="display:none;" onchange="verarbeiteFoto(this, 'abwesenheit')">
+      <img id="abwFotoPreview" class="preview-img">
+
+      <label style="margin-top:10px;">Bemerkung / Hinweis ans Büro</label>
+      <textarea id="abwText" rows="2" placeholder="Optionaler Hinweis (z. B. Arzttermin, AU folgt)..."></textarea>
+
+      <button type="button" id="abwSendBtn" class="btn-send" onclick="abschickenAbwesenheit()">🤒 Krankmeldung absenden</button>
+      <div id="abwStatusMsg" style="margin-top:10px; font-weight:700; text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- UNTERE NAVIGATIONSLEISTE -->
+  <div class="nav-bar">
+    <button class="nav-item active" id="nav-melden" onclick="zeigeTab('melden', this)"><span class="ico">🎙️</span>Melden</button>
+    <button class="nav-item" id="nav-dateien" onclick="zeigeTab('dateien', this)"><span class="ico">📐</span>Pläne & Berichte</button>
+    <button class="nav-item" id="nav-tickets" onclick="zeigeTab('tickets', this)"><span class="ico">📋</span>Tickets (<span id="ticCount">0</span>)</button>
+    <button class="nav-item" id="nav-abwesenheit" onclick="zeigeTab('abwesenheit', this)"><span class="ico">🏖️</span>Urlaub/Krank</button>
+  </div>
+</div>
+
+<!-- VOLLBILD-OVERLAY FÜR ARBEITSBERICHT + VORLESEFUNKTION -->
+<div id="berichtOverlay" class="fullscreen-overlay">
+  <div class="fs-header">
+    <div>
+      <div id="fsDatum" style="font-size:12px; color:#cbd5e1; font-weight:700;"></div>
+      <div id="fsTitel" style="font-size:17px; font-weight:800;">Arbeitsbericht</div>
+    </div>
+    <button type="button" class="fs-close" onclick="schliesseBerichtVollbild()">✕ Schließen</button>
+  </div>
+  <div class="fs-body">
+    <button type="button" id="fsSpeakBtn" class="fs-speak" onclick="toggleBerichtVorlesen()">🔊 Bericht vorlesen</button>
+    <div id="fsInhalt"></div>
+  </div>
+</div>
+
+<script>
+  var API_URL = "https://script.google.com/macros/s/AKfycbxLLjt4tTsqFpLVkgJ4kQDsmQONxrK9n-DwEZhacErMTBDScj-4LWFbR98jclCD9mTMOA/exec";
+
+  var USER_CODES = {
+    "philipp":   "Philipp Sturm",
+    "frank":     "Frank Geisler",
+    "juergen":   "Jürgen Gerhardt",
+    "thomas":    "Thomas Schreiber",
+    "tilo":      "Tilo Keller",
+    "soeren":    "Sören Grüneberg",
+    "madeleine": "Madeleine (Büro)"
+  };
+
+  var aktuellerMitarbeiter = "";
+  var aktKat = "Tagesaufmaß";
+  var aktAbwArt = "Krankmeldung";
+  var aktDauer = "1,0 Std.";
+  var aktEmpf = "Madeleine / Büro";
+  var gpsCoords = "";
+  var fotoData = { base64: "", mime: "" };
+  var abwFotoData = { base64: "", mime: "" };
+  var mediaRecorder = null;
+  var audioChunks = [];
+  var geladeneBerichte = [];
+  var aktuellerVorleseText = "";
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  }
+
+  function callBackend(action, extraData) {
+    var body = Object.assign({ action: action }, extraData || {});
+    return fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (!res.ok) throw new Error(res.error || "Serverfehler");
+      return res.data;
+    });
+  }
+
+  window.onload = function() {
+    var params = new URLSearchParams(window.location.search);
+    var urlCode = (params.get("u") || params.get("code") || "").toLowerCase().trim();
+    var savedCode = (localStorage.getItem("sk_mobil_code") || "").toLowerCase().trim();
+    var activeCode = USER_CODES[urlCode] ? urlCode : (USER_CODES[savedCode] ? savedCode : "");
+
+    if (!activeCode) {
+      document.getElementById("loginScreen").style.display = "block";
+      document.getElementById("userBadge").innerText = "🔒 Gesperrt";
+      document.getElementById("gpsText").innerText = "Bitte Code eingeben";
+      document.getElementById("calText").innerText = "";
+      return;
+    }
+
+    starteAppFuerCode(activeCode);
+  };
+
+  function pruefeCodeEingabe() {
+    var eingegeben = (document.getElementById("codeInput").value || "").toLowerCase().trim();
+    if (!USER_CODES[eingegeben]) {
+      document.getElementById("codeErr").innerText = "❌ Code unbekannt. Bitte persönlichen Link nutzen.";
+      return;
+    }
+    starteAppFuerCode(eingegeben);
+  }
+
+  function starteAppFuerCode(code) {
+    localStorage.setItem("sk_mobil_code", code);
+    aktuellerMitarbeiter = USER_CODES[code];
+    document.getElementById("userBadge").innerText = "👤 " + aktuellerMitarbeiter;
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("appMain").style.display = "block";
+
+    var now = new Date();
+    document.getElementById("regieStart").value = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
+    var heuteIso = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    document.getElementById("datumVon").value = heuteIso;
+    document.getElementById("datumBis").value = heuteIso;
+
+    holeGps();
+    ladeDaten();
+  }
+
+  function holeGps() {
+    if (!navigator.geolocation) {
+      document.getElementById("gpsText").innerText = "📍 GPS nicht verfügbar";
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      gpsCoords = pos.coords.latitude.toFixed(5) + ", " + pos.coords.longitude.toFixed(5);
+      document.getElementById("gpsText").innerText = "📍 GPS aktiv (" + gpsCoords + ")";
+    }, function() {
+      document.getElementById("gpsText").innerText = "📍 GPS Standort aus";
+    }, { enableHighAccuracy: true, timeout: 8000 });
+  }
+
+  function ladeDaten() {
+    callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
+      var sel = document.getElementById("projektSelect");
+      sel.innerHTML = '<option value="">-- Bauhof / Allgemein --</option>';
+      var trefferId = "";
+      var kalOrt = (res.kalenderBaustelle || "").toLowerCase();
+
+      (res.projekte || []).forEach(function(p) {
+        var opt = document.createElement("option");
+        opt.value = p.id;
+        opt.text = p.name;
+        sel.appendChild(opt);
+        if (!trefferId && kalOrt && kalOrt.indexOf(p.name.toLowerCase().substring(0, 10)) !== -1) {
+          trefferId = p.id;
+        }
+      });
+
+      if (trefferId) sel.value = trefferId;
+      document.getElementById("calText").innerText = res.kalenderBaustelle ? ("📅 " + res.kalenderBaustelle.substring(0, 24)) : "📅 Kein Termin";
+
+      // Kompakte 2-Zeilen-Karten für Arbeitsberichte & Tagesaufgaben aufbauen (max. 3 sichtbar)
+      var tList = res.tickets || [];
+      document.getElementById("ticCount").innerText = tList.length;
+
+      geladeneBerichte = [];
+      if (res.kalenderBaustelle) {
+        geladeneBerichte.push({
+          projekt: "Tagesplan Heute",
+          datum: new Date().toLocaleDateString("de-DE"),
+          kurz: res.kalenderBaustelle,
+          volltext: "Heutiger Einsatzplan für " + aktuellerMitarbeiter + ":\n\n" + res.kalenderBaustelle
+        });
+      }
+      tList.forEach(function(t) {
+        geladeneBerichte.push({
+          projekt: t.projekt || "Baustelle",
+          datum: t.datum || "",
+          kurz: t.aufgabe || "",
+          volltext: "Baustelle: " + (t.projekt || "Allgemein") + "\nDatum: " + (t.datum || "") + "\nKategorie: " + (t.kategorie || "Arbeitsbericht") + "\n\nArbeitsbericht / Aufgabe:\n" + (t.aufgabe || "")
+        });
+      });
+
+      renderBerichteKarten(false);
+
+      var tHtml = tList.length === 0 ? "<p>Keine offenen Tickets.</p>" : "";
+      tList.forEach(function(t) {
+        tHtml += '<div class="list-item"><div><span class="badge">' + t.projekt + '</span><br><strong>' + t.aufgabe + '</strong><br><small>' + t.datum + ' · ' + t.zustaendig + '</small></div>' +
+                 '<button onclick="hakeTicketAb(' + t.row + ')" style="background:#16a34a;color:#fff;border:none;border-radius:8px;padding:8px 10px;font-weight:700;">✓</button></div>';
+      });
+      document.getElementById("ticketsListe").innerHTML = tHtml;
+      ladeProjektDateien();
+    }).catch(function() {
+      document.getElementById("calText").innerText = "⚠️ Verbindungsfehler";
+    });
+  }
+
+  // ZEIGT MAX. 3 KOMPAKTE 2-ZEILEN-KARTEN AN, DAMIT DAS DISPLAY NICHT ÜBERLÄUFT
+  function renderBerichteKarten(alleZeigen) {
+    var box = document.getElementById("berichteKartenListe");
+    if (!geladeneBerichte.length) {
+      box.innerHTML = "<p style='color:#64748b;font-size:14px;'>Aktuell keine Arbeitsberichte hinterlegt.</p>";
+      return;
+    }
+    var limit = alleZeigen ? geladeneBerichte.length : Math.min(3, geladeneBerichte.length);
+    var html = "";
+    for (var i = 0; i < limit; i++) {
+      var b = geladeneBerichte[i];
+      html += '<div class="bericht-card" onclick="oeffneBerichtVollbild(' + i + ')">' +
+              '<div class="bericht-z1"><span>🏗️ ' + b.projekt + '</span><span>' + b.datum + ' ▸</span></div>' +
+              '<div class="bericht-z2">' + b.kurz + '</div>' +
+              '</div>';
+    }
+    if (!alleZeigen && geladeneBerichte.length > 3) {
+      html += '<button type="button" onclick="renderBerichteKarten(true)" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;font-weight:700;color:#1A365D;">+ Alle ' + geladeneBerichte.length + ' Berichte anzeigen</button>';
+    }
+    box.innerHTML = html;
+  }
+
+  function oeffneBerichtVollbild(idx) {
+    var b = geladeneBerichte[idx];
+    if (!b) return;
+    document.getElementById("fsDatum").innerText = b.projekt + " · " + b.datum;
+    document.getElementById("fsTitel").innerText = "Arbeitsbericht";
+    document.getElementById("fsInhalt").innerText = b.volltext;
+    aktuellerVorleseText = b.volltext;
+    stoppeVorlesen();
+    document.getElementById("berichtOverlay").style.display = "flex";
+  }
+
+  function schliesseBerichtVollbild() {
+    stoppeVorlesen();
+    document.getElementById("berichtOverlay").style.display = "none";
+  }
+
+  function toggleBerichtVorlesen() {
+    if (!("speechSynthesis" in window)) {
+      alert("Vorlesefunktion wird von diesem Browser nicht unterstützt.");
+      return;
+    }
+    var btn = document.getElementById("fsSpeakBtn");
+    if (window.speechSynthesis.speaking) {
+      stoppeVorlesen();
+      return;
+    }
+    var utter = new SpeechSynthesisUtterance(aktuellerVorleseText);
+    utter.lang = "de-DE";
+    utter.rate = 0.98;
+    utter.onend = function() {
+      btn.classList.remove("speaking");
+      btn.innerText = "🔊 Bericht vorlesen";
+    };
+    utter.onerror = function() {
+      btn.classList.remove("speaking");
+      btn.innerText = "🔊 Bericht vorlesen";
+    };
+    btn.classList.add("speaking");
+    btn.innerText = "⏹️ Vorlesen stoppen";
+    window.speechSynthesis.speak(utter);
+  }
+
+  function stoppeVorlesen() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    var btn = document.getElementById("fsSpeakBtn");
+    if (btn) {
+      btn.classList.remove("speaking");
+      btn.innerText = "🔊 Bericht vorlesen";
+    }
+  }
+
+  function ladeProjektDateien() {
+    var pId = document.getElementById("projektSelect").value;
+    if (!pId) {
+      document.getElementById("plaeneListe").innerHTML = "<p>Bitte im Tab „Melden“ zuerst eine Baustelle wählen.</p>";
+      document.getElementById("fotosListe").innerHTML = "";
+      return;
+    }
+    callBackend("dateien", { projektId: pId }).then(function(res) {
+      var pHtml = (res.plaene && res.plaene.length) ? "" : "<p>Keine Pläne in 01_Pläne hinterlegt.</p>";
+      (res.plaene || []).forEach(function(f) {
+        pHtml += '<div class="list-item"><a href="' + f.url + '" target="_blank">📄 ' + f.name + '</a><small>' + f.datum + '</small></div>';
+      });
+      document.getElementById("plaeneListe").innerHTML = pHtml;
+
+      var fHtml = (res.fotos && res.fotos.length) ? "" : "<p>Noch keine Fotos vorhanden.</p>";
+      (res.fotos || []).forEach(function(f) {
+        fHtml += '<div class="list-item"><a href="' + f.url + '" target="_blank">🖼️ ' + f.name + '</a><small>' + f.datum + '</small></div>';
+      });
+      document.getElementById("fotosListe").innerHTML = fHtml;
+    });
+  }
+
+  function waehleKat(el, kat) {
+    document.querySelectorAll(".kat-btn").forEach(function(b) { b.classList.remove("active"); });
+    el.classList.add("active");
+    aktKat = kat;
+    document.getElementById("regieBox").style.display = (kat === "Regiestunden") ? "block" : "none";
+    document.getElementById("ticketBox").style.display = (kat === "Ticket / Problem") ? "block" : "none";
+  }
+
+  function waehleAbwArt(art) {
+    aktAbwArt = art;
+    var istKrank = (art === "Krankmeldung");
+    document.getElementById("btnArtKrank").classList.toggle("active", istKrank);
+    document.getElementById("btnArtUrlaub").classList.toggle("active", !istKrank);
+
+    var infoBox = document.getElementById("abwInfoBox");
+    if (istKrank) {
+      infoBox.style.background = "#fef2f2";
+      infoBox.style.color = "#991b1b";
+      infoBox.innerText = "ℹ️ Krankmeldung wird sofort in die Steuerbüro-Stundenliste & den Kalender eingetragen (keine Genehmigung nötig).";
+      document.getElementById("abwFotoBtn").innerText = "📷 AU-Foto";
+      document.getElementById("abwSendBtn").innerText = "🤒 Krankmeldung absenden";
+    } else {
+      infoBox.style.background = "#e0f2fe";
+      infoBox.style.color = "#075985";
+      infoBox.innerText = "ℹ️ Urlaubsantrag geht ins SK Büro-Cockpit und wird nach Genehmigung in Kalender & Steuerbüro-Liste übernommen.";
+      document.getElementById("abwFotoBtn").innerText = "📷 Beleg-Foto";
+      document.getElementById("abwSendBtn").innerText = "🏖️ Urlaubsantrag absenden";
+    }
+  }
+
+  function waehleDauer(el, dauer) {
+    document.querySelectorAll(".dauer-btn").forEach(function(b) { b.classList.remove("active"); });
+    el.classList.add("active");
+    aktDauer = dauer;
+  }
+
+  function waehleEmpf(el, empf) {
+    document.querySelectorAll(".empf-btn").forEach(function(b) { b.classList.remove("active"); });
+    el.classList.add("active");
+    aktEmpf = empf;
+  }
+
+  function verarbeiteFoto(input, bereich) {
+    if (!input.files || !input.files[0]) return;
+    var file = input.files[0];
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var canvas = document.createElement("canvas");
+        var maxW = 1280;
+        var scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        if (bereich === "abwesenheit") {
+          abwFotoData.base64 = dataUrl.split(",")[1];
+          abwFotoData.mime = "image/jpeg";
+          var prevA = document.getElementById("abwFotoPreview");
+          prevA.src = dataUrl;
+          prevA.style.display = "block";
+        } else {
+          fotoData.base64 = dataUrl.split(",")[1];
+          fotoData.mime = "image/jpeg";
+          var prev = document.getElementById("fotoPreview");
+          prev.src = dataUrl;
+          prev.style.display = "block";
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function starteSprache(bereich) {
+    var isAbw = (bereich === "abwesenheit");
+    var btn = document.getElementById(isAbw ? "abwMicBtn" : "micBtn");
+    var box = document.getElementById(isAbw ? "abwText" : "meldungText");
+    var st = document.getElementById(isAbw ? "abwMicStatus" : "micStatus");
+
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+      btn.classList.remove("rec");
+      btn.innerText = "⏳ Gemini denkt...";
+      btn.disabled = true;
+      st.style.color = "#4f46e5";
+      st.innerText = "Sprache wird an Gemini übertragen...";
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      st.style.color = "#dc2626";
+      st.innerText = "⚠️ Mikrofon nicht verfügbar (bitte HTTPS-Link in Chrome öffnen).";
+      return;
+    }
+
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+      audioChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = function(e) {
+        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = function() {
+        stream.getTracks().forEach(function(t) { t.stop(); });
+        var recMime = mediaRecorder.mimeType || (audioChunks[0] && audioChunks[0].type) || "audio/webm";
+        var blob = new Blob(audioChunks, { type: recMime });
+        var reader = new FileReader();
+        reader.onloadend = function() {
+          var base64 = reader.result.split(",")[1];
+          callBackend("sprache", { audioBase64: base64, mimeType: recMime })
+            .then(function(res) {
+              var erkannterText = (typeof res === "string") ? res : (res.text || "");
+
+              if (res && (res.kategorie === "Krankmeldung" || res.kategorie === "Urlaubsantrag")) {
+                zeigeTab("abwesenheit", document.getElementById("nav-abwesenheit"));
+                waehleAbwArt(res.kategorie);
+                var abwBox = document.getElementById("abwText");
+                abwBox.value = abwBox.value ? (abwBox.value + " " + erkannterText) : erkannterText;
+                if (res.datumVon) {
+                  document.getElementById("datumVon").value = res.datumVon;
+                  document.getElementById("datumBis").value = res.datumBis || res.datumVon;
+                }
+                document.getElementById("abwMicStatus").style.color = "#16a34a";
+                document.getElementById("abwMicStatus").innerText = "✅ " + res.kategorie + " erkannt!";
+              } else {
+                box.value = box.value ? (box.value + " " + erkannterText) : erkannterText;
+                if (!isAbw && res && res.kategorie && res.kategorie !== "UNBEKANNT") {
+                  var katBtn = document.querySelector('.kat-btn[data-kat="' + res.kategorie + '"]');
+                  if (katBtn) waehleKat(katBtn, res.kategorie);
+                }
+                if (res && res.datumVon) {
+                  document.getElementById("datumVon").value = res.datumVon;
+                  document.getElementById("datumBis").value = res.datumBis || res.datumVon;
+                }
+                st.style.color = "#16a34a";
+                st.innerText = "✅ Sprache erkannt" + (res && res.kategorie !== "UNBEKANNT" ? (" (" + res.kategorie + ")") : "") + "!";
+              }
+
+              btn.disabled = false;
+              btn.innerText = "🎙️ KI-Sprache";
+            })
+            .catch(function(err) {
+              btn.disabled = false;
+              btn.innerText = "🎙️ KI-Sprache";
+              st.style.color = "#dc2626";
+              st.innerText = "❌ Fehler: " + err.message;
+            });
+        };
+        reader.readAsDataURL(blob);
+      };
+
+      mediaRecorder.start();
+      btn.classList.add("rec");
+      btn.innerText = "⏹️ Stopp (Fertig)";
+      st.style.color = "#dc2626";
+      st.innerText = "🔴 Aufnahme läuft – jetzt sprechen und danach Stopp drücken...";
+    }).catch(function(err) {
+      st.style.color = "#dc2626";
+      st.innerText = "⚠️ Bitte Mikrofon-Zugriff in Chrome erlauben (" + err.name + ").";
+    });
+  }
+
+  function abschickenBaustelle() {
+    var btn = document.getElementById("sendBtn");
+    var msg = document.getElementById("statusMsg");
+    var sel = document.getElementById("projektSelect");
+    var text = document.getElementById("meldungText").value.trim();
+
+    if (!text && !fotoData.base64) {
+      alert("Bitte kurz reinsprechen oder ein Foto machen.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "⏳ Wird gesendet...";
+    msg.innerText = "";
+
+    var regieInfo = "";
+    if (aktKat === "Regiestunden") {
+      regieInfo = "REGIE ab " + document.getElementById("regieStart").value + " Uhr · Dauer: " + aktDauer;
+    }
+
+    var payload = {
+      mitarbeiter: aktuellerMitarbeiter,
+      kategorie: aktKat,
+      projektId: sel.value,
+      projektName: sel.options[sel.selectedIndex].text,
+      text: text,
+      gps: gpsCoords,
+      regieInfo: regieInfo,
+      empfaenger: aktEmpf,
+      fotoBase64: fotoData.base64,
+      fotoMime: fotoData.mime
+    };
+
+    callBackend("senden", { payload: payload }).then(function(res) {
+      btn.disabled = false;
+      btn.innerText = "✅ Jetzt an Kalle senden";
+      msg.style.color = "#16a34a";
+      msg.innerText = res;
+      document.getElementById("meldungText").value = "";
+      document.getElementById("fotoPreview").style.display = "none";
+      fotoData = { base64: "", mime: "" };
+      ladeDaten();
+    }).catch(function(err) {
+      btn.disabled = false;
+      btn.innerText = "✅ Jetzt an Kalle senden";
+      msg.style.color = "#dc2626";
+      msg.innerText = "Fehler: " + err.message;
+    });
+  }
+
+  function abschickenAbwesenheit() {
+    var btn = document.getElementById("abwSendBtn");
+    var msg = document.getElementById("abwStatusMsg");
+    var defaultLabel = (aktAbwArt === "Krankmeldung") ? "🤒 Krankmeldung absenden" : "🏖️ Urlaubsantrag absenden";
+
+    btn.disabled = true;
+    btn.innerText = "⏳ Wird eingetragen...";
+    msg.innerText = "";
+
+    var payload = {
+      mitarbeiter: aktuellerMitarbeiter,
+      kategorie: aktAbwArt,
+      datumVon: document.getElementById("datumVon").value,
+      datumBis: document.getElementById("datumBis").value,
+      text: document.getElementById("abwText").value.trim(),
+      fotoBase64: abwFotoData.base64,
+      fotoMime: abwFotoData.mime
+    };
+
+    callBackend("senden", { payload: payload }).then(function(res) {
+      btn.disabled = false;
+      btn.innerText = defaultLabel;
+      msg.style.color = "#16a34a";
+      msg.innerText = res;
+      document.getElementById("abwText").value = "";
+      document.getElementById("abwFotoPreview").style.display = "none";
+      abwFotoData = { base64: "", mime: "" };
+    }).catch(function(err) {
+      btn.disabled = false;
+      btn.innerText = defaultLabel;
+      msg.style.color = "#dc2626";
+      msg.innerText = "Fehler: " + err.message;
+    });
+  }
+
+  function hakeTicketAb(row) {
+    callBackend("ticketErledigt", { rowIndex: row, mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
+      alert(res);
+      ladeDaten();
+    });
+  }
+
+  function zeigeTab(name, el) {
+    document.querySelectorAll(".tab-pane").forEach(function(p) { p.classList.remove("active"); });
+    document.querySelectorAll(".nav-item").forEach(function(n) { n.classList.remove("active"); });
+    document.getElementById("tab-" + name).classList.add("active");
+    if (el) el.classList.add("active");
+  }
+</script>
+</body>
+</html>
