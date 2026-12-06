@@ -295,8 +295,8 @@
   var letzteKategorie = "Tagesaufmaß";
   var besteDeutscheStimme = null;
   var leereVersuche = 0;
+  var sprechPauseTimer = null;
 
-  // Alten Service-Worker-Cache bereinigen, damit Änderungen sofort auf dem Handy ankommen
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistrations().then(function(regs) {
       regs.forEach(function(r) { r.update(); });
@@ -348,7 +348,6 @@
     }
     u.onend = done;
     u.onerror = done;
-    // Sicherheits-Timer falls Android onend verschluckt
     setTimeout(done, Math.max(2500, text.length * 75));
     window.speechSynthesis.speak(u);
   }
@@ -440,7 +439,6 @@
   // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
-      // Büro-Rückmeldungen anzeigen
       var rm = res.rueckmeldungen || [];
       var banner = document.getElementById("bueroBanner");
       if (rm.length > 0) {
@@ -466,7 +464,7 @@
         var e = einsaetze[0];
         aktProjektId = e.projektId || "";
         aktProjektName = e.projektName || e.titel;
-        document.getElementById("auftragTitel").innerText = "🏗️ " + e.titel;
+        document.getElementById("auftragTitel").innerText = "🏗️ " + (e.projektName || e.titel);
         document.getElementById("auftragText").innerText = e.beschreibung;
         baueVierOrdnerKacheln(e.unterlagen);
         baueVisuelleTageskarten(e.beschreibung);
@@ -587,7 +585,7 @@
   }
 
   // ============================================================================
-  // 2. ANDROID CHROME LIVE-SPRACHE (STABILES MEHRSTUFEN-INTERVIEW)
+  // 2. ANDROID CHROME LIVE-SPRACHE (MIT 2,2 SEKUNDEN LUFTHOL-PAUSE FÜR MASSE)
   // ============================================================================
   function starteOderStoppeKalleSprache() {
     if (dialogAktiv) {
@@ -628,36 +626,26 @@
 
   function aktiviereChromeMikrofon() {
     if (!dialogAktiv) return;
+    if (sprechPauseTimer) clearTimeout(sprechPauseTimer);
+
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     recognition = new SpeechRec();
     recognition.lang = "de-DE";
     recognition.interimResults = true;
-    recognition.continuous = false;
+    recognition.continuous = true; // Bleibt auch beim Luftholen zwischen Maßen offen!
 
     var erkannterSatz = "";
-    document.getElementById("dialogStatus").innerText = "🔴 Mikrofon aktiv – sprich jetzt los...";
+    var abgeschickt = false;
+    document.getElementById("dialogStatus").innerText = "🔴 Mikrofon aktiv – sprich in Ruhe los...";
 
-    recognition.onresult = function(event) {
-      var temp = "";
-      for (var i = event.resultIndex; i < event.results.length; i++) {
-        temp += event.results[i][0].transcript;
-      }
-      erkannterSatz = temp.trim();
-      if (erkannterSatz) {
-        leereVersuche = 0;
-        var ub = document.getElementById("userBubble");
-        ub.style.display = "block";
-        ub.innerText = "🗣️ Du: " + erkannterSatz;
-      }
-    };
-
-    recognition.onend = function() {
-      if (!dialogAktiv) return;
+    function sendeWennFertig() {
+      if (abgeschickt || !dialogAktiv) return;
+      abgeschickt = true;
+      try { recognition.stop(); } catch (e) {}
       if (!erkannterSatz) {
-        // Auf Android nicht sofort auflegen, sondern bis zu 2x kurz nachfassen
         leereVersuche++;
         if (leereVersuche <= 2) {
-          document.getElementById("dialogStatus").innerText = "🎙️ Mikrofon noch offen – ich höre...";
+          abgeschickt = false;
           setTimeout(aktiviereChromeMikrofon, 300);
         } else {
           document.getElementById("dialogStatus").innerText = "⏸️ Nichts gehört – tippe auf KI-Sprache für neuen Versuch.";
@@ -666,10 +654,42 @@
         return;
       }
       verarbeiteGesprochenenSatz(erkannterSatz);
+    }
+
+    recognition.onresult = function(event) {
+      var temp = "";
+      for (var i = 0; i < event.results.length; i++) {
+        temp += event.results[i][0].transcript + " ";
+      }
+      erkannterSatz = temp.trim();
+      if (erkannterSatz) {
+        leereVersuche = 0;
+        var ub = document.getElementById("userBubble");
+        ub.style.display = "block";
+        ub.innerText = "🗣️ Du: " + erkannterSatz;
+
+        // Erst 2,2 Sekunden nach dem letzten Wort absenden -> genug Zeit für 2-3 Maße!
+        if (sprechPauseTimer) clearTimeout(sprechPauseTimer);
+        sprechPauseTimer = setTimeout(sendeWennFertig, 2200);
+      }
+    };
+
+    recognition.onend = function() {
+      if (!dialogAktiv || abgeschickt) return;
+      if (erkannterSatz) {
+        sendeWennFertig();
+      } else {
+        leereVersuche++;
+        if (leereVersuche <= 2) {
+          setTimeout(aktiviereChromeMikrofon, 300);
+        } else {
+          beendeSprachDialog(false);
+        }
+      }
     };
 
     recognition.onerror = function(err) {
-      if (!dialogAktiv) return;
+      if (!dialogAktiv || abgeschickt) return;
       if (err.error === "no-speech" && leereVersuche < 2) {
         leereVersuche++;
         setTimeout(aktiviereChromeMikrofon, 350);
@@ -717,7 +737,6 @@
           }
         });
       } else {
-        // Kalle bleibt im Interview und öffnet das Mikrofon automatisch wieder
         sprichUndStarteMikrofon(res.antwortSprache);
       }
     }).catch(function(err) {
@@ -728,6 +747,7 @@
 
   function beendeSprachDialog(speichern) {
     dialogAktiv = false;
+    if (sprechPauseTimer) clearTimeout(sprechPauseTimer);
     if (recognition) {
       try { recognition.stop(); } catch (e) {}
     }
