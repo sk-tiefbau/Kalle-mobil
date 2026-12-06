@@ -28,12 +28,27 @@
     .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
     .sec-label { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
 
-    /* OBEN: HEUTIGER ARBEITSAUFTRAG & VISUELLE TAGESTAKTUNG (07:00 - 16:00) */
+    /* OBEN: HEUTIGER ARBEITSAUFTRAG & DIE 4 UNTERORDNER */
     .auftrag-kopf { background: #eff6ff; border: 2px solid #3b82f6; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .auftrag-titel { font-size: 16px; font-weight: 900; color: #1A365D; margin-bottom: 4px; }
     .auftrag-text { font-size: 14px; color: #1e293b; line-height: 1.45; white-space: pre-wrap; }
-    .plan-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .plan-pill { display: inline-flex; align-items: center; gap: 5px; background: #1A365D; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; padding: 7px 11px; border-radius: 8px; }
+
+    /* 4 ORDNER-KACHELN (SCHACHTSCHEINE, VAO, BAUPLAN, BAUBESCHREIBUNG) */
+    .ordner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+    .ordner-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1A365D;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .ordner-btn.leer { background: #cbd5e1; color: #475569; }
+    .ordner-cnt { background: rgba(255,255,255,0.22); padding: 2px 6px; border-radius: 6px; font-size: 11px; }
 
     /* VISUELLE TAGESKARTEN-LISTE */
     .takt-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -140,13 +155,13 @@
 <!-- HAUPT-APP -->
 <div id="appMain" class="container" style="display:none;">
 
-  <!-- 1. OBEN: ARBEITSAUFTRAG & VISUELLE TAGESTAKTUNG (07:00 - 16:00 UHR) -->
+  <!-- 1. OBEN: ARBEITSAUFTRAG, 4 UNTERORDNER & VISUELLE TAGESTAKTUNG -->
   <div class="card">
     <span class="sec-label">📋 Dein Arbeitsauftrag heute</span>
     <div id="auftragBox" class="auftrag-kopf">
       <div id="auftragTitel" class="auftrag-titel">Lade Baustelle...</div>
       <div id="auftragText" class="auftrag-text">Einen Moment...</div>
-      <div id="planLinks" class="plan-links"></div>
+      <div id="ordnerGrid" class="ordner-grid"></div>
     </div>
 
     <div id="ausweichProjektBox" style="display:none; margin-bottom:10px;">
@@ -243,15 +258,57 @@
   var gpsCoords = "";
   var aktFotoZweck = "Aufmaß / Fertig";
 
-  // Live-Sprache (Android Chrome Native SpeechRecognition + speechSynthesis)
   var recognition = null;
   var dialogAktiv = false;
   var dialogVerlauf = [];
   var letzteZusammenfassung = "";
   var letzteKategorie = "Tagesaufmaß";
+  var besteDeutscheStimme = null;
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(function() {});
+  }
+
+  // Natürliche Google-Deutsch-Stimme auf Android vorladen (statt blecherner Standardstimme)
+  function waehleBesteDeutscheStimme() {
+    if (!("speechSynthesis" in window)) return null;
+    var stimmen = window.speechSynthesis.getVoices() || [];
+    var deStimmen = stimmen.filter(function(v) { return (v.lang || "").toLowerCase().indexOf("de") === 0; });
+    if (deStimmen.length === 0) return null;
+
+    var prio = ["google deutsch", "network", "natural", "neural", "anna", "markus", "stefan", "helena"];
+    for (var p = 0; p < prio.length; p++) {
+      for (var i = 0; i < deStimmen.length; i++) {
+        if (deStimmen[i].name.toLowerCase().indexOf(prio[p]) !== -1) {
+          besteDeutscheStimme = deStimmen[i];
+          return besteDeutscheStimme;
+        }
+      }
+    }
+    besteDeutscheStimme = deStimmen[0];
+    return besteDeutscheStimme;
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = waehleBesteDeutscheStimme;
+    waehleBesteDeutscheStimme();
+  }
+
+  function sprichFreundlich(text, onEndeCallback) {
+    if (!("speechSynthesis" in window)) {
+      if (onEndeCallback) onEndeCallback();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "de-DE";
+    var stimme = besteDeutscheStimme || waehleBesteDeutscheStimme();
+    if (stimme) u.voice = stimme;
+    u.rate = 0.98;
+    u.pitch = 1.03;
+    u.onend = function() { if (onEndeCallback) onEndeCallback(); };
+    u.onerror = function() { if (onEndeCallback) onEndeCallback(); };
+    window.speechSynthesis.speak(u);
   }
 
   function callBackend(action, extraData) {
@@ -337,7 +394,7 @@
   }
 
   // ============================================================================
-  // 1. ARBEITSAUFTRAG & VISUELLE TAGESTAKTUNG (07:00 - 16:00 UHR)
+  // 1. ARBEITSAUFTRAG, 4 UNTERORDNER & VISUELLE TAGESTAKTUNG (07:00 - 16:00)
   // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
@@ -357,17 +414,13 @@
         aktProjektName = e.projektName || e.titel;
         document.getElementById("auftragTitel").innerText = "🏗️ " + e.titel;
         document.getElementById("auftragText").innerText = e.beschreibung;
-
-        var linksHtml = "";
-        if (e.planUrl) linksHtml += '<a class="plan-pill" href="' + e.planUrl + '" target="_blank">📐 Bauplan / Schachtschein</a>';
-        if (e.skizzeUrl) linksHtml += '<a class="plan-pill" href="' + e.skizzeUrl + '" target="_blank">🖼️ Skizze ansehen</a>';
-        document.getElementById("planLinks").innerHTML = linksHtml;
-
+        baueVierOrdnerKacheln(e.unterlagen);
         baueVisuelleTageskarten(e.beschreibung);
       } else {
         document.getElementById("auftragTitel").innerText = "Freier Einsatz / Bauhof";
         document.getElementById("auftragText").innerText = "Heute steht kein fester Kalendereintrag drin – wähle unten kurz deine Baustelle:";
         document.getElementById("ausweichProjektBox").style.display = "block";
+        baueVierOrdnerKacheln(null);
         baueVisuelleTageskarten("");
       }
     }).catch(function() {
@@ -380,9 +433,41 @@
     var sel = document.getElementById("projektSelect");
     aktProjektId = sel.value;
     aktProjektName = sel.options[sel.selectedIndex].text;
+    if (aktProjektId) {
+      callBackend("dateien", { projektId: aktProjektId }).then(function(u) {
+        baueVierOrdnerKacheln(u);
+      });
+    } else {
+      baueVierOrdnerKacheln(null);
+    }
   }
 
-  // Erzeugt die feste Tagestaktung (07:00 - 16:00) + 3x Denkblase + Dauerkarte als klare Bildkarten
+  function baueVierOrdnerKacheln(u) {
+    var grid = document.getElementById("ordnerGrid");
+    if (!u) {
+      grid.innerHTML = "";
+      return;
+    }
+    var urls = u.ordnerUrls || {};
+    var kacheln = [
+      { label: "⚡ Schachtscheine", list: u.schachtscheine || [], url: urls.schachtscheine },
+      { label: "🚧 VAO",            list: u.vao || [],            url: urls.vao },
+      { label: "📐 Bauplan",        list: u.bauplan || [],        url: urls.bauplan },
+      { label: "📄 Baubeschreibung",list: u.baubeschreibung || [],url: urls.baubeschreibung }
+    ];
+
+    var html = "";
+    kacheln.forEach(function(k) {
+      var zielUrl = (k.list.length === 1) ? k.list[0].url : (k.url || (k.list[0] && k.list[0].url) || "");
+      if (zielUrl) {
+        html += '<a class="ordner-btn" href="' + zielUrl + '" target="_blank"><span>' + k.label + '</span><span class="ordner-cnt">' + k.list.length + '</span></a>';
+      } else {
+        html += '<div class="ordner-btn leer"><span>' + k.label + '</span><span class="ordner-cnt">0</span></div>';
+      }
+    });
+    grid.innerHTML = html;
+  }
+
   function baueVisuelleTageskarten(beschreibung) {
     var low = (beschreibung || "").toLowerCase();
     var bildBlock1 = "graben";
@@ -398,7 +483,7 @@
     }
 
     var karten = [
-      { typ: "denk", zeit: "07:00 Uhr · Denk-Check 1", head: "Kurz planvoll starten!", sub: "Pläne & Schachtscheine gecheckt? Werkzeug & Material komplett?", svg: "denkblase" },
+      { typ: "denk", zeit: "07:00 Uhr · Denk-Check 1", head: "Kurz planvoll starten!", sub: "Schachtscheine, VAO, Bauplan & Baubeschreibung gecheckt?", svg: "denkblase" },
       { typ: "arbeit", zeit: "07:00 – 09:00 Uhr · Block 1", head: textBlock1, sub: "Sauber auf Tiefe & Flucht achten", svg: bildBlock1 },
       { typ: "pause", zeit: "09:00 – 09:30 Uhr · Pause", head: "Frühstückspause", sub: "Kurz durchschnaufen & Kaffee trinken", svg: "pause" },
       { typ: "denk", zeit: "09:30 Uhr · Denk-Check 2", head: "2 Sekunden checken!", sub: "Passt das Maß? Kabel/Rohre sauber eingesandet?", svg: "denkblase" },
@@ -422,7 +507,6 @@
     document.getElementById("taktGrid").innerHTML = html;
   }
 
-  // Klare Skizzen-Bibliothek (Duale Kodierung: Richtig vs. Falsch / Schnittbilder)
   function holeSkizzeSvg(typ) {
     if (typ === "denkblase") {
       return '<svg viewBox="0 0 80 64" width="74" height="64"><circle cx="28" cy="40" r="14" fill="#fde047" stroke="#854d0e" stroke-width="2"/><circle cx="24" cy="37" r="2" fill="#854d0e"/><path d="M22 45 Q28 49 34 45" stroke="#854d0e" stroke-width="2" fill="none"/><ellipse cx="55" cy="20" rx="19" ry="13" fill="#fff" stroke="#eab308" stroke-width="2"/><text x="55" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#a16207">? !</text></svg>';
@@ -445,12 +529,11 @@
     if (typ === "zollstock") {
       return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="10" y="22" width="60" height="16" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="2"/><line x1="20" y1="22" x2="20" y2="30" stroke="#000" stroke-width="2"/><line x1="30" y1="22" x2="30" y2="32" stroke="#000" stroke-width="2"/><line x1="40" y1="22" x2="40" y2="30" stroke="#000" stroke-width="2"/><line x1="50" y1="22" x2="50" y2="32" stroke="#000" stroke-width="2"/><text x="40" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">Totale + Maß</text></svg>';
     }
-    // kalle_hilfe
     return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="14" y="20" width="36" height="26" rx="5" fill="#0284c7"/><circle cx="32" cy="33" r="7" fill="#fff"/><circle cx="60" cy="22" r="10" fill="#facc15"/><text x="60" y="26" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">?</text></svg>';
   }
 
   // ============================================================================
-  // 2. ANDROID CHROME LIVE-SPRACHE (OHNE AUDIO-UPLOAD, MIT AUTO-MIKROFON)
+  // 2. ANDROID CHROME LIVE-SPRACHE (MEHRSTUFIGES INTERVIEW + FREUNDLICHE STIMME)
   // ============================================================================
   function starteOderStoppeKalleSprache() {
     if (dialogAktiv) {
@@ -473,7 +556,7 @@
     document.getElementById("btnSprechen").classList.add("listening");
     document.getElementById("btnSprechen").querySelector(".lbl").innerText = "Hört zu...";
 
-    var begruessung = "Moin " + aktuellerMitarbeiter.split(" ")[0] + "! Was willst du machen – Aufmaß, eine Frage klären oder eine Info durchgeben?";
+    var begruessung = "Moin " + aktuellerMitarbeiter.split(" ")[0] + "! Was liegt an – Aufmaß, eine Frage oder eine Info?";
     document.getElementById("kalleBubble").innerText = "👷 Kalle: " + begruessung;
 
     sprichUndStarteMikrofon(begruessung);
@@ -482,22 +565,9 @@
   function sprichUndStarteMikrofon(satz) {
     if (!dialogAktiv) return;
     document.getElementById("dialogStatus").innerText = "🔊 Kalle spricht...";
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(satz);
-      u.lang = "de-DE";
-      u.rate = 1.02;
-      u.onend = function() {
-        if (dialogAktiv) aktiviereChromeMikrofon();
-      };
-      u.onerror = function() {
-        if (dialogAktiv) aktiviereChromeMikrofon();
-      };
-      window.speechSynthesis.speak(u);
-    } else {
-      aktiviereChromeMikrofon();
-    }
+    sprichFreundlich(satz, function() {
+      if (dialogAktiv) aktiviereChromeMikrofon();
+    });
   }
 
   function aktiviereChromeMikrofon() {
@@ -550,6 +620,7 @@
       text: satz,
       verlauf: dialogVerlauf,
       mitarbeiter: aktuellerMitarbeiter,
+      projektId: aktProjektId,
       projektName: aktProjektName,
       gps: gpsCoords
     }).then(function(res) {
@@ -566,24 +637,15 @@
       }
 
       if (res.fertig) {
-        // Antwort vorlesen, danach automatisch ins Büro legen (wenn es keine reine Fachfrage war)
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          var u = new SpeechSynthesisUtterance(res.antwortSprache);
-          u.lang = "de-DE";
-          u.onend = function() {
-            if (!res.istFachfrage && letzteZusammenfassung) {
-              beendeSprachDialog(true);
-            } else {
-              beendeSprachDialog(false);
-            }
-          };
-          window.speechSynthesis.speak(u);
-        } else {
-          beendeSprachDialog(!res.istFachfrage);
-        }
+        sprichFreundlich(res.antwortSprache, function() {
+          if (!res.istFachfrage && letzteZusammenfassung) {
+            beendeSprachDialog(true);
+          } else {
+            beendeSprachDialog(false);
+          }
+        });
       } else {
-        // Kalle hakt nach (z. B. "Wo liegt der Graben?") und schaltet Mikrofon automatisch wieder scharf
+        // Kalle fragt nach und schaltet Mikrofon automatisch wieder scharf
         sprichUndStarteMikrofon(res.antwortSprache);
       }
     }).catch(function(err) {
@@ -672,12 +734,7 @@
             document.getElementById("dinCard").style.display = "block";
             document.getElementById("dinSvgContainer").innerHTML = holeSkizzeSvg(res.skizzeTyp);
           }
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance(res.hinweisSprache);
-            u.lang = "de-DE";
-            window.speechSynthesis.speak(u);
-          }
+          sprichFreundlich(res.hinweisSprache, null);
           input.value = "";
         }).catch(function(err) {
           fb.classList.add("warn");
