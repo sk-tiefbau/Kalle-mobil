@@ -55,21 +55,6 @@
     .ordner-btn.leer { background: #cbd5e1; color: #475569; }
     .ordner-cnt { background: rgba(255,255,255,0.22); padding: 2px 6px; border-radius: 6px; font-size: 11px; }
 
-    /* GEWERK-UMSCHALTER FÜR PASSENDE TAGESBILDER */
-    .gewerk-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; }
-    .gw-pill {
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .gw-pill.active { background: #2563eb; border-color: #2563eb; color: #fff; }
-
     /* VISUELLE TAGESKARTEN-LISTE */
     .takt-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
     .takt-card { display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: center; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 8px 10px; }
@@ -147,6 +132,7 @@
     .mini-btn { border: none; border-radius: 10px; padding: 12px 8px; font-size: 14px; font-weight: 800; cursor: pointer; }
     .mini-send { background: #16a34a; color: #fff; }
     .mini-stop { background: #e2e8f0; color: #1e293b; }
+    .mini-cam { background: #0284c7; color: #fff; width: 100%; margin-bottom: 8px; }
 
     .preview-img { max-width: 100%; max-height: 160px; border-radius: 8px; margin-top: 8px; display: none; }
 
@@ -204,7 +190,7 @@
   <!-- BÜRO-RÜCKMELDUNGEN -->
   <div id="bueroBanner" class="buero-banner"></div>
 
-  <!-- 1. OBEN: ARBEITSAUFTRAG (AB 06:30 UHR), 4 UNTERORDNER & TAGESBILDER -->
+  <!-- 1. OBEN: ARBEITSAUFTRAG (AB 06:30 UHR), 4 UNTERORDNER & AUTOMATISCHE TAGESBILDER -->
   <div class="card">
     <span class="sec-label">📋 Dein Arbeitsauftrag heute (ab 06:30 Uhr)</span>
     <div id="auftragBox" class="auftrag-kopf">
@@ -218,13 +204,6 @@
     </div>
 
     <span class="sec-label" style="margin-top:10px;">🗓️ Dein Tagesablauf in Bildern (07:00 – 16:00 Uhr)</span>
-    <div class="gewerk-bar" id="gewerkBar">
-      <div class="gw-pill active" data-gw="kabel" onclick="waehleGewerkManuell('kabel')">⚡ Kabel / Graben</div>
-      <div class="gw-pill" data-gw="kanal" onclick="waehleGewerkManuell('kanal')">🚰 Kanal / Schacht</div>
-      <div class="gw-pill" data-gw="pflaster" onclick="waehleGewerkManuell('pflaster')">🧱 Pflaster / Bord</div>
-      <div class="gw-pill" data-gw="abbruch" onclick="waehleGewerkManuell('abbruch')">🚜 Erdbau / Abbruch</div>
-      <div class="gw-pill" data-gw="allgemein" onclick="waehleGewerkManuell('allgemein')">🛠️ Bauhof / Allgemein</div>
-    </div>
     <div id="taktGrid" class="takt-grid"></div>
   </div>
 
@@ -242,13 +221,13 @@
       <button type="button" id="btnFotos" class="mega-btn btn-fotos" onclick="document.getElementById('fotoInput').click()">
         <span class="ico">📷</span>
         <span class="lbl">Fotos (<span id="fotoCountLbl">0</span>/2)</span>
-        <span class="sub" id="subFotos">1x Übersicht + 1x Zollstock</span>
+        <span class="sub" id="subFotos">2 Fotos: 1x Übersicht + 1x Zollstock</span>
       </button>
 
-      <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="starteOderStoppeSprache()">
+      <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="starteOderStoppeSprache(false)">
         <span class="ico">🎙️</span>
         <span class="lbl">Sprache</span>
-        <span class="sub" id="subSprechen">Was hast du gemacht?</span>
+        <span class="sub" id="subSprechen">Was gebaut + Maße ansagen</span>
       </button>
     </div>
 
@@ -270,7 +249,11 @@
     <!-- SPRACH- & ANTWORT-FENSTER -->
     <div id="dialogBox" class="dialog-box">
       <div id="dialogStatus" class="dialog-status">🔴 Mikrofon offen – sprich in Ruhe...</div>
-      <div id="kallePrompt" class="kalle-prompt">👷 Kalle fragt: Was genau hast du hier gemacht (z. B. Zaun gebaut, Mast gesetzt, Graben geschachtet, Fläche aufgeschottert)?</div>
+      <div id="kallePrompt" class="kalle-prompt">👷 Kalle fragt: Was genau hast du hier gemacht (z. B. Zaun gebaut, Mast gesetzt, Graben geschachtet, Fläche aufgeschottert) und wie sind die Maße?</div>
+
+      <!-- Direkter Foto-Button auch im Frage-Modus -->
+      <button type="button" id="btnFrageFoto" class="mini-btn mini-cam" style="display:none;" onclick="document.getElementById('fotoInput').click()">📷 Foto zur Frage machen</button>
+
       <div id="userBubble" class="user-bubble">...</div>
       <div id="kalleBubble" class="kalle-bubble"></div>
 
@@ -281,7 +264,7 @@
 
       <div class="dialog-actions">
         <button type="button" class="mini-btn mini-stop" onclick="beendeAufnahme(false)">⏹️ Abbrechen</button>
-        <button type="button" class="mini-btn mini-send" id="btnFertigSenden" onclick="beendeAufnahme(true)">✅ In 02_Berichte speichern</button>
+        <button type="button" class="mini-btn mini-send" id="btnFertigSenden" onclick="beendeAufnahme(true)">✅ Aufmaß in 02_Berichte</button>
       </div>
     </div>
   </div>
@@ -335,12 +318,12 @@
   var aktProjektId = "";
   var aktProjektName = "Bauhof / Allgemein";
   var gpsCoords = "";
-  var aktModus = "Aufmaß"; // "Aufmaß", "Doku / Bauherr", "Info / Frage"
+  var aktModus = "Aufmaß";
   var aktAbwTyp = "Krankmeldung";
   var abwFoto = { base64: "", mime: "" };
 
-  var gesammelteFotos = [];      // { base64, mime, dataUrl }
-  var hochgeladeneFotoUrls = []; // URLs in 03_Fotos
+  var gesammelteFotos = [];
+  var hochgeladeneFotoUrls = [];
 
   var recognition = null;
   var aufnahmeAktiv = false;
@@ -484,7 +467,7 @@
   }
 
   // ============================================================================
-  // 1. ARBEITSAUFTRAG (AB 06:30 UHR), 4 UNTERORDNER & TAGESBILDER
+  // 1. ARBEITSAUFTRAG (AB 06:30 UHR), 4 UNTERORDNER & AUTOMATISCHE TAGESBILDER
   // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
@@ -512,7 +495,7 @@
         document.getElementById("auftragTitel").innerText = "⏰ Start ab 06:30 Uhr";
         document.getElementById("auftragText").innerText = "Dein Arbeitsauftrag für heute wird pünktlich um 06:30 Uhr freigeschaltet.";
         baueVierOrdnerKacheln(null);
-        waehleGewerkManuell("allgemein");
+        baueTageskartenAutomatisch("");
         return;
       }
 
@@ -524,17 +507,17 @@
         document.getElementById("auftragTitel").innerText = "🏗️ " + (e.projektName || e.titel);
         document.getElementById("auftragText").innerText = e.beschreibung;
         baueVierOrdnerKacheln(e.unterlagen);
-        erkenneUndZeigeGewerk(e.titel + " " + e.beschreibung);
+        baueTageskartenAutomatisch(e.titel + " " + e.beschreibung);
       } else {
         document.getElementById("auftragTitel").innerText = "Freier Einsatz / Bauhof";
         document.getElementById("auftragText").innerText = "Heute steht kein fester Kalendereintrag drin – wähle unten kurz deine Baustelle:";
         document.getElementById("ausweichProjektBox").style.display = "block";
         baueVierOrdnerKacheln(null);
-        waehleGewerkManuell("allgemein");
+        baueTageskartenAutomatisch("allgemein");
       }
     }).catch(function() {
       document.getElementById("auftragTitel").innerText = "⚠️ Offline / Verbindungsproblem";
-      waehleGewerkManuell("allgemein");
+      baueTageskartenAutomatisch("allgemein");
     });
   }
 
@@ -577,31 +560,28 @@
     grid.innerHTML = html;
   }
 
-  function erkenneUndZeigeGewerk(text) {
+  function baueTageskartenAutomatisch(text) {
     var low = (text || "").toLowerCase();
-    var gw = "kabel";
+    var gw = "allgemein";
     if (low.indexOf("pflaster") !== -1 || low.indexOf("bord") !== -1 || low.indexOf("gehweg") !== -1) {
       gw = "pflaster";
     } else if (low.indexOf("kanal") !== -1 || low.indexOf("schacht") !== -1 || low.indexOf("regenwasser") !== -1 || low.indexOf("schmutzwasser") !== -1) {
       gw = "kanal";
     } else if (low.indexOf("abbruch") !== -1 || low.indexOf("erdbau") !== -1 || low.indexOf("aushub") !== -1 || low.indexOf("planum") !== -1) {
       gw = "abbruch";
-    } else if (low.indexOf("bauhof") !== -1 || low.indexOf("allgemein") !== -1) {
-      gw = "allgemein";
+    } else if (low.indexOf("kabel") !== -1 || low.indexOf("graben") !== -1 || low.indexOf("leerrohr") !== -1 || low.indexOf("strom") !== -1) {
+      gw = "kabel";
     }
-    waehleGewerkManuell(gw);
-  }
 
-  function waehleGewerkManuell(gw) {
-    document.querySelectorAll(".gw-pill").forEach(function(el) {
-      el.classList.toggle("active", el.getAttribute("data-gw") === gw);
-    });
+    var b1 = { head: "Tagesaufgabe & Material vorbereiten", sub: "Pläne, Werkzeug & Fahrzeuge checken", svg: "zollstock" };
+    var b2 = { head: "Hauptarbeit sauber ausführen", sub: "Bei Unklarheiten kurz Foto machen & Kalle fragen", svg: "verdichten" };
+    var b3 = { head: "Aufräumen, Fotos & Doku", sub: "2 Fotos (1x Übersicht + 1x Zollstock) fürs Büro", svg: "zollstock" };
 
-    var b1 = { head: "Graben ausheben & Trasse freilegen", sub: "Schachtscheine beachten, Tiefe & Flucht einhalten", svg: "graben" };
-    var b2 = { head: "Kabel / Leerrohre verlegen & einsanden", sub: "Sandbett, Warnband & Schutzabstand einhalten", svg: "kabel_sand" };
-    var b3 = { head: "Lagenweise verdichten & Deckenschluss", sub: "1x Übersichtsfoto + 1x Zollstock-Foto machen", svg: "verdichten" };
-
-    if (gw === "kanal") {
+    if (gw === "kabel") {
+      b1 = { head: "Graben ausheben & Trasse freilegen", sub: "Schachtscheine beachten, Tiefe & Flucht einhalten", svg: "graben" };
+      b2 = { head: "Kabel / Leerrohre verlegen & einsanden", sub: "Sandbett, Warnband & Schutzabstand einhalten", svg: "kabel_sand" };
+      b3 = { head: "Lagenweise verdichten & Deckenschluss", sub: "1x Übersichtsfoto + 1x Zollstock-Foto machen", svg: "verdichten" };
+    } else if (gw === "kanal") {
       b1 = { head: "Kanalgraben & Verbau sichern", sub: "Böschung / Verbau & Sohlengefälle prüfen", svg: "graben" };
       b2 = { head: "Rohre & Schachtringe versetzen", sub: "Muffen sauber, Gefälle mit Laser prüfen", svg: "kabel_sand" };
       b3 = { head: "Leitungszone verdichten & Aufmaß", sub: "1x Übersichtsfoto + 1x Zollstock-Foto vor Verfüllung", svg: "verdichten" };
@@ -613,10 +593,6 @@
       b1 = { head: "Baustelle sichern & Rückbau starten", sub: "Leitungen schützen, Material sauber trennen", svg: "graben" };
       b2 = { head: "Aushub / Abtransport & Planum", sub: "LKW-Ladungen notieren, Planum sauber abziehen", svg: "verdichten" };
       b3 = { head: "Verdichtung prüfen & Tagesaufmaß", sub: "1x Übersichtsfoto + 1x Zollstock-Foto machen", svg: "zollstock" };
-    } else if (gw === "allgemein") {
-      b1 = { head: "Tagesaufgabe & Material vorbereiten", sub: "Pläne, Werkzeug & Fahrzeuge checken", svg: "zollstock" };
-      b2 = { head: "Hauptarbeit sauber ausführen", sub: "Bei Unklarheiten kurz Foto machen & Kalle fragen", svg: "verdichten" };
-      b3 = { head: "Aufräumen, Fotos & Doku", sub: "2 Fotos (Übersicht + Zollstock) fürs Büro", svg: "zollstock" };
     }
 
     var karten = [
@@ -670,33 +646,57 @@
   }
 
   // ============================================================================
-  // 2. KLARE 3-MODUS-LOGIK (AUFMASS / DOKU BAUHERR / INFO & FRAGE)
+  // 2. KLARE 3-MODUS-LOGIK + SAUBERER RESET BEI JEDEM WECHSEL
   // ============================================================================
+  function setzeArbeitsbereichZurueck() {
+    aufnahmeAktiv = false;
+    if (recognition) { try { recognition.stop(); } catch (e) {} }
+    gesammelterText = "";
+    gesammelteFotos = [];
+    hochgeladeneFotoUrls = [];
+    zeichneFotoGalerie();
+
+    document.getElementById("fotoFeedback").style.display = "none";
+    document.getElementById("dialogBox").style.display = "none";
+    document.getElementById("kalleBubble").style.display = "none";
+    document.getElementById("dinCard").style.display = "none";
+    document.getElementById("userBubble").innerText = "...";
+
+    var btnS = document.getElementById("btnSprechen");
+    btnS.classList.remove("listening");
+    btnS.querySelector(".lbl").innerText = "Sprache";
+  }
+
   function waehleModus(el, modus) {
     document.querySelectorAll(".modus-btn").forEach(function(b) { b.classList.remove("active"); });
     el.classList.add("active");
     aktModus = modus;
+    setzeArbeitsbereichZurueck();
 
     var subFotos = document.getElementById("subFotos");
     var subSprechen = document.getElementById("subSprechen");
     var sendBtn = document.getElementById("btnFertigSenden");
     var promptBox = document.getElementById("kallePrompt");
+    var btnFrageFoto = document.getElementById("btnFrageFoto");
 
     if (modus === "Aufmaß") {
       subFotos.innerText = "2 Fotos: 1x Übersicht + 1x Zollstock";
       subSprechen.innerText = "Was gebaut + Maße ansagen";
       sendBtn.innerText = "✅ Aufmaß in 02_Berichte";
       promptBox.innerText = "👷 Kalle fragt: Was genau hast du hier gemacht (z. B. Zaun gebaut, Mast gesetzt, Graben geschachtet, Fläche aufgeschottert) und wie sind die Maße?";
+      btnFrageFoto.style.display = "none";
     } else if (modus === "Doku / Bauherr") {
       subFotos.innerText = "Ringsum Fotos für den Bauherrn";
       subSprechen.innerText = "Optional: Kurze Notiz zur Doku";
       sendBtn.innerText = "✅ Doku in 02_Berichte";
       promptBox.innerText = "👷 Kalle fragt: Kurz in einem Satz – welcher Abschnitt für den Bauherrn ist das?";
+      btnFrageFoto.style.display = "none";
     } else {
       subFotos.innerText = "Foto vom Problem / Anschluss machen";
-      subSprechen.innerText = "Frage zum Foto an Kalle stellen";
+      subSprechen.innerText = "Frage an Kalle stellen";
       sendBtn.innerText = "✅ Kalle fragen";
       promptBox.innerText = "👷 Kalle: Erzähl kurz, was auf dem Foto zu sehen ist und wobei ich helfen soll!";
+      btnFrageFoto.style.display = "block";
     }
   }
 
@@ -721,7 +721,6 @@
         gesammelteFotos.push({ base64: b64, mime: "image/jpeg", dataUrl: dataUrl });
         zeichneFotoGalerie();
 
-        // Im Modus "Info / Frage" öffnet sich direkt nach dem Foto das Sprachfenster für die Frage!
         if (aktModus === "Info / Frage") {
           pruefeUndLadeFotosHoch();
         }
@@ -740,6 +739,7 @@
 
     if (cnt === 0) {
       box.style.display = "none";
+      gal.innerHTML = "";
       return;
     }
     box.style.display = "block";
@@ -759,7 +759,6 @@
   function pruefeUndLadeFotosHoch() {
     if (gesammelteFotos.length === 0) return;
 
-    // Erziehung bei Aufmaß: Wenn erst 1 Foto da ist, sofort hinweisen dass 2 Fotos (Übersicht + Zollstock) gebraucht werden!
     if (aktModus === "Aufmaß" && gesammelteFotos.length < 2) {
       var fb = document.getElementById("fotoFeedback");
       fb.style.display = "block";
@@ -790,7 +789,12 @@
       fb.innerText = "👷 Kalle: " + res.hinweisSprache;
       if (res.nachbessernNoetig) fb.classList.add("warn");
 
-      // Kalle liest die Foto-Prüfung vor und öffnet direkt das Sprachfenster für die Beschreibung / Frage!
+      // Bei "Doku / Bauherr" sind die Fotos direkt fertig gespeichert -> Galerie wieder leeren!
+      if (aktModus === "Doku / Bauherr") {
+        gesammelteFotos = [];
+        zeichneFotoGalerie();
+      }
+
       sprichFreundlich(res.hinweisSprache, function() {
         if (res.frageNachTaetigkeit || aktModus === "Info / Frage") {
           starteOderStoppeSprache(true);
@@ -895,11 +899,11 @@
     }
 
     if (!speichern || !finalText) {
-      document.getElementById("dialogStatus").innerText = "Abgebrochen.";
+      setzeArbeitsbereichZurueck();
       return;
     }
 
-    // MODUS 3: INFO / FRAGE -> Kalle schaut sich auch das Foto mit an!
+    // MODUS 3: INFO / FRAGE -> Kalle schaut sich auch das aktuelle Foto mit an!
     if (aktModus === "Info / Frage") {
       var letztesFoto = gesammelteFotos.length > 0 ? gesammelteFotos[gesammelteFotos.length - 1] : null;
       document.getElementById("dialogStatus").innerText = letztesFoto
@@ -922,6 +926,10 @@
           document.getElementById("dinCard").style.display = "block";
           document.getElementById("dinSvgContainer").innerHTML = holeSkizzeSvg(res.skizzeTyp);
         }
+        // Fotos nach beantworteter Frage wieder leeren, damit die nächste Frage sauber startet
+        gesammelteFotos = [];
+        hochgeladeneFotoUrls = [];
+        zeichneFotoGalerie();
         sprichFreundlich(res.antwortSprache);
       }).catch(function(err) {
         document.getElementById("dialogStatus").innerText = "❌ " + err.message;
@@ -929,7 +937,7 @@
       return;
     }
 
-    // MODUS 1 & 2: AUFMASS oder DOKU / BAUHERR -> Zusammen mit den Foto-Links in 02_Berichte speichern!
+    // MODUS 1 & 2: AUFMASS oder DOKU -> Zusammen mit Foto-Links in 02_Berichte speichern & Galerie sofort leeren!
     var kat = (aktModus === "Aufmaß") ? "Tagesaufmaß" : "Baustellendoku Bauherr";
     document.getElementById("dialogStatus").innerText = "💾 Wird in 02_Berichte & Büro gespeichert...";
     callBackend("senden", {
@@ -944,11 +952,11 @@
       }
     }).then(function(msg) {
       document.getElementById("dialogStatus").innerText = msg;
-      sprichFreundlich("Alles klar, ist zusammen mit deinen Fotos gespeichert!");
-      // Galerie für den nächsten Abschnitt wieder leeren
       gesammelteFotos = [];
       hochgeladeneFotoUrls = [];
       zeichneFotoGalerie();
+      document.getElementById("fotoFeedback").style.display = "none";
+      sprichFreundlich("Alles klar, ist zusammen mit deinen Fotos gespeichert!");
     }).catch(function(err) {
       document.getElementById("dialogStatus").innerText = "❌ " + err.message;
     });
