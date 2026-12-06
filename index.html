@@ -213,7 +213,7 @@
       <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="starteOderStoppeSprache()">
         <span class="ico">🎙️</span>
         <span class="lbl">Sprache</span>
-        <span class="sub" id="subSprechen">Aufmaß einsprechen</span>
+        <span class="sub" id="subSprechen">Aufmaß einsprechen (ohne Gegenfragen)</span>
       </button>
 
       <button type="button" id="btnFotos" class="mega-btn btn-fotos" onclick="document.getElementById('fotoInput').click()">
@@ -238,7 +238,7 @@
 
       <div class="dialog-actions">
         <button type="button" class="mini-btn mini-stop" onclick="beendeAufnahme(false)">⏹️ Abbrechen</button>
-        <button type="button" class="mini-btn mini-send" id="btnFertigSenden" onclick="beendeAufnahme(true)">✅ Fertig & Ins Büro</button>
+        <button type="button" class="mini-btn mini-send" id="btnFertigSenden" onclick="beendeAufnahme(true)">✅ Aufmaß ins Büro</button>
       </div>
     </div>
 
@@ -656,7 +656,6 @@
         gesammelterText = (gesammelterText + " " + aktuellerBlock).trim();
         aktuellerBlock = "";
       }
-      // Solange der Mitarbeiter nicht auf "Fertig" drückt, bleibt das Mikrofon automatisch offen!
       if (aufnahmeAktiv) {
         setTimeout(starteDauerMikrofon, 150);
       }
@@ -784,7 +783,7 @@
       };
       img.src = e.target.result;
     };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(input.files[0]);
   }
 
   // ============================================================================
