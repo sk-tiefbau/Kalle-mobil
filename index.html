@@ -70,8 +70,8 @@
     .takt-head { font-size: 14px; font-weight: 800; margin: 2px 0; }
     .takt-sub { font-size: 12px; line-height: 1.35; opacity: 0.9; }
 
-    /* MITTE: 3 KLARE MODUS-TABS + 2 GROSSE HAUPT-BUTTONS */
-    .modus-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+    /* MITTE: 4 KLARE MODUS-TABS (2x2) + 2 GROSSE HAUPT-BUTTONS */
+    .modus-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 12px; }
     .modus-btn {
       border: 2px solid #cbd5e1;
       background: #f8fafc;
@@ -85,6 +85,7 @@
     }
     .modus-btn.active { border-color: #1A365D; background: #1A365D; color: #fff; }
     .modus-btn.info.active { border-color: #d97706; background: #d97706; color: #fff; }
+    .modus-btn.ticket.active { border-color: #7c3aed; background: #7c3aed; color: #fff; }
 
     .main-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .mega-btn {
@@ -206,7 +207,7 @@
     <div id="taktGrid" class="takt-grid"></div>
   </div>
 
-  <!-- 2. MITTE: 3 KLARE MODI (AUFMASS / DOKU BAUHERR / INFO & FRAGE) -->
+  <!-- 2. MITTE: 4 KLARE MODI (AUFMASS / DOKU BAUHERR / INFO & FRAGE / TICKET BÜRO) -->
   <div class="card">
     <span class="sec-label">1. Was willst du machen?</span>
 
@@ -214,6 +215,7 @@
       <div class="modus-btn active" id="modAufmass" onclick="waehleModus(this, 'Aufmaß')">📏 Aufmaß</div>
       <div class="modus-btn" id="modDoku" onclick="waehleModus(this, 'Doku / Bauherr')">📸 Doku / Bauherr</div>
       <div class="modus-btn info" id="modInfo" onclick="waehleModus(this, 'Info / Frage')">❓ Info / Frage</div>
+      <div class="modus-btn ticket" id="modTicket" onclick="waehleModus(this, 'Ticket / Büro')">🎫 Ticket / Büro</div>
     </div>
 
     <div class="main-actions">
@@ -591,11 +593,13 @@
       b2 = { head: "Aushub / Abtransport & Planum", sub: "LKW-Ladungen notieren, Planum sauber abziehen", svg: "verdichten" };
       b3 = { head: "Verdichtung prüfen & Tagesaufmaß", sub: "1x Übersichtsfoto + 1x Zollstock-Foto machen", svg: "zollstock" };
     }
-if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length === 3) {
+
+    if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length === 3) {
       b1 = window.freigegebeneKachelnGlobal[0];
       b2 = window.freigegebeneKachelnGlobal[1];
       b3 = window.freigegebeneKachelnGlobal[2];
     }
+
     var karten = [
       { typ: "denk", zeit: "07:00 Uhr · Denk-Check 1", head: "Kurz planvoll starten!", sub: "Schachtscheine, VAO, Bauplan & Baubeschreibung gecheckt?", svg: "denkblase" },
       { typ: "arbeit", zeit: "07:00 – 09:00 Uhr · Block 1", head: b1.head, sub: b1.sub, svg: b1.svg },
@@ -647,7 +651,7 @@ if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length 
   }
 
   // ============================================================================
-  // 2. KLARE 3-MODUS-LOGIK + SAUBERER RESET BEI JEDEM WECHSEL
+  // 2. KLARE 4-MODUS-LOGIK + SAUBERER RESET BEI JEDEM WECHSEL
   // ============================================================================
   function setzeArbeitsbereichZurueck() {
     aufnahmeAktiv = false;
@@ -689,11 +693,16 @@ if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length 
       subSprechen.innerText = "Optional: Kurze Notiz zur Doku";
       sendBtn.innerText = "✅ Doku in 02_Berichte";
       promptBox.innerText = "👷 Kalle fragt: Kurz in einem Satz – welcher Abschnitt für den Bauherrn ist das?";
-    } else {
+    } else if (modus === "Info / Frage") {
       subFotos.innerText = "1. Foto machen (optional)";
       subSprechen.innerText = "2. Frage an Kalle stellen";
       sendBtn.innerText = "✅ Kalle fragen";
       promptBox.innerText = "👷 Kalle: Stell jetzt deine Frage zum Foto!";
+    } else if (modus === "Ticket / Büro") {
+      subFotos.innerText = "Foto anhängen (optional)";
+      subSprechen.innerText = "Bedarf / Mangel fürs Büro ansagen";
+      sendBtn.innerText = "🎫 Ticket an Büro / Kalle Tic";
+      promptBox.innerText = "👷 Kalle: Was brauchst du auf der Baustelle (z. B. Schotter, Material, Gerät) oder was muss im Büro geklärt werden?";
     }
   }
 
@@ -718,12 +727,13 @@ if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length 
         gesammelteFotos.push({ base64: b64, mime: "image/jpeg", dataUrl: dataUrl });
         zeichneFotoGalerie();
 
-        // Im Modus "Info / Frage": Foto anzeigen & Hinweis geben, dass man jetzt oben links auf "Sprache" drückt (überschreibt NICHTS!)
-        if (aktModus === "Info / Frage") {
+        if (aktModus === "Info / Frage" || aktModus === "Ticket / Büro") {
           var fb = document.getElementById("fotoFeedback");
           fb.style.display = "block";
           fb.classList.remove("warn");
-          fb.innerText = "✅ Foto bereit! Tippe jetzt oben rechts auf '🎙️ Sprache' und stell deine Frage dazu.";
+          fb.innerText = (aktModus === "Ticket / Büro")
+            ? "✅ Foto bereit! Tippe jetzt oben rechts auf '🎙️ Sprache' und sag kurz dazu, was gebraucht wird."
+            : "✅ Foto bereit! Tippe jetzt oben rechts auf '🎙️ Sprache' und stell deine Frage dazu.";
         }
         input.value = "";
       };
@@ -745,10 +755,12 @@ if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length 
       return;
     }
     box.style.display = "block";
-    actionRow.style.display = (aktModus === "Info / Frage") ? "none" : "grid";
+    actionRow.style.display = (aktModus === "Info / Frage" || aktModus === "Ticket / Büro") ? "none" : "grid";
 
     gal.innerHTML = gesammelteFotos.map(function(f, idx) {
-      var lbl = (aktModus === "Info / Frage") ? ("Foto " + (idx + 1)) : ((idx === 0) ? "1 Übersicht" : ((idx === 1) ? "2 Zollstock" : "Foto " + (idx + 1)));
+      var lbl = (aktModus === "Info / Frage" || aktModus === "Ticket / Büro")
+        ? ("Foto " + (idx + 1))
+        : ((idx === 0) ? "1 Übersicht" : ((idx === 1) ? "2 Zollstock" : "Foto " + (idx + 1)));
       return '<div class="foto-thumb-box"><img src="' + f.dataUrl + '"><span class="foto-nr-badge">' + lbl + '</span></div>';
     }).join("");
 
@@ -811,7 +823,7 @@ if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length 
   }
 
   // ============================================================================
-  // 4. SPRACHE (BESCHREIBUNG ZU DEN FOTOS ODER FRAGE AN KALLE)
+  // 4. SPRACHE (BESCHREIBUNG ZU DEN FOTOS, FRAGE ODER TICKET AN KALLE TIC)
   // ============================================================================
   function starteOderStoppeSprache(vonKalleAusgeloest) {
     if (aufnahmeAktiv && !vonKalleAusgeloest) {
@@ -819,7 +831,7 @@ if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length 
       return;
     }
     if (aufnahmeAktiv && vonKalleAusgeloest) {
-      return; // Läuft bereits – niemals laufende Aufnahme überschreiben!
+      return;
     }
 
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -906,6 +918,27 @@ if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length 
 
     if (!speichern || !finalText) {
       setzeArbeitsbereichZurueck();
+      return;
+    }
+
+    // MODUS 4: TICKET / BÜRO -> Direkt an Kalle Tic übergeben!
+    if (aktModus === "Ticket / Büro") {
+      document.getElementById("dialogStatus").innerText = "🎫 Ticket wird an Kalle Tic & Büro übergeben...";
+      callBackend("ticket", {
+        mitarbeiter: aktuellerMitarbeiter,
+        projekt: aktProjektName,
+        text: finalText,
+        fotos: gesammelteFotos
+      }).then(function(res) {
+        document.getElementById("dialogStatus").innerText = res.antwort || "🎫 Ticket übergeben!";
+        gesammelteFotos = [];
+        hochgeladeneFotoUrls = [];
+        zeichneFotoGalerie();
+        document.getElementById("fotoFeedback").style.display = "none";
+        sprichFreundlich("Alles klar, dein Ticket ist im Büro angekommen!");
+      }).catch(function(err) {
+        document.getElementById("dialogStatus").innerText = "❌ " + err.message;
+      });
       return;
     }
 
