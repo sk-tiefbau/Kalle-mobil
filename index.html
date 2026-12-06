@@ -467,6 +467,7 @@
   // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
+      window.freigegebeneKachelnGlobal = res.freigegebeneKacheln || null;
       var rm = res.rueckmeldungen || [];
       var banner = document.getElementById("bueroBanner");
       if (rm.length > 0) {
@@ -590,7 +591,11 @@
       b2 = { head: "Aushub / Abtransport & Planum", sub: "LKW-Ladungen notieren, Planum sauber abziehen", svg: "verdichten" };
       b3 = { head: "Verdichtung prüfen & Tagesaufmaß", sub: "1x Übersichtsfoto + 1x Zollstock-Foto machen", svg: "zollstock" };
     }
-
+if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length === 3) {
+      b1 = window.freigegebeneKachelnGlobal[0];
+      b2 = window.freigegebeneKachelnGlobal[1];
+      b3 = window.freigegebeneKachelnGlobal[2];
+    }
     var karten = [
       { typ: "denk", zeit: "07:00 Uhr · Denk-Check 1", head: "Kurz planvoll starten!", sub: "Schachtscheine, VAO, Bauplan & Baubeschreibung gecheckt?", svg: "denkblase" },
       { typ: "arbeit", zeit: "07:00 – 09:00 Uhr · Block 1", head: b1.head, sub: b1.sub, svg: b1.svg },
