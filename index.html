@@ -28,6 +28,11 @@
     .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
     .sec-label { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
 
+    /* BÜRO-RÜCKMELDUNGEN BANNER */
+    .buero-banner { display: none; background: #ecfdf5; border: 2px solid #10b981; border-left: 6px solid #059669; border-radius: 12px; padding: 11px 12px; margin-bottom: 12px; }
+    .buero-banner-item { font-size: 13px; font-weight: 800; color: #065f46; line-height: 1.4; margin-bottom: 4px; }
+    .buero-banner-item:last-child { margin-bottom: 0; }
+
     /* OBEN: HEUTIGER ARBEITSAUFTRAG & DIE 4 UNTERORDNER */
     .auftrag-kopf { background: #eff6ff; border: 2px solid #3b82f6; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .auftrag-titel { font-size: 16px; font-weight: 900; color: #1A365D; margin-bottom: 4px; }
@@ -111,11 +116,18 @@
     .foto-feedback.warn { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
     .preview-img { max-width: 100%; max-height: 160px; border-radius: 8px; margin-top: 8px; display: none; }
 
-    /* UNTEN: KRANKMELDUNG (KOMPAKT) */
-    .krank-card { background: #fff; border: 1.5px solid #fecaca; border-radius: 12px; padding: 12px; }
+    /* UNTEN: KRANK & URLAUB (KOMPAKT) */
+    .abw-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; }
+    .abw-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .abw-tab { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 10px 6px; font-size: 14px; font-weight: 800; text-align: center; cursor: pointer; }
+    .abw-tab.krank.active { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .abw-tab.urlaub.active { border-color: #0284c7; background: #e0f2fe; color: #075985; }
     .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     input[type="date"], input[type="text"], select { width: 100%; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; }
-    .btn-krank { width: 100%; margin-top: 10px; background: #dc2626; color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .abw-btn-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 10px; }
+    .btn-au-foto { background: #475569; color: #fff; border: none; border-radius: 10px; padding: 12px 6px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .btn-abw-send { background: #dc2626; color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn-abw-send.urlaub { background: #0284c7; }
 
     .login-box { max-width: 420px; margin: 40px auto; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); text-align: center; }
     @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.65; } 100% { opacity: 1; } }
@@ -154,6 +166,9 @@
 
 <!-- HAUPT-APP -->
 <div id="appMain" class="container" style="display:none;">
+
+  <!-- BÜRO-RÜCKMELDUNGEN (URLAUB GENEHMIGT / TICKET ERLEDIGT) -->
+  <div id="bueroBanner" class="buero-banner"></div>
 
   <!-- 1. OBEN: ARBEITSAUFTRAG, 4 UNTERORDNER & VISUELLE TAGESTAKTUNG -->
   <div class="card">
@@ -198,7 +213,7 @@
 
     <input type="file" id="fotoInput" accept="image/*" capture="environment" style="display:none;" onchange="verarbeiteUndPruefeFoto(this)">
 
-    <!-- LIVE-GESPRÄCHS-FENSTER (FREISPRECH-INTERVIEW & DIN-BILD) -->
+    <!-- LIVE-GESPRÄCHS-FENSTER (MEHRSTUFIGES FREISPRECH-INTERVIEW & DIN-BILD) -->
     <div id="dialogBox" class="dialog-box">
       <div id="dialogStatus" class="dialog-status">🎙️ Kalle hört zu...</div>
       <div id="kalleBubble" class="kalle-bubble">Moin! Sag mir durch, was anliegt – Aufmaß, Frage oder Info?</div>
@@ -220,9 +235,14 @@
     <div id="fotoFeedback" class="foto-feedback"></div>
   </div>
 
-  <!-- 3. UNTEN: KRANKMELDUNG (KOMPAKT & EINFACH) -->
-  <div class="krank-card">
-    <span class="sec-label" style="color:#991b1b; margin-bottom:4px;">🤒 Krankmeldung (direkt ans Büro)</span>
+  <!-- 3. UNTEN: KRANKMELDUNG & URLAUBSANTRAG (STEUERBÜRO & BÜRO-COCKPIT) -->
+  <div class="abw-card">
+    <span class="sec-label" style="margin-bottom:6px;">📅 Krankmeldung & Urlaubsantrag</span>
+    <div class="abw-tabs">
+      <div class="abw-tab krank active" id="tabKrank" onclick="waehleAbwTyp('Krankmeldung')">🤒 Krankmeldung</div>
+      <div class="abw-tab urlaub" id="tabUrlaub" onclick="waehleAbwTyp('Urlaubsantrag')">🏖️ Urlaubsantrag</div>
+    </div>
+
     <div class="date-row">
       <div>
         <small style="font-weight:700; color:#475569;">Von (erster Tag)</small>
@@ -233,8 +253,16 @@
         <input type="date" id="datumBis">
       </div>
     </div>
-    <button type="button" id="btnKrank" class="btn-krank" onclick="sendeKrankmeldung()">🤒 Krankmeldung absenden</button>
-    <div id="krankStatus" style="margin-top:6px; font-size:13px; font-weight:700; text-align:center;"></div>
+
+    <input type="text" id="abwHinweis" placeholder="Optionaler Hinweis (z. B. AU folgt)..." style="margin-top:8px;">
+    <input type="file" id="abwFotoInput" accept="image/*" capture="environment" style="display:none;" onchange="verarbeiteAbwFoto(this)">
+    <img id="abwFotoPreview" class="preview-img">
+
+    <div class="abw-btn-row">
+      <button type="button" id="btnAbwFoto" class="btn-au-foto" onclick="document.getElementById('abwFotoInput').click()">📷 AU-Foto</button>
+      <button type="button" id="btnAbwSend" class="btn-abw-send" onclick="sendeAbwesenheit()">🤒 Krankmeldung absenden</button>
+    </div>
+    <div id="abwStatus" style="margin-top:6px; font-size:13px; font-weight:700; text-align:center;"></div>
   </div>
 
 </div>
@@ -257,6 +285,8 @@
   var aktProjektName = "Bauhof / Allgemein";
   var gpsCoords = "";
   var aktFotoZweck = "Aufmaß / Fertig";
+  var aktAbwTyp = "Krankmeldung";
+  var abwFoto = { base64: "", mime: "" };
 
   var recognition = null;
   var dialogAktiv = false;
@@ -264,12 +294,15 @@
   var letzteZusammenfassung = "";
   var letzteKategorie = "Tagesaufmaß";
   var besteDeutscheStimme = null;
+  var leereVersuche = 0;
 
+  // Alten Service-Worker-Cache bereinigen, damit Änderungen sofort auf dem Handy ankommen
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(function() {});
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(r) { r.update(); });
+    }).catch(function() {});
   }
 
-  // Natürliche Google-Deutsch-Stimme auf Android vorladen (statt blecherner Standardstimme)
   function waehleBesteDeutscheStimme() {
     if (!("speechSynthesis" in window)) return null;
     var stimmen = window.speechSynthesis.getVoices() || [];
@@ -306,8 +339,17 @@
     if (stimme) u.voice = stimme;
     u.rate = 0.98;
     u.pitch = 1.03;
-    u.onend = function() { if (onEndeCallback) onEndeCallback(); };
-    u.onerror = function() { if (onEndeCallback) onEndeCallback(); };
+
+    var fertigGerufen = false;
+    function done() {
+      if (fertigGerufen) return;
+      fertigGerufen = true;
+      if (onEndeCallback) setTimeout(onEndeCallback, 350);
+    }
+    u.onend = done;
+    u.onerror = done;
+    // Sicherheits-Timer falls Android onend verschluckt
+    setTimeout(done, Math.max(2500, text.length * 75));
     window.speechSynthesis.speak(u);
   }
 
@@ -394,10 +436,22 @@
   }
 
   // ============================================================================
-  // 1. ARBEITSAUFTRAG, 4 UNTERORDNER & VISUELLE TAGESTAKTUNG (07:00 - 16:00)
+  // 1. ARBEITSAUFTRAG, BÜRO-RÜCKMELDUNGEN, 4 UNTERORDNER & TAGESKARTEN
   // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
+      // Büro-Rückmeldungen anzeigen
+      var rm = res.rueckmeldungen || [];
+      var banner = document.getElementById("bueroBanner");
+      if (rm.length > 0) {
+        banner.style.display = "block";
+        banner.innerHTML = rm.map(function(txt) {
+          return '<div class="buero-banner-item">' + txt + '</div>';
+        }).join("");
+      } else {
+        banner.style.display = "none";
+      }
+
       var sel = document.getElementById("projektSelect");
       sel.innerHTML = '<option value="">-- Bauhof / Allgemein --</option>';
       (res.projekte || []).forEach(function(p) {
@@ -533,7 +587,7 @@
   }
 
   // ============================================================================
-  // 2. ANDROID CHROME LIVE-SPRACHE (MEHRSTUFIGES INTERVIEW + FREUNDLICHE STIMME)
+  // 2. ANDROID CHROME LIVE-SPRACHE (STABILES MEHRSTUFEN-INTERVIEW)
   // ============================================================================
   function starteOderStoppeKalleSprache() {
     if (dialogAktiv) {
@@ -550,6 +604,8 @@
     dialogAktiv = true;
     dialogVerlauf = [];
     letzteZusammenfassung = "";
+    leereVersuche = 0;
+
     document.getElementById("dialogBox").style.display = "block";
     document.getElementById("dinCard").style.display = "none";
     document.getElementById("userBubble").style.display = "none";
@@ -587,22 +643,38 @@
         temp += event.results[i][0].transcript;
       }
       erkannterSatz = temp.trim();
-      var ub = document.getElementById("userBubble");
-      ub.style.display = "block";
-      ub.innerText = "🗣️ Du: " + erkannterSatz;
+      if (erkannterSatz) {
+        leereVersuche = 0;
+        var ub = document.getElementById("userBubble");
+        ub.style.display = "block";
+        ub.innerText = "🗣️ Du: " + erkannterSatz;
+      }
     };
 
     recognition.onend = function() {
       if (!dialogAktiv) return;
       if (!erkannterSatz) {
-        document.getElementById("dialogStatus").innerText = "⏸️ Nichts gehört – tippe auf KI-Sprache für neuen Versuch.";
-        beendeSprachDialog(false);
+        // Auf Android nicht sofort auflegen, sondern bis zu 2x kurz nachfassen
+        leereVersuche++;
+        if (leereVersuche <= 2) {
+          document.getElementById("dialogStatus").innerText = "🎙️ Mikrofon noch offen – ich höre...";
+          setTimeout(aktiviereChromeMikrofon, 300);
+        } else {
+          document.getElementById("dialogStatus").innerText = "⏸️ Nichts gehört – tippe auf KI-Sprache für neuen Versuch.";
+          beendeSprachDialog(false);
+        }
         return;
       }
       verarbeiteGesprochenenSatz(erkannterSatz);
     };
 
     recognition.onerror = function(err) {
+      if (!dialogAktiv) return;
+      if (err.error === "no-speech" && leereVersuche < 2) {
+        leereVersuche++;
+        setTimeout(aktiviereChromeMikrofon, 350);
+        return;
+      }
       document.getElementById("dialogStatus").innerText = "⚠️ Mikrofon-Hinweis: " + err.error;
       beendeSprachDialog(false);
     };
@@ -626,7 +698,7 @@
     }).then(function(res) {
       if (!dialogAktiv) return;
       dialogVerlauf.push({ rolle: "Kalle", text: res.antwortSprache });
-      letzteZusammenfassung = res.zusammenfassung || satz;
+      if (res.zusammenfassung) letzteZusammenfassung = res.zusammenfassung;
       letzteKategorie = res.kategorie || "Tagesaufmaß";
 
       document.getElementById("kalleBubble").innerText = "👷 Kalle: " + res.antwortSprache;
@@ -645,7 +717,7 @@
           }
         });
       } else {
-        // Kalle fragt nach und schaltet Mikrofon automatisch wieder scharf
+        // Kalle bleibt im Interview und öffnet das Mikrofon automatisch wieder
         sprichUndStarteMikrofon(res.antwortSprache);
       }
     }).catch(function(err) {
@@ -748,30 +820,71 @@
   }
 
   // ============================================================================
-  // 4. KRANKMELDUNG ABSENDEN
+  // 4. KRANKMELDUNG & URLAUBSANTRAG
   // ============================================================================
-  function sendeKrankmeldung() {
-    var btn = document.getElementById("btnKrank");
-    var st = document.getElementById("krankStatus");
+  function waehleAbwTyp(typ) {
+    aktAbwTyp = typ;
+    var istKrank = (typ === "Krankmeldung");
+    document.getElementById("tabKrank").classList.toggle("active", istKrank);
+    document.getElementById("tabUrlaub").classList.toggle("active", !istKrank);
+    document.getElementById("btnAbwFoto").innerText = istKrank ? "📷 AU-Foto" : "📷 Beleg-Foto";
+    var sendBtn = document.getElementById("btnAbwSend");
+    sendBtn.classList.toggle("urlaub", !istKrank);
+    sendBtn.innerText = istKrank ? "🤒 Krankmeldung absenden" : "🏖️ Urlaubsantrag absenden";
+  }
+
+  function verarbeiteAbwFoto(input) {
+    if (!input.files || !input.files[0]) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var canvas = document.createElement("canvas");
+        var scale = Math.min(1, 1280 / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        abwFoto.base64 = dataUrl.split(",")[1];
+        abwFoto.mime = "image/jpeg";
+        var prev = document.getElementById("abwFotoPreview");
+        prev.src = dataUrl;
+        prev.style.display = "block";
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  function sendeAbwesenheit() {
+    var btn = document.getElementById("btnAbwSend");
+    var st = document.getElementById("abwStatus");
+    var defaultTxt = (aktAbwTyp === "Krankmeldung") ? "🤒 Krankmeldung absenden" : "🏖️ Urlaubsantrag absenden";
+
     btn.disabled = true;
     btn.innerText = "⏳ Wird eingetragen...";
 
     callBackend("senden", {
       payload: {
         mitarbeiter: aktuellerMitarbeiter,
-        kategorie: "Krankmeldung",
+        kategorie: aktAbwTyp,
         datumVon: document.getElementById("datumVon").value,
         datumBis: document.getElementById("datumBis").value,
-        text: "Über Kalle Mobil gemeldet"
+        text: document.getElementById("abwHinweis").value.trim(),
+        fotoBase64: abwFoto.base64,
+        fotoMime: abwFoto.mime
       }
     }).then(function(msg) {
       btn.disabled = false;
-      btn.innerText = "🤒 Krankmeldung absenden";
+      btn.innerText = defaultTxt;
       st.style.color = "#16a34a";
       st.innerText = msg;
+      document.getElementById("abwHinweis").value = "";
+      document.getElementById("abwFotoPreview").style.display = "none";
+      abwFoto = { base64: "", mime: "" };
     }).catch(function(err) {
       btn.disabled = false;
-      btn.innerText = "🤒 Krankmeldung absenden";
+      btn.innerText = defaultTxt;
       st.style.color = "#dc2626";
       st.innerText = "❌ " + err.message;
     });
