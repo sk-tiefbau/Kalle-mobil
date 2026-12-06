@@ -132,7 +132,6 @@
     .mini-btn { border: none; border-radius: 10px; padding: 12px 8px; font-size: 14px; font-weight: 800; cursor: pointer; }
     .mini-send { background: #16a34a; color: #fff; }
     .mini-stop { background: #e2e8f0; color: #1e293b; }
-    .mini-cam { background: #0284c7; color: #fff; width: 100%; margin-bottom: 8px; }
 
     .preview-img { max-width: 100%; max-height: 160px; border-radius: 8px; margin-top: 8px; display: none; }
 
@@ -238,7 +237,7 @@
       <div style="font-size:12px; font-weight:900; color:#0369a1; margin-bottom:6px;">📸 DEINE FOTOS FÜR DIESEN ABSCHNITT:</div>
       <div id="fotoGalerie" class="foto-galerie"></div>
 
-      <div class="dialog-actions" style="margin-top:4px;">
+      <div id="fotoActionRow" class="dialog-actions" style="margin-top:4px;">
         <button type="button" class="mini-btn mini-stop" onclick="document.getElementById('fotoInput').click()">➕ Noch 1 Foto</button>
         <button type="button" class="mini-btn mini-send" id="btnFotosPruefen" onclick="pruefeUndLadeFotosHoch()">📤 Fotos prüfen & hochladen</button>
       </div>
@@ -250,9 +249,6 @@
     <div id="dialogBox" class="dialog-box">
       <div id="dialogStatus" class="dialog-status">🔴 Mikrofon offen – sprich in Ruhe...</div>
       <div id="kallePrompt" class="kalle-prompt">👷 Kalle fragt: Was genau hast du hier gemacht (z. B. Zaun gebaut, Mast gesetzt, Graben geschachtet, Fläche aufgeschottert) und wie sind die Maße?</div>
-
-      <!-- Direkter Foto-Button auch im Frage-Modus -->
-      <button type="button" id="btnFrageFoto" class="mini-btn mini-cam" style="display:none;" onclick="document.getElementById('fotoInput').click()">📷 Foto zur Frage machen</button>
 
       <div id="userBubble" class="user-bubble">...</div>
       <div id="kalleBubble" class="kalle-bubble"></div>
@@ -376,11 +372,11 @@
     function done() {
       if (doneFlag) return;
       doneFlag = true;
-      if (onEnde) setTimeout(onEnde, 250);
+      if (onEnde) setTimeout(onEnde, 200);
     }
     u.onend = done;
     u.onerror = done;
-    setTimeout(done, Math.max(2500, text.length * 75));
+    setTimeout(done, Math.max(2200, text.length * 70));
     window.speechSynthesis.speak(u);
   }
 
@@ -677,26 +673,22 @@
     var subSprechen = document.getElementById("subSprechen");
     var sendBtn = document.getElementById("btnFertigSenden");
     var promptBox = document.getElementById("kallePrompt");
-    var btnFrageFoto = document.getElementById("btnFrageFoto");
 
     if (modus === "Aufmaß") {
       subFotos.innerText = "2 Fotos: 1x Übersicht + 1x Zollstock";
       subSprechen.innerText = "Was gebaut + Maße ansagen";
       sendBtn.innerText = "✅ Aufmaß in 02_Berichte";
       promptBox.innerText = "👷 Kalle fragt: Was genau hast du hier gemacht (z. B. Zaun gebaut, Mast gesetzt, Graben geschachtet, Fläche aufgeschottert) und wie sind die Maße?";
-      btnFrageFoto.style.display = "none";
     } else if (modus === "Doku / Bauherr") {
       subFotos.innerText = "Ringsum Fotos für den Bauherrn";
       subSprechen.innerText = "Optional: Kurze Notiz zur Doku";
       sendBtn.innerText = "✅ Doku in 02_Berichte";
       promptBox.innerText = "👷 Kalle fragt: Kurz in einem Satz – welcher Abschnitt für den Bauherrn ist das?";
-      btnFrageFoto.style.display = "none";
     } else {
-      subFotos.innerText = "Foto vom Problem / Anschluss machen";
-      subSprechen.innerText = "Frage an Kalle stellen";
+      subFotos.innerText = "1. Foto machen (optional)";
+      subSprechen.innerText = "2. Frage an Kalle stellen";
       sendBtn.innerText = "✅ Kalle fragen";
-      promptBox.innerText = "👷 Kalle: Erzähl kurz, was auf dem Foto zu sehen ist und wobei ich helfen soll!";
-      btnFrageFoto.style.display = "block";
+      promptBox.innerText = "👷 Kalle: Stell jetzt deine Frage zum Foto!";
     }
   }
 
@@ -721,8 +713,12 @@
         gesammelteFotos.push({ base64: b64, mime: "image/jpeg", dataUrl: dataUrl });
         zeichneFotoGalerie();
 
+        // Im Modus "Info / Frage": Foto anzeigen & Hinweis geben, dass man jetzt oben links auf "Sprache" drückt (überschreibt NICHTS!)
         if (aktModus === "Info / Frage") {
-          pruefeUndLadeFotosHoch();
+          var fb = document.getElementById("fotoFeedback");
+          fb.style.display = "block";
+          fb.classList.remove("warn");
+          fb.innerText = "✅ Foto bereit! Tippe jetzt oben rechts auf '🎙️ Sprache' und stell deine Frage dazu.";
         }
         input.value = "";
       };
@@ -734,6 +730,7 @@
   function zeichneFotoGalerie() {
     var box = document.getElementById("fotoBox");
     var gal = document.getElementById("fotoGalerie");
+    var actionRow = document.getElementById("fotoActionRow");
     var cnt = gesammelteFotos.length;
     document.getElementById("fotoCountLbl").innerText = String(cnt);
 
@@ -743,8 +740,10 @@
       return;
     }
     box.style.display = "block";
+    actionRow.style.display = (aktModus === "Info / Frage") ? "none" : "grid";
+
     gal.innerHTML = gesammelteFotos.map(function(f, idx) {
-      var lbl = (idx === 0) ? "1 Übersicht" : ((idx === 1) ? "2 Zollstock" : "Foto " + (idx + 1));
+      var lbl = (aktModus === "Info / Frage") ? ("Foto " + (idx + 1)) : ((idx === 0) ? "1 Übersicht" : ((idx === 1) ? "2 Zollstock" : "Foto " + (idx + 1)));
       return '<div class="foto-thumb-box"><img src="' + f.dataUrl + '"><span class="foto-nr-badge">' + lbl + '</span></div>';
     }).join("");
 
@@ -789,14 +788,13 @@
       fb.innerText = "👷 Kalle: " + res.hinweisSprache;
       if (res.nachbessernNoetig) fb.classList.add("warn");
 
-      // Bei "Doku / Bauherr" sind die Fotos direkt fertig gespeichert -> Galerie wieder leeren!
       if (aktModus === "Doku / Bauherr") {
         gesammelteFotos = [];
         zeichneFotoGalerie();
       }
 
       sprichFreundlich(res.hinweisSprache, function() {
-        if (res.frageNachTaetigkeit || aktModus === "Info / Frage") {
+        if (res.frageNachTaetigkeit) {
           starteOderStoppeSprache(true);
         }
       });
@@ -814,6 +812,9 @@
     if (aufnahmeAktiv && !vonKalleAusgeloest) {
       beendeAufnahme(true);
       return;
+    }
+    if (aufnahmeAktiv && vonKalleAusgeloest) {
+      return; // Läuft bereits – niemals laufende Aufnahme überschreiben!
     }
 
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -903,7 +904,7 @@
       return;
     }
 
-    // MODUS 3: INFO / FRAGE -> Kalle schaut sich auch das aktuelle Foto mit an!
+    // MODUS 3: INFO / FRAGE -> Foto + gesprochene Frage direkt an Kalle senden!
     if (aktModus === "Info / Frage") {
       var letztesFoto = gesammelteFotos.length > 0 ? gesammelteFotos[gesammelteFotos.length - 1] : null;
       document.getElementById("dialogStatus").innerText = letztesFoto
@@ -926,10 +927,10 @@
           document.getElementById("dinCard").style.display = "block";
           document.getElementById("dinSvgContainer").innerHTML = holeSkizzeSvg(res.skizzeTyp);
         }
-        // Fotos nach beantworteter Frage wieder leeren, damit die nächste Frage sauber startet
         gesammelteFotos = [];
         hochgeladeneFotoUrls = [];
         zeichneFotoGalerie();
+        document.getElementById("fotoFeedback").style.display = "none";
         sprichFreundlich(res.antwortSprache);
       }).catch(function(err) {
         document.getElementById("dialogStatus").innerText = "❌ " + err.message;
