@@ -43,13 +43,14 @@
     .auftrag-kopf { background: #eff6ff; border: 2px solid #3b82f6; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; }
     .auftrag-titel { font-size: 16px; font-weight: 900; color: #1A365D; margin-bottom: 8px; }
 
-    .mini-schritte-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-    .mini-schritt-box { background: #ffffff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 7px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .mini-schritt-box svg { width: 44px; height: 38px; }
-    .mini-schritt-nr { font-size: 10px; font-weight: 900; color: #2563eb; text-transform: uppercase; }
-    .mini-schritt-lbl { font-size: 11px; font-weight: 800; color: #0f172a; line-height: 1.2; }
-
-    .auftrag-text { font-size: 14px; color: #1e293b; line-height: 1.45; white-space: pre-wrap; background: #ffffff; padding: 9px 10px; border-radius: 9px; border: 1px solid #bfdbfe; }
+    .av-zeilen-liste { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .av-zeile { display: grid; grid-template-columns: 74px 1fr; gap: 9px; align-items: center; background: #ffffff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 7px 9px; }
+    .av-zeile-links { display: flex; flex-direction: column; align-items: center; text-align: center; border-right: 1px solid #e2e8f0; padding-right: 6px; }
+    .av-zeile-links svg { width: 42px; height: 34px; }
+    .mini-schritt-nr { font-size: 9px; font-weight: 900; color: #2563eb; text-transform: uppercase; }
+    .mini-schritt-lbl { font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.15; margin-top: 2px; }
+    .av-zeile-rechts { font-size: 13.5px; font-weight: 700; color: #1e293b; line-height: 1.35; }
+    .av-meta-bar { font-size: 12.5px; color: #334155; background: #f8fafc; border: 1px solid #bfdbfe; border-radius: 8px; padding: 7px 9px; line-height: 1.4; }
 
     /* 4 ORDNER-KACHELN */
     .ordner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
@@ -619,28 +620,82 @@
     grid.innerHTML = html;
   }
 
+function bereinigeAuftragsBeschreibung(raw) {
+    var zeilen = String(raw || "").split(/\r?\n/);
+    var sauberZeilen = [];
+    var ueberspringeUrl = false;
+    for (var i = 0; i < zeilen.length; i++) {
+      var z = zeilen[i].trim();
+      if (!z) continue;
+      if (z.indexOf("Google Maps Navi") !== -1) { ueberspringeUrl = true; continue; }
+      if (ueberspringeUrl && (z.indexOf("http") === 0 || z.indexOf("api=") !== -1)) { continue; }
+      ueberspringeUrl = false;
+      if (z.indexOf("http://") !== -1 || z.indexOf("https://") !== -1 || z.indexOf("%20") !== -1) continue;
+      sauberZeilen.push(z);
+    }
+    return sauberZeilen;
+  }
+
+  function teileAuftragInDreiTeile(sauberZeilen) {
+    var auftragText = "";
+    var metaZeilen = [];
+    sauberZeilen.forEach(function(z) {
+      if (z.indexOf("Auftrag:") === 0) {
+        auftragText = z.replace(/^Auftrag:\s*/i, "").trim();
+      } else if (z.indexOf("Mitarbeiter:") === 0 || z.indexOf("Baustelle:") === 0) {
+        // Steht schon oben im Titel bzw. Badge
+      } else {
+        metaZeilen.push(z);
+      }
+    });
+
+    if (!auftragText) {
+      auftragText = metaZeilen.join(" · ") || "Tagesauftrag laut Arbeitsvorbereitung ausführen.";
+      metaZeilen = [];
+    }
+
+    var saetze = auftragText.split(/(?<=[.!?])\s+|(?:\s*;\s*|\s+und\s+(?=[A-ZÄÖÜ]))/).map(function(s) { return s.trim(); }).filter(Boolean);
+    if (saetze.length === 1) {
+      var woerter = saetze[0].split(/\s+/);
+      if (woerter.length >= 6) {
+        var d = Math.ceil(woerter.length / 3);
+        saetze = [
+          woerter.slice(0, d).join(" "),
+          woerter.slice(d, d * 2).join(" "),
+          woerter.slice(d * 2).join(" ")
+        ];
+      }
+    }
+    return {
+      teil1: saetze[0] || "Baustelle & Material vorbereiten",
+      teil2: saetze[1] || "Hauptarbeit nach Plan ausführen",
+      teil3: saetze.slice(2).join(" ") || "Sauber abschließen & 2 Fotos (Übersicht + Zollstock)",
+      meta: metaZeilen.join("\n")
+    };
+  }
+
   function baueKompakteArbeitsschritte(text) {
     var low = (text || "").toLowerCase();
-    var b1 = { head: "Vorbereiten & Trasse", svg: "zollstock" };
-    var b2 = { head: "Hauptarbeit ausführen", svg: "verdichten" };
-    var b3 = { head: "Verdichten & 2 Fotos", svg: "zollstock" };
+    var b1 = { head: "Vorbereiten", svg: "zollstock" };
+    var b2 = { head: "Ausführen", svg: "verdichten" };
+    var b3 = { head: "Abschluss", svg: "zollstock" };
 
     if (low.indexOf("pflaster") !== -1 || low.indexOf("bord") !== -1 || low.indexOf("gehweg") !== -1) {
       b1 = { head: "Borde & Planum", svg: "verdichten" };
-      b2 = { head: "Pflaster verlegen", svg: "pflaster_check" };
-      b3 = { head: "Abrütteln & Aufmaß", svg: "pflaster_check" };
+      b2 = { head: "Pflaster legen", svg: "pflaster_check" };
+      b3 = { head: "Abrütteln & Maß", svg: "pflaster_check" };
     } else if (low.indexOf("kanal") !== -1 || low.indexOf("schacht") !== -1 || low.indexOf("rohr") !== -1) {
       b1 = { head: "Graben & Verbau", svg: "graben" };
       b2 = { head: "Rohre & Schacht", svg: "kabel_sand" };
-      b3 = { head: "Verdichten & Aufmaß", svg: "verdichten" };
+      b3 = { head: "Verdichten & Maß", svg: "verdichten" };
     } else if (low.indexOf("kabel") !== -1 || low.indexOf("graben") !== -1 || low.indexOf("leerrohr") !== -1) {
-      b1 = { head: "Kabelgraben ausheben", svg: "graben" };
-      b2 = { head: "Kabel & Sandbett", svg: "kabel_sand" };
-      b3 = { head: "Verdichten & Fotos", svg: "verdichten" };
-    } else if (low.indexOf("abbruch") !== -1 || low.indexOf("erdbau") !== -1 || low.indexOf("aushub") !== -1) {
-      b1 = { head: "Sichern & Rückbau", svg: "graben" };
-      b2 = { head: "Aushub & Abfuhr", svg: "verdichten" };
-      b3 = { head: "Planum & Aufmaß", svg: "zollstock" };
+      b1 = { head: "Graben ausheben", svg: "graben" };
+      b2 = { head: "Kabel & Sand", svg: "kabel_sand" };
+      b3 = { head: "Verdichten", svg: "verdichten" };
+    } else if (low.indexOf("abbruch") !== -1 || low.indexOf("erdbau") !== -1 || low.indexOf("aushub") !== -1 || low.indexOf("transport") !== -1 || low.indexOf("logistik") !== -1) {
+      b1 = { head: "Vorbereiten", svg: "graben" };
+      b2 = { head: "Transport / Bau", svg: "verdichten" };
+      b3 = { head: "Übergabe & Doku", svg: "zollstock" };
     }
 
     if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length === 3) {
@@ -649,14 +704,37 @@
       b3 = { head: window.freigegebeneKachelnGlobal[2].head, svg: window.freigegebeneKachelnGlobal[2].svg || "zollstock" };
     }
 
-    var schritte = [b1, b2, b3];
-    document.getElementById("miniSchritteGrid").innerHTML = schritte.map(function(s, idx) {
-      return '<div class="mini-schritt-box">' +
-        '<span class="mini-schritt-nr">Schritt ' + (idx + 1) + '</span>' +
-        holeSkizzeSvg(s.svg) +
-        '<span class="mini-schritt-lbl">' + s.head + '</span>' +
+    var rohText = document.getElementById("auftragText").innerText || text || "";
+    var sauberZeilen = bereinigeAuftragsBeschreibung(rohText);
+    var aufgeteilt = teileAuftragInDreiTeile(sauberZeilen);
+
+    var zeilenDaten = [
+      { schritt: b1, txt: aufgeteilt.teil1 },
+      { schritt: b2, txt: aufgeteilt.teil2 },
+      { schritt: b3, txt: aufgeteilt.teil3 }
+    ];
+
+    var gridEl = document.getElementById("miniSchritteGrid");
+    gridEl.className = "av-zeilen-liste";
+    gridEl.innerHTML = zeilenDaten.map(function(item, idx) {
+      return '<div class="av-zeile">' +
+        '<div class="av-zeile-links">' +
+          '<span class="mini-schritt-nr">Schritt ' + (idx + 1) + '</span>' +
+          holeSkizzeSvg(item.schritt.svg) +
+          '<span class="mini-schritt-lbl">' + item.schritt.head + '</span>' +
+        '</div>' +
+        '<div class="av-zeile-rechts">' + item.txt + '</div>' +
       '</div>';
     }).join("");
+
+    var txtEl = document.getElementById("auftragText");
+    if (aufgeteilt.meta) {
+      txtEl.style.display = "block";
+      txtEl.className = "av-meta-bar";
+      txtEl.innerText = aufgeteilt.meta;
+    } else {
+      txtEl.style.display = "none";
+    }
   }
 
   function holeSkizzeSvg(typ) {
