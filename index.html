@@ -201,17 +201,7 @@
     </div>
 
     <input type="file" id="fotoInput" accept="image/*" capture="environment" style="display:none;" onchange="fuegeFotoHinzu(this)">
-<!-- DIREKTES COPY-PASTE-AUFMASSFELD FÜR UNTERWEGS -->
-    <div id="copyPasteAufmassBox" style="margin-top:12px; background:#f8fafc; border:1.5px solid #94a3b8; border-radius:12px; padding:10px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <span style="font-size:12px; font-weight:900; color:#1A365D;">📋 AUFMASSKARTE EINFÜGEN (COPY &amp; PASTE)</span>
-        <button type="button" onclick="fuegeAusZwischenablageEin()" style="background:#e0f2fe; color:#0369a1; border:1px solid #0284c7; border-radius:8px; padding:4px 9px; font-size:12px; font-weight:800; cursor:pointer;">📥 Einfügen</button>
-      </div>
-      <textarea id="aufmassPasteFeld" rows="3" placeholder="Aufmaß-Block aus dem Chat hier einfügen..." style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:14px; font-family:inherit; resize:vertical;"></textarea>
-      <button type="button" id="btnPasteSenden" onclick="sendeKopierteAufmasskarte()" style="width:100%; margin-top:7px; background:#1A365D; color:#fff; border:none; border-radius:10px; padding:11px; font-size:14px; font-weight:800; cursor:pointer;">✅ Aufmaßkarte in 02_Berichte speichern &amp; leeren</button>
-      <div id="pasteStatus" style="margin-top:6px; font-size:12px; font-weight:800; text-align:center;"></div>
-    </div>
-    
+
     <!-- FOTO-SAMMLER & KALLE FOTO-TÜRSTEHER -->
     <div id="fotoBox" class="foto-box">
       <div style="font-size:12px; font-weight:900; color:#0369a1; margin-bottom:6px;">📸 DEINE FOTOS FÜR DIESEN ABSCHNITT:</div>
@@ -225,7 +215,7 @@
       <div id="fotoFeedback" class="foto-feedback"></div>
     </div>
 
-    <!-- SPRACH- & ANTWORT-FENSTER -->
+    <!-- SPRACH- & ANTWORT-FENSTER (DIREKT SICHTBAR OHNE SCROLLEN) -->
     <div id="dialogBox" class="dialog-box">
       <div id="dialogStatus" class="dialog-status">🔴 Mikrofon offen – sprich in Ruhe...</div>
       <div id="kallePrompt" class="kalle-prompt">👷 Kalle fragt: Was genau hast du hier gemacht (z. B. Zaun gebaut, Mast gesetzt, Graben geschachtet, Fläche aufgeschottert) und wie sind die Maße?</div>
@@ -242,6 +232,17 @@
         <button type="button" class="mini-btn mini-stop" onclick="beendeAufnahme(false)">⏹️ Abbrechen</button>
         <button type="button" class="mini-btn mini-send" id="btnFertigSenden" onclick="beendeAufnahme(true)">✅ Aufmaß in 02_Berichte</button>
       </div>
+    </div>
+
+    <!-- DIREKTES COPY-PASTE-AUFMASSFELD FÜR UNTERWEGS (DARUNTER) -->
+    <div id="copyPasteAufmassBox" style="margin-top:12px; background:#f8fafc; border:1.5px solid #94a3b8; border-radius:12px; padding:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:12px; font-weight:900; color:#1A365D;">📋 AUFMASSKARTE EINFÜGEN (COPY &amp; PASTE)</span>
+        <button type="button" onclick="fuegeAusZwischenablageEin()" style="background:#e0f2fe; color:#0369a1; border:1px solid #0284c7; border-radius:8px; padding:4px 9px; font-size:12px; font-weight:800; cursor:pointer;">📥 Einfügen</button>
+      </div>
+      <textarea id="aufmassPasteFeld" rows="2" placeholder="Aufmaß-Block aus dem Chat hier einfügen..." style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:14px; font-family:inherit; resize:vertical;"></textarea>
+      <button type="button" id="btnPasteSenden" onclick="sendeKopierteAufmasskarte()" style="width:100%; margin-top:7px; background:#1A365D; color:#fff; border:none; border-radius:10px; padding:11px; font-size:14px; font-weight:800; cursor:pointer;">✅ Aufmaßkarte in 02_Berichte speichern &amp; leeren</button>
+      <div id="pasteStatus" style="margin-top:6px; font-size:12px; font-weight:800; text-align:center;"></div>
     </div>
   </div>
 
@@ -325,9 +326,9 @@
     var deStimmen = stimmen.filter(function(v) { return (v.lang || "").toLowerCase().indexOf("de") === 0; });
     if (deStimmen.length === 0) return null;
 
-    var prio = [
-      "florian natural", "katja natural", "conrad natural", "amala natural",
-      "google deutsch", "natural", "neural", "online", "stefan", "anna", "helena"
+   var prio = [
+      "katja natural", "amala natural", "elke natural", "maja natural", "seraphina",
+      "google deutsch", "anna", "helena", "vicki", "petra", "marlene", "female"
     ];
     for (var p = 0; p < prio.length; p++) {
       for (var i = 0; i < deStimmen.length; i++) {
@@ -369,8 +370,8 @@
     u.lang = "de-DE";
     var stimme = besteDeutscheStimme || waehleBesteDeutscheStimme();
     if (stimme) u.voice = stimme;
-    u.rate = 0.94;
-    u.pitch = 1.0;
+    u.rate = 0.96;
+    u.pitch = 1.08;
 
     var doneFlag = false;
     function done() {
