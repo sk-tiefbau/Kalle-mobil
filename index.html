@@ -26,84 +26,46 @@
 
     .container { padding: 12px; max-width: 600px; margin: 0 auto; }
     .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
-    .sec-label { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .sec-label { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
+
+    /* PROJEKT-AUSWAHL GANZ OBEN + GPS-STATUS */
+    .projekt-top-card { background: #fff; border: 2px solid #1A365D; border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
+    .projekt-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .gps-ort-pill { font-size: 11px; font-weight: 800; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+    .projekt-select-top { width: 100%; padding: 10px; border: 2px solid #3b82f6; border-radius: 10px; font-size: 15px; font-weight: 800; color: #0f172a; background: #f8fafc; }
 
     /* BÜRO-RÜCKMELDUNGEN BANNER */
     .buero-banner { display: none; background: #ecfdf5; border: 2px solid #10b981; border-left: 6px solid #059669; border-radius: 12px; padding: 11px 12px; margin-bottom: 12px; }
     .buero-banner-item { font-size: 13px; font-weight: 800; color: #065f46; line-height: 1.4; margin-bottom: 4px; }
     .buero-banner-item:last-child { margin-bottom: 0; }
 
-    /* OBEN: HEUTIGER ARBEITSAUFTRAG & DIE 4 UNTERORDNER */
-    .auftrag-kopf { background: #eff6ff; border: 2px solid #3b82f6; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .auftrag-titel { font-size: 16px; font-weight: 900; color: #1A365D; margin-bottom: 4px; }
-    .auftrag-text { font-size: 14px; color: #1e293b; line-height: 1.45; white-space: pre-wrap; }
+    /* KOMPAKTE ARBEITSVORBEREITUNGS-KARTE MIT 3 INTEGRIERTEN SCHRITT-KÄSTCHEN */
+    .auftrag-kopf { background: #eff6ff; border: 2px solid #3b82f6; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; }
+    .auftrag-titel { font-size: 16px; font-weight: 900; color: #1A365D; margin-bottom: 8px; }
+
+    .mini-schritte-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .mini-schritt-box { background: #ffffff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 7px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .mini-schritt-box svg { width: 44px; height: 38px; }
+    .mini-schritt-nr { font-size: 10px; font-weight: 900; color: #2563eb; text-transform: uppercase; }
+    .mini-schritt-lbl { font-size: 11px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+
+    .auftrag-text { font-size: 14px; color: #1e293b; line-height: 1.45; white-space: pre-wrap; background: #ffffff; padding: 9px 10px; border-radius: 9px; border: 1px solid #bfdbfe; }
 
     /* 4 ORDNER-KACHELN */
     .ordner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
-    .ordner-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #1A365D;
-      color: #fff;
-      text-decoration: none;
-      padding: 9px 10px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 800;
-    }
+    .ordner-btn { display: flex; align-items: center; justify-content: space-between; background: #1A365D; color: #fff; text-decoration: none; padding: 9px 10px; border-radius: 9px; font-size: 12px; font-weight: 800; }
     .ordner-btn.leer { background: #cbd5e1; color: #475569; }
     .ordner-cnt { background: rgba(255,255,255,0.22); padding: 2px 6px; border-radius: 6px; font-size: 11px; }
 
-    /* VISUELLE TAGESKARTEN-LISTE */
-    .takt-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-    .takt-card { display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: center; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 8px 10px; }
-    .takt-card.denk { background: #fefce8; border-color: #facc15; border-left: 5px solid #eab308; }
-    .takt-card.pause { background: #f0fdf4; border-color: #86efac; border-left: 5px solid #16a34a; }
-    .takt-card.arbeit { background: #ffffff; border-color: #93c5fd; border-left: 5px solid #2563eb; }
-    .takt-card.dauer { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border: none; }
-    .takt-img { width: 74px; height: 64px; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #e2e8f0; }
-    .takt-zeit { font-size: 11px; font-weight: 900; color: #2563eb; text-transform: uppercase; }
-    .takt-card.denk .takt-zeit { color: #a16207; }
-    .takt-card.pause .takt-zeit { color: #15803d; }
-    .takt-card.dauer .takt-zeit { color: #fde047; }
-    .takt-head { font-size: 14px; font-weight: 800; margin: 2px 0; }
-    .takt-sub { font-size: 12px; line-height: 1.35; opacity: 0.9; }
-
     /* MITTE: 4 KLARE MODUS-TABS (2x2) + 2 GROSSE HAUPT-BUTTONS */
     .modus-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 12px; }
-    .modus-btn {
-      border: 2px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 11px 6px;
-      font-size: 13px;
-      font-weight: 900;
-      text-align: center;
-      cursor: pointer;
-      color: #334155;
-    }
+    .modus-btn { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 11px 6px; font-size: 13px; font-weight: 900; text-align: center; cursor: pointer; color: #334155; }
     .modus-btn.active { border-color: #1A365D; background: #1A365D; color: #fff; }
     .modus-btn.info.active { border-color: #d97706; background: #d97706; color: #fff; }
     .modus-btn.ticket.active { border-color: #7c3aed; background: #7c3aed; color: #fff; }
 
     .main-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .mega-btn {
-      border: none;
-      border-radius: 16px;
-      padding: 22px 12px;
-      color: #fff;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.16);
-      transition: transform 0.1s;
-    }
+    .mega-btn { border: none; border-radius: 16px; padding: 22px 12px; color: #fff; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.16); transition: transform 0.1s; }
     .mega-btn:active { transform: scale(0.97); }
     .mega-btn .ico { font-size: 36px; line-height: 1; }
     .mega-btn .lbl { font-size: 18px; }
@@ -190,24 +152,29 @@
   <!-- BÜRO-RÜCKMELDUNGEN -->
   <div id="bueroBanner" class="buero-banner"></div>
 
-  <!-- 1. OBEN: ARBEITSAUFTRAG (AB 06:30 UHR), 4 UNTERORDNER & AUTOMATISCHE TAGESBILDER -->
+  <!-- 1. GANZ OBEN: AKTIVE BAUSTELLE / PROJEKTWAHL (MIT AUTOMATISCHER GPS-ORTUNG) -->
+  <div class="projekt-top-card">
+    <div class="projekt-top-row">
+      <span class="sec-label" style="margin:0;">🏗️ Aktuelle Baustelle / Projekt</span>
+      <span id="gpsOrtBadge" class="gps-ort-pill" onclick="orteBaustellePerGps(true)">📡 Per GPS orten</span>
+    </div>
+    <select id="projektSelect" class="projekt-select-top" onchange="wechsleProjektManuell()">
+      <option value="">📍 Neue Baustelle / Bauhof (über GPS-Koordinaten)</option>
+    </select>
+  </div>
+
+  <!-- 2. KOMPAKTE ARBEITSVORBEREITUNGS-KARTE (MIT 3 SCHRITT-KÄSTCHEN + UNTERORDNERN) -->
   <div class="card">
-    <span class="sec-label">📋 Dein Arbeitsauftrag heute (ab 06:30 Uhr)</span>
+    <span class="sec-label">📋 Arbeitsvorbereitung heute (ab 06:30 Uhr)</span>
     <div id="auftragBox" class="auftrag-kopf">
       <div id="auftragTitel" class="auftrag-titel">Lade Baustelle...</div>
+      <div id="miniSchritteGrid" class="mini-schritte-grid"></div>
       <div id="auftragText" class="auftrag-text">Einen Moment...</div>
       <div id="ordnerGrid" class="ordner-grid"></div>
     </div>
-
-    <div id="ausweichProjektBox" style="display:none; margin-bottom:10px;">
-      <select id="projektSelect" onchange="wechsleProjektManuell()"></select>
-    </div>
-
-    <span class="sec-label" style="margin-top:10px;">🗓️ Dein Tagesablauf in Bildern (07:00 – 16:00 Uhr)</span>
-    <div id="taktGrid" class="takt-grid"></div>
   </div>
 
-  <!-- 2. MITTE: 4 KLARE MODI (AUFMASS / DOKU BAUHERR / INFO & FRAGE / TICKET BÜRO) -->
+  <!-- 3. MITTE: 4 KLARE MODI (AUFMASS / DOKU BAUHERR / INFO & FRAGE / TICKET BÜRO) -->
   <div class="card">
     <span class="sec-label">1. Was willst du machen?</span>
 
@@ -219,13 +186,13 @@
     </div>
 
     <div class="main-actions">
-      <button type="button" id="btnFotos" class="mega-btn btn-fotos" onclick="document.getElementById('fotoInput').click()">
+      <button type="button" id="btnFotos" class="mega-btn btn-fotos" onclick="orteBaustellePerGps(false); document.getElementById('fotoInput').click();">
         <span class="ico">📷</span>
         <span class="lbl">Fotos (<span id="fotoCountLbl">0</span>/2)</span>
         <span class="sub" id="subFotos">2 Fotos: 1x Übersicht + 1x Zollstock</span>
       </button>
 
-      <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="starteOderStoppeSprache(false)">
+      <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="orteBaustellePerGps(false); starteOderStoppeSprache(false);">
         <span class="ico">🎙️</span>
         <span class="lbl">Sprache</span>
         <span class="sub" id="subSprechen">Was gebaut + Maße ansagen</span>
@@ -267,7 +234,7 @@
     </div>
   </div>
 
-  <!-- 3. UNTEN: KRANKMELDUNG & URLAUBSANTRAG -->
+  <!-- 4. UNTEN: KRANKMELDUNG & URLAUBSANTRAG -->
   <div class="abw-card">
     <span class="sec-label" style="margin-bottom:6px;">📅 Krankmeldung & Urlaubsantrag</span>
     <div class="abw-tabs">
@@ -314,8 +281,12 @@
 
   var aktuellerMitarbeiter = "";
   var aktProjektId = "";
-  var aktProjektName = "Bauhof / Allgemein";
+  var aktProjektName = "Neue Baustelle / Bauhof";
   var gpsCoords = "";
+  var gpsOrtName = "";
+  var alleProjekteListe = [];
+  var manuellGewaehlt = false;
+
   var aktModus = "Aufmaß";
   var aktAbwTyp = "Krankmeldung";
   var abwFoto = { base64: "", mime: "" };
@@ -334,13 +305,19 @@
     }).catch(function() {});
   }
 
+  // ============================================================================
+  // NATÜRLICHE DEUTSCHE STIMME (OHNE MASCHINENGERATTER)
+  // ============================================================================
   function waehleBesteDeutscheStimme() {
     if (!("speechSynthesis" in window)) return null;
     var stimmen = window.speechSynthesis.getVoices() || [];
     var deStimmen = stimmen.filter(function(v) { return (v.lang || "").toLowerCase().indexOf("de") === 0; });
     if (deStimmen.length === 0) return null;
 
-    var prio = ["google deutsch", "network", "natural", "neural", "anna", "markus", "stefan", "helena"];
+    var prio = [
+      "florian natural", "katja natural", "conrad natural", "amala natural",
+      "google deutsch", "natural", "neural", "online", "stefan", "anna", "helena"
+    ];
     for (var p = 0; p < prio.length; p++) {
       for (var i = 0; i < deStimmen.length; i++) {
         if (deStimmen[i].name.toLowerCase().indexOf(prio[p]) !== -1) {
@@ -358,27 +335,41 @@
     waehleBesteDeutscheStimme();
   }
 
+  function bereinigeTextFuerSprache(raw) {
+    return String(raw || "")
+      .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
+      .replace(/[*#_•|]/g, " ")
+      .replace(/\b02_Berichte\b/gi, "den Tagesberichten")
+      .replace(/\b03_Fotos\b/gi, "den Baustellenfotos")
+      .replace(/\b1x\b/gi, "ein")
+      .replace(/\b2x\b/gi, "zwei")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   function sprichFreundlich(text, onEnde) {
-    if (!("speechSynthesis" in window)) {
+    var sauber = bereinigeTextFuerSprache(text);
+    if (!sauber || !("speechSynthesis" in window)) {
       if (onEnde) onEnde();
       return;
     }
     window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
+    var u = new SpeechSynthesisUtterance(sauber);
     u.lang = "de-DE";
     var stimme = besteDeutscheStimme || waehleBesteDeutscheStimme();
     if (stimme) u.voice = stimme;
-    u.rate = 0.98;
-    u.pitch = 1.03;
+    u.rate = 0.94;
+    u.pitch = 1.0;
+
     var doneFlag = false;
     function done() {
       if (doneFlag) return;
       doneFlag = true;
-      if (onEnde) setTimeout(onEnde, 200);
+      if (onEnde) setTimeout(onEnde, 220);
     }
     u.onend = done;
     u.onerror = done;
-    setTimeout(done, Math.max(2200, text.length * 70));
+    setTimeout(done, Math.max(2400, sauber.length * 75));
     window.speechSynthesis.speak(u);
   }
 
@@ -433,8 +424,8 @@
 
     aktualisiereUhrUndWetter();
     setInterval(aktualisiereUhrUndWetter, 60000);
-    holeGps();
     ladeStartDaten();
+    orteBaustellePerGps(false);
   }
 
   function aktualisiereUhrUndWetter() {
@@ -451,25 +442,80 @@
       });
   }
 
-  function holeGps() {
+  // ============================================================================
+  // AUTOMATISCHE GPS-ORTUNG & PROJEKT-ZUORDNUNG (INKL. NEUER BAUSTELLEN-FALLBACK)
+  // ============================================================================
+  function orteBaustellePerGps(erzwinge) {
     if (!navigator.geolocation) {
       document.getElementById("gpsText").innerText = "📍 GPS aus";
       return;
     }
+    if (erzwinge) {
+      manuellGewaehlt = false;
+      document.getElementById("gpsOrtBadge").innerText = "📡 Orte...";
+    }
+
     navigator.geolocation.getCurrentPosition(function(pos) {
-      gpsCoords = pos.coords.latitude.toFixed(5) + ", " + pos.coords.longitude.toFixed(5);
+      var lat = pos.coords.latitude;
+      var lon = pos.coords.longitude;
+      gpsCoords = lat.toFixed(5) + ", " + lon.toFixed(5);
       document.getElementById("gpsText").innerText = "📍 GPS aktiv";
+
+      fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon + "&zoom=16")
+        .then(function(r) { return r.json(); })
+        .then(function(geo) {
+          var addr = (geo && geo.address) || {};
+          var ort = addr.city || addr.town || addr.village || addr.municipality || "";
+          var strasse = addr.road || "";
+          gpsOrtName = [strasse, ort].filter(Boolean).join(", ");
+          document.getElementById("gpsOrtBadge").innerText = gpsOrtName ? ("📍 " + gpsOrtName) : "📍 GPS aktiv";
+
+          var sel = document.getElementById("projektSelect");
+          if (sel && sel.options.length > 0) {
+            sel.options[0].text = gpsOrtName
+              ? ("📍 Neue Baustelle / Ohne Projekt (" + gpsOrtName + ")")
+              : ("📍 Neue Baustelle / Bauhof (" + gpsCoords + ")");
+          }
+
+          if (!manuellGewaehlt && ort && alleProjekteListe.length > 0) {
+            var ortLow = ort.toLowerCase();
+            var treffer = null;
+            for (var i = 0; i < alleProjekteListe.length; i++) {
+              var pLow = alleProjekteListe[i].name.toLowerCase();
+              if (pLow.indexOf(ortLow) !== -1 || (ortLow === "groitzsch" && pLow.indexOf("groi") !== -1)) {
+                treffer = alleProjekteListe[i];
+                break;
+              }
+            }
+            if (treffer && aktProjektId !== treffer.id) {
+              aktProjektId = treffer.id;
+              aktProjektName = treffer.name;
+              sel.value = treffer.id;
+              callBackend("dateien", { projektId: aktProjektId }).then(function(u) {
+                baueVierOrdnerKacheln(u);
+              });
+            } else if (!aktProjektId) {
+              aktProjektName = gpsOrtName ? ("Ohne Projekt – " + gpsOrtName) : ("Ohne Projekt (" + gpsCoords + ")");
+            }
+          }
+        })
+        .catch(function() {
+          document.getElementById("gpsOrtBadge").innerText = "📍 " + gpsCoords;
+        });
     }, function() {
       document.getElementById("gpsText").innerText = "📍 GPS Standort aus";
+      document.getElementById("gpsOrtBadge").innerText = "📍 GPS aus";
     }, { enableHighAccuracy: true, timeout: 8000 });
   }
 
   // ============================================================================
-  // 1. ARBEITSAUFTRAG (AB 06:30 UHR), 4 UNTERORDNER & AUTOMATISCHE TAGESBILDER
+  // 1. ARBEITSAUFTRAG (AB 06:30 UHR) & 3 INTEGRIERTE ARBEITSSCHRITT-KÄSTCHEN
   // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
       window.freigegebeneKachelnGlobal = res.freigegebeneKacheln || null;
+      alleProjekteListe = res.projekte || [];
+
       var rm = res.rueckmeldungen || [];
       var banner = document.getElementById("bueroBanner");
       if (rm.length > 0) {
@@ -482,8 +528,11 @@
       }
 
       var sel = document.getElementById("projektSelect");
-      sel.innerHTML = '<option value="">-- Bauhof / Allgemein --</option>';
-      (res.projekte || []).forEach(function(p) {
+      var leerLabel = gpsOrtName
+        ? ("📍 Neue Baustelle / Ohne Projekt (" + gpsOrtName + ")")
+        : "📍 Neue Baustelle / Bauhof (über GPS-Koordinaten)";
+      sel.innerHTML = '<option value="">' + leerLabel + '</option>';
+      alleProjekteListe.forEach(function(p) {
         var opt = document.createElement("option");
         opt.value = p.id;
         opt.text = p.name;
@@ -494,7 +543,7 @@
         document.getElementById("auftragTitel").innerText = "⏰ Start ab 06:30 Uhr";
         document.getElementById("auftragText").innerText = "Dein Arbeitsauftrag für heute wird pünktlich um 06:30 Uhr freigeschaltet.";
         baueVierOrdnerKacheln(null);
-        baueTageskartenAutomatisch("");
+        baueKompakteArbeitsschritte("");
         return;
       }
 
@@ -503,24 +552,25 @@
         var e = einsaetze[0];
         aktProjektId = e.projektId || "";
         aktProjektName = e.projektName || e.titel;
+        if (aktProjektId) sel.value = aktProjektId;
         document.getElementById("auftragTitel").innerText = "🏗️ " + (e.projektName || e.titel);
         document.getElementById("auftragText").innerText = e.beschreibung;
         baueVierOrdnerKacheln(e.unterlagen);
-        baueTageskartenAutomatisch(e.titel + " " + e.beschreibung);
+        baueKompakteArbeitsschritte(e.titel + " " + e.beschreibung);
       } else {
-        document.getElementById("auftragTitel").innerText = "Freier Einsatz / Bauhof";
-        document.getElementById("auftragText").innerText = "Heute steht kein fester Kalendereintrag drin – wähle unten kurz deine Baustelle:";
-        document.getElementById("ausweichProjektBox").style.display = "block";
+        document.getElementById("auftragTitel").innerText = "Freier Einsatz / GPS-Baustelle";
+        document.getElementById("auftragText").innerText = "Heute steht kein fester Kalendereintrag drin – oben ist deine Baustelle (oder GPS-Standort) direkt ausgewählt.";
         baueVierOrdnerKacheln(null);
-        baueTageskartenAutomatisch("allgemein");
+        baueKompakteArbeitsschritte("allgemein");
       }
     }).catch(function() {
       document.getElementById("auftragTitel").innerText = "⚠️ Offline / Verbindungsproblem";
-      baueTageskartenAutomatisch("allgemein");
+      baueKompakteArbeitsschritte("allgemein");
     });
   }
 
   function wechsleProjektManuell() {
+    manuellGewaehlt = true;
     var sel = document.getElementById("projektSelect");
     aktProjektId = sel.value;
     aktProjektName = sel.options[sel.selectedIndex].text;
@@ -559,95 +609,60 @@
     grid.innerHTML = html;
   }
 
-  function baueTageskartenAutomatisch(text) {
+  function baueKompakteArbeitsschritte(text) {
     var low = (text || "").toLowerCase();
-    var gw = "allgemein";
+    var b1 = { head: "Vorbereiten & Trasse", svg: "zollstock" };
+    var b2 = { head: "Hauptarbeit ausführen", svg: "verdichten" };
+    var b3 = { head: "Verdichten & 2 Fotos", svg: "zollstock" };
+
     if (low.indexOf("pflaster") !== -1 || low.indexOf("bord") !== -1 || low.indexOf("gehweg") !== -1) {
-      gw = "pflaster";
-    } else if (low.indexOf("kanal") !== -1 || low.indexOf("schacht") !== -1 || low.indexOf("regenwasser") !== -1 || low.indexOf("schmutzwasser") !== -1) {
-      gw = "kanal";
-    } else if (low.indexOf("abbruch") !== -1 || low.indexOf("erdbau") !== -1 || low.indexOf("aushub") !== -1 || low.indexOf("planum") !== -1) {
-      gw = "abbruch";
-    } else if (low.indexOf("kabel") !== -1 || low.indexOf("graben") !== -1 || low.indexOf("leerrohr") !== -1 || low.indexOf("strom") !== -1) {
-      gw = "kabel";
-    }
-
-    var b1 = { head: "Tagesaufgabe & Material vorbereiten", sub: "Pläne, Werkzeug & Fahrzeuge checken", svg: "zollstock" };
-    var b2 = { head: "Hauptarbeit sauber ausführen", sub: "Bei Unklarheiten kurz Foto machen & Kalle fragen", svg: "verdichten" };
-    var b3 = { head: "Aufräumen, Fotos & Doku", sub: "2 Fotos (1x Übersicht + 1x Zollstock) fürs Büro", svg: "zollstock" };
-
-    if (gw === "kabel") {
-      b1 = { head: "Graben ausheben & Trasse freilegen", sub: "Schachtscheine beachten, Tiefe & Flucht einhalten", svg: "graben" };
-      b2 = { head: "Kabel / Leerrohre verlegen & einsanden", sub: "Sandbett, Warnband & Schutzabstand einhalten", svg: "kabel_sand" };
-      b3 = { head: "Lagenweise verdichten & Deckenschluss", sub: "1x Übersichtsfoto + 1x Zollstock-Foto machen", svg: "verdichten" };
-    } else if (gw === "kanal") {
-      b1 = { head: "Kanalgraben & Verbau sichern", sub: "Böschung / Verbau & Sohlengefälle prüfen", svg: "graben" };
-      b2 = { head: "Rohre & Schachtringe versetzen", sub: "Muffen sauber, Gefälle mit Laser prüfen", svg: "kabel_sand" };
-      b3 = { head: "Leitungszone verdichten & Aufmaß", sub: "1x Übersichtsfoto + 1x Zollstock-Foto vor Verfüllung", svg: "verdichten" };
-    } else if (gw === "pflaster") {
-      b1 = { head: "Borde setzen & Tragschicht abziehen", sub: "Schnur & Gefälle (min. 2,5 %) genau einhalten", svg: "verdichten" };
-      b2 = { head: "Pflaster verlegen & sauber zuschneiden", sub: "Fugenbild & Flucht laufend kontrollieren", svg: "pflaster_check" };
-      b3 = { head: "Einkehren, abrütteln & Aufmaß", sub: "Fläche auf Ebenheit prüfen + Zollstock-Fotos", svg: "pflaster_check" };
-    } else if (gw === "abbruch") {
-      b1 = { head: "Baustelle sichern & Rückbau starten", sub: "Leitungen schützen, Material sauber trennen", svg: "graben" };
-      b2 = { head: "Aushub / Abtransport & Planum", sub: "LKW-Ladungen notieren, Planum sauber abziehen", svg: "verdichten" };
-      b3 = { head: "Verdichtung prüfen & Tagesaufmaß", sub: "1x Übersichtsfoto + 1x Zollstock-Foto machen", svg: "zollstock" };
+      b1 = { head: "Borde & Planum", svg: "verdichten" };
+      b2 = { head: "Pflaster verlegen", svg: "pflaster_check" };
+      b3 = { head: "Abrütteln & Aufmaß", svg: "pflaster_check" };
+    } else if (low.indexOf("kanal") !== -1 || low.indexOf("schacht") !== -1 || low.indexOf("rohr") !== -1) {
+      b1 = { head: "Graben & Verbau", svg: "graben" };
+      b2 = { head: "Rohre & Schacht", svg: "kabel_sand" };
+      b3 = { head: "Verdichten & Aufmaß", svg: "verdichten" };
+    } else if (low.indexOf("kabel") !== -1 || low.indexOf("graben") !== -1 || low.indexOf("leerrohr") !== -1) {
+      b1 = { head: "Kabelgraben ausheben", svg: "graben" };
+      b2 = { head: "Kabel & Sandbett", svg: "kabel_sand" };
+      b3 = { head: "Verdichten & Fotos", svg: "verdichten" };
+    } else if (low.indexOf("abbruch") !== -1 || low.indexOf("erdbau") !== -1 || low.indexOf("aushub") !== -1) {
+      b1 = { head: "Sichern & Rückbau", svg: "graben" };
+      b2 = { head: "Aushub & Abfuhr", svg: "verdichten" };
+      b3 = { head: "Planum & Aufmaß", svg: "zollstock" };
     }
 
     if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length === 3) {
-      b1 = window.freigegebeneKachelnGlobal[0];
-      b2 = window.freigegebeneKachelnGlobal[1];
-      b3 = window.freigegebeneKachelnGlobal[2];
+      b1 = { head: window.freigegebeneKachelnGlobal[0].head, svg: window.freigegebeneKachelnGlobal[0].svg || "zollstock" };
+      b2 = { head: window.freigegebeneKachelnGlobal[1].head, svg: window.freigegebeneKachelnGlobal[1].svg || "verdichten" };
+      b3 = { head: window.freigegebeneKachelnGlobal[2].head, svg: window.freigegebeneKachelnGlobal[2].svg || "zollstock" };
     }
 
-    var karten = [
-      { typ: "denk", zeit: "07:00 Uhr · Denk-Check 1", head: "Kurz planvoll starten!", sub: "Schachtscheine, VAO, Bauplan & Baubeschreibung gecheckt?", svg: "denkblase" },
-      { typ: "arbeit", zeit: "07:00 – 09:00 Uhr · Block 1", head: b1.head, sub: b1.sub, svg: b1.svg },
-      { typ: "pause", zeit: "09:00 – 09:30 Uhr · Pause", head: "Frühstückspause", sub: "Kurz durchschnaufen & Kaffee trinken", svg: "pause" },
-      { typ: "denk", zeit: "09:30 Uhr · Denk-Check 2", head: "2 Sekunden checken!", sub: "Passt Maß, Gefälle & Material noch zum Plan?", svg: "denkblase" },
-      { typ: "arbeit", zeit: "09:30 – 12:30 Uhr · Block 2", head: b2.head, sub: b2.sub, svg: b2.svg },
-      { typ: "pause", zeit: "12:30 – 13:00 Uhr · Pause", head: "Mittagspause", sub: "Essen & Kraft tanken für den Endspurt", svg: "pause" },
-      { typ: "denk", zeit: "13:00 Uhr · Denk-Check 3", head: "Endspurt-Check!", sub: "Vor dem Zuschütten: Übersichtsfoto + Zollstock-Foto gemacht?", svg: "denkblase" },
-      { typ: "arbeit", zeit: "13:00 – 16:00 Uhr · Block 3", head: b3.head, sub: b3.sub, svg: b3.svg },
-      { typ: "dauer", zeit: "Jederzeit · Live-Kollege", head: "Kurz mal checken, nichts verpassen – 2 Fotos machen, Kalle fragen!", sub: "1x Übersicht + 1x Zollstock machen – Kalle sagt sofort ob's passt!", svg: "kalle_hilfe" }
-    ];
-
-    var html = "";
-    karten.forEach(function(k) {
-      html += '<div class="takt-card ' + k.typ + '">' +
-              '<div class="takt-img">' + holeSkizzeSvg(k.svg) + '</div>' +
-              '<div>' +
-                '<div class="takt-zeit">' + k.zeit + '</div>' +
-                '<div class="takt-head">' + k.head + '</div>' +
-                '<div class="takt-sub">' + k.sub + '</div>' +
-              '</div></div>';
-    });
-    document.getElementById("taktGrid").innerHTML = html;
+    var schritte = [b1, b2, b3];
+    document.getElementById("miniSchritteGrid").innerHTML = schritte.map(function(s, idx) {
+      return '<div class="mini-schritt-box">' +
+        '<span class="mini-schritt-nr">Schritt ' + (idx + 1) + '</span>' +
+        holeSkizzeSvg(s.svg) +
+        '<span class="mini-schritt-lbl">' + s.head + '</span>' +
+      '</div>';
+    }).join("");
   }
 
   function holeSkizzeSvg(typ) {
-    if (typ === "denkblase") {
-      return '<svg viewBox="0 0 80 64" width="74" height="64"><circle cx="28" cy="40" r="14" fill="#fde047" stroke="#854d0e" stroke-width="2"/><circle cx="24" cy="37" r="2" fill="#854d0e"/><path d="M22 45 Q28 49 34 45" stroke="#854d0e" stroke-width="2" fill="none"/><ellipse cx="55" cy="20" rx="19" ry="13" fill="#fff" stroke="#eab308" stroke-width="2"/><text x="55" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#a16207">? !</text></svg>';
-    }
-    if (typ === "pause") {
-      return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="20" y="26" width="32" height="24" rx="4" fill="#16a34a"/><path d="M52 30 Q62 30 62 38 Q62 46 52 46" stroke="#16a34a" stroke-width="4" fill="none"/><path d="M28 18 Q30 12 28 8 M38 18 Q40 12 38 8" stroke="#64748b" stroke-width="2" fill="none"/></svg>';
-    }
     if (typ === "graben") {
-      return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="0" y="18" width="22" height="46" fill="#92400e"/><rect x="58" y="18" width="22" height="46" fill="#92400e"/><rect x="22" y="48" width="36" height="16" fill="#78350f"/><path d="M40 10 L40 42 M33 35 L40 43 L47 35" stroke="#2563eb" stroke-width="3" fill="none"/><text x="40" y="59" font-size="10" font-weight="bold" text-anchor="middle" fill="#fff">0,80m</text></svg>';
+      return '<svg viewBox="0 0 80 64"><rect x="0" y="18" width="22" height="46" fill="#92400e"/><rect x="58" y="18" width="22" height="46" fill="#92400e"/><rect x="22" y="48" width="36" height="16" fill="#78350f"/><path d="M40 10 L40 42 M33 35 L40 43 L47 35" stroke="#2563eb" stroke-width="3" fill="none"/></svg>';
     }
     if (typ === "kabel_sand") {
-      return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="6" y="14" width="68" height="44" fill="#fde68a" stroke="#d97706" stroke-width="2"/><circle cx="28" cy="38" r="8" fill="#ea580c"/><circle cx="52" cy="38" r="6" fill="#1e293b"/><text x="40" y="24" font-size="9" font-weight="bold" text-anchor="middle" fill="#92400e">SAND + WARN</text><path d="M12 28 L68 28" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/></svg>';
+      return '<svg viewBox="0 0 80 64"><rect x="6" y="14" width="68" height="44" fill="#fde68a" stroke="#d97706" stroke-width="2"/><circle cx="28" cy="38" r="8" fill="#ea580c"/><circle cx="52" cy="38" r="6" fill="#1e293b"/><path d="M12 28 L68 28" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/></svg>';
     }
     if (typ === "verdichten") {
-      return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="10" y="46" width="60" height="12" fill="#94a3b8"/><rect x="24" y="26" width="26" height="18" rx="3" fill="#eab308" stroke="#0f172a" stroke-width="2"/><path d="M48 26 L60 12" stroke="#0f172a" stroke-width="3"/><path d="M14 32 L14 42 M66 32 L66 42" stroke="#16a34a" stroke-width="3"/><path d="M58 6 L63 11 L73 2" stroke="#16a34a" stroke-width="3" fill="none"/></svg>';
+      return '<svg viewBox="0 0 80 64"><rect x="10" y="46" width="60" height="12" fill="#94a3b8"/><rect x="24" y="26" width="26" height="18" rx="3" fill="#eab308" stroke="#0f172a" stroke-width="2"/><path d="M48 26 L60 12" stroke="#0f172a" stroke-width="3"/><path d="M58 6 L63 11 L73 2" stroke="#16a34a" stroke-width="3" fill="none"/></svg>';
     }
     if (typ === "pflaster_check") {
-      return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="4" y="10" width="32" height="44" rx="4" fill="#fee2e2"/><path d="M6 34 Q20 44 34 34" stroke="#dc2626" stroke-width="3" fill="none"/><text x="20" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#dc2626">✗ Delle</text><rect x="44" y="10" width="32" height="44" rx="4" fill="#dcfce7"/><line x1="46" y1="34" x2="74" y2="34" stroke="#16a34a" stroke-width="3"/><text x="60" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#16a34a">✓ Plan</text></svg>';
+      return '<svg viewBox="0 0 80 64"><rect x="4" y="10" width="32" height="44" rx="4" fill="#fee2e2"/><path d="M6 34 Q20 44 34 34" stroke="#dc2626" stroke-width="3" fill="none"/><rect x="44" y="10" width="32" height="44" rx="4" fill="#dcfce7"/><line x1="46" y1="34" x2="74" y2="34" stroke="#16a34a" stroke-width="3"/></svg>';
     }
-    if (typ === "zollstock") {
-      return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="10" y="22" width="60" height="16" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="2"/><line x1="20" y1="22" x2="20" y2="30" stroke="#000" stroke-width="2"/><line x1="30" y1="22" x2="30" y2="32" stroke="#000" stroke-width="2"/><line x1="40" y1="22" x2="40" y2="30" stroke="#000" stroke-width="2"/><line x1="50" y1="22" x2="50" y2="32" stroke="#000" stroke-width="2"/><text x="40" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">Totale + Maß</text></svg>';
-    }
-    return '<svg viewBox="0 0 80 64" width="74" height="64"><rect x="14" y="20" width="36" height="26" rx="5" fill="#0284c7"/><circle cx="32" cy="33" r="7" fill="#fff"/><circle cx="60" cy="22" r="10" fill="#facc15"/><text x="60" y="26" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">?</text></svg>';
+    return '<svg viewBox="0 0 80 64"><rect x="10" y="22" width="60" height="16" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="2"/><line x1="20" y1="22" x2="20" y2="30" stroke="#000" stroke-width="2"/><line x1="30" y1="22" x2="30" y2="32" stroke="#000" stroke-width="2"/><line x1="40" y1="22" x2="40" y2="30" stroke="#000" stroke-width="2"/><line x1="50" y1="22" x2="50" y2="32" stroke="#000" stroke-width="2"/></svg>';
   }
 
   // ============================================================================
@@ -676,6 +691,7 @@
     document.querySelectorAll(".modus-btn").forEach(function(b) { b.classList.remove("active"); });
     el.classList.add("active");
     aktModus = modus;
+    orteBaustellePerGps(false);
     setzeArbeitsbereichZurueck();
 
     var subFotos = document.getElementById("subFotos");
@@ -732,8 +748,8 @@
           fb.style.display = "block";
           fb.classList.remove("warn");
           fb.innerText = (aktModus === "Ticket / Büro")
-            ? "✅ Foto bereit! Tippe jetzt oben rechts auf '🎙️ Sprache' und sag kurz dazu, was gebraucht wird."
-            : "✅ Foto bereit! Tippe jetzt oben rechts auf '🎙️ Sprache' und stell deine Frage dazu.";
+            ? "✅ Foto bereit! Tippe jetzt auf 'Sprache' und sag kurz dazu, was gebraucht wird."
+            : "✅ Foto bereit! Tippe jetzt auf 'Sprache' und stell deine Frage dazu.";
         }
         input.value = "";
       };
@@ -779,7 +795,7 @@
       var fb = document.getElementById("fotoFeedback");
       fb.style.display = "block";
       fb.classList.add("warn");
-      var warnTxt = "Halt! Für ein Aufmaß brauche ich 2 Fotos: 1x Übersicht und 1x Detail mit Zollstock. Mach bitte noch das zweite Foto!";
+      var warnTxt = "Halt! Für ein Aufmaß brauche ich zwei Fotos: ein Übersichtsfoto und ein Detailfoto mit Zollstock. Mach bitte noch das zweite Foto.";
       fb.innerText = "👷 Kalle: " + warnTxt;
       sprichFreundlich(warnTxt);
       return;
@@ -921,12 +937,17 @@
       return;
     }
 
-    // MODUS 4: TICKET / BÜRO -> Direkt an Kalle Tic übergeben!
+    var projektMitOrt = aktProjektName;
+    if (!aktProjektId && gpsOrtName) {
+      projektMitOrt = "Ohne Projekt (" + gpsOrtName + ")";
+    }
+
+    // MODUS 4: TICKET / BÜRO
     if (aktModus === "Ticket / Büro") {
       document.getElementById("dialogStatus").innerText = "🎫 Ticket wird an Kalle Tic & Büro übergeben...";
       callBackend("ticket", {
         mitarbeiter: aktuellerMitarbeiter,
-        projekt: aktProjektName,
+        projekt: projektMitOrt,
         text: finalText,
         fotos: gesammelteFotos
       }).then(function(res) {
@@ -935,14 +956,14 @@
         hochgeladeneFotoUrls = [];
         zeichneFotoGalerie();
         document.getElementById("fotoFeedback").style.display = "none";
-        sprichFreundlich("Alles klar, dein Ticket ist im Büro angekommen!");
+        sprichFreundlich("Alles klar, dein Ticket ist im Büro angekommen.");
       }).catch(function(err) {
         document.getElementById("dialogStatus").innerText = "❌ " + err.message;
       });
       return;
     }
 
-    // MODUS 3: INFO / FRAGE -> Foto + gesprochene Frage direkt an Kalle senden!
+    // MODUS 3: INFO / FRAGE
     if (aktModus === "Info / Frage") {
       var letztesFoto = gesammelteFotos.length > 0 ? gesammelteFotos[gesammelteFotos.length - 1] : null;
       document.getElementById("dialogStatus").innerText = letztesFoto
@@ -954,7 +975,7 @@
         fotoBase64: letztesFoto ? letztesFoto.base64 : "",
         fotoMime: letztesFoto ? letztesFoto.mime : "",
         mitarbeiter: aktuellerMitarbeiter,
-        projektName: aktProjektName,
+        projektName: projektMitOrt,
         gps: gpsCoords
       }).then(function(res) {
         document.getElementById("dialogStatus").innerText = "✅ Antwort von Kalle:";
@@ -976,7 +997,7 @@
       return;
     }
 
-    // MODUS 1 & 2: AUFMASS oder DOKU -> Zusammen mit Foto-Links in 02_Berichte speichern & Galerie sofort leeren!
+    // MODUS 1 & 2: AUFMASS oder DOKU
     var kat = (aktModus === "Aufmaß") ? "Tagesaufmaß" : "Baustellendoku Bauherr";
     document.getElementById("dialogStatus").innerText = "💾 Wird in 02_Berichte & Büro gespeichert...";
     callBackend("senden", {
@@ -984,8 +1005,8 @@
         mitarbeiter: aktuellerMitarbeiter,
         kategorie: kat,
         projektId: aktProjektId,
-        projektName: aktProjektName,
-        text: finalText,
+        projektName: projektMitOrt,
+        text: finalText + (gpsOrtName ? (" [GPS-Ort: " + gpsOrtName + "]") : ""),
         fotoUrls: hochgeladeneFotoUrls,
         gps: gpsCoords
       }
@@ -995,7 +1016,7 @@
       hochgeladeneFotoUrls = [];
       zeichneFotoGalerie();
       document.getElementById("fotoFeedback").style.display = "none";
-      sprichFreundlich("Alles klar, ist zusammen mit deinen Fotos gespeichert!");
+      sprichFreundlich("Alles klar, ist zusammen mit deinen Fotos gespeichert.");
     }).catch(function(err) {
       document.getElementById("dialogStatus").innerText = "❌ " + err.message;
     });
