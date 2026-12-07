@@ -200,7 +200,17 @@
     </div>
 
     <input type="file" id="fotoInput" accept="image/*" capture="environment" style="display:none;" onchange="fuegeFotoHinzu(this)">
-
+<!-- DIREKTES COPY-PASTE-AUFMASSFELD FÜR UNTERWEGS -->
+    <div id="copyPasteAufmassBox" style="margin-top:12px; background:#f8fafc; border:1.5px solid #94a3b8; border-radius:12px; padding:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:12px; font-weight:900; color:#1A365D;">📋 AUFMASSKARTE EINFÜGEN (COPY &amp; PASTE)</span>
+        <button type="button" onclick="fuegeAusZwischenablageEin()" style="background:#e0f2fe; color:#0369a1; border:1px solid #0284c7; border-radius:8px; padding:4px 9px; font-size:12px; font-weight:800; cursor:pointer;">📥 Einfügen</button>
+      </div>
+      <textarea id="aufmassPasteFeld" rows="3" placeholder="Aufmaß-Block aus dem Chat hier einfügen..." style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:14px; font-family:inherit; resize:vertical;"></textarea>
+      <button type="button" id="btnPasteSenden" onclick="sendeKopierteAufmasskarte()" style="width:100%; margin-top:7px; background:#1A365D; color:#fff; border:none; border-radius:10px; padding:11px; font-size:14px; font-weight:800; cursor:pointer;">✅ Aufmaßkarte in 02_Berichte speichern &amp; leeren</button>
+      <div id="pasteStatus" style="margin-top:6px; font-size:12px; font-weight:800; text-align:center;"></div>
+    </div>
+    
     <!-- FOTO-SAMMLER & KALLE FOTO-TÜRSTEHER -->
     <div id="fotoBox" class="foto-box">
       <div style="font-size:12px; font-weight:900; color:#0369a1; margin-bottom:6px;">📸 DEINE FOTOS FÜR DIESEN ABSCHNITT:</div>
@@ -915,7 +925,61 @@
       recognition.start();
     } catch (e) {}
   }
+function fuegeAusZwischenablageEin() {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      document.getElementById("aufmassPasteFeld").focus();
+      return;
+    }
+    navigator.clipboard.readText().then(function(txt) {
+      if (txt) document.getElementById("aufmassPasteFeld").value = txt;
+    }).catch(function() {
+      document.getElementById("aufmassPasteFeld").focus();
+    });
+  }
 
+  function sendeKopierteAufmasskarte() {
+    var feld = document.getElementById("aufmassPasteFeld");
+    var st = document.getElementById("pasteStatus");
+    var btn = document.getElementById("btnPasteSenden");
+    var inhalt = (feld.value || "").trim();
+    if (!inhalt) {
+      st.style.color = "#dc2626";
+      st.innerText = "⚠️ Bitte zuerst eine Aufmaßkarte einfügen.";
+      return;
+    }
+
+    var projektMitOrt = aktProjektName;
+    if (!aktProjektId && gpsOrtName) {
+      projektMitOrt = "Ohne Projekt (" + gpsOrtName + ")";
+    }
+
+    btn.disabled = true;
+    btn.innerText = "⏳ Wird in 02_Berichte gespeichert...";
+    callBackend("senden", {
+      payload: {
+        mitarbeiter: aktuellerMitarbeiter,
+        kategorie: "Aufmaßkarte (Copy-Paste)",
+        projektId: aktProjektId,
+        projektName: projektMitOrt,
+        text: inhalt + (gpsOrtName ? (" [GPS-Ort: " + gpsOrtName + "]") : ""),
+        fotoUrls: hochgeladeneFotoUrls,
+        gps: gpsCoords
+      }
+    }).then(function(msg) {
+      btn.disabled = false;
+      btn.innerText = "✅ Aufmaßkarte in 02_Berichte speichern & leeren";
+      feld.value = "";
+      st.style.color = "#16a34a";
+      st.innerText = msg + " (Bereit für nächste Karte!)";
+    }).catch(function(err) {
+      btn.disabled = false;
+      btn.innerText = "✅ Aufmaßkarte in 02_Berichte speichern & leeren";
+      st.style.color = "#dc2626";
+      st.innerText = "❌ " + err.message;
+    });
+  }
+
+  
   function beendeAufnahme(speichern) {
     aufnahmeAktiv = false;
     if (recognition) {
