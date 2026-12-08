@@ -739,6 +739,9 @@ function bereinigeAuftragsBeschreibung(raw) {
   }
 
   function holeSkizzeSvg(typ) {
+    if (typ && String(typ).indexOf("http") === 0) {
+      return '<img src="' + typ + '" alt="SK Piktogramm" style="width:78px;height:78px;object-fit:contain;border-radius:8px;border:2px solid #1b4332;background:#f8f6f0;display:block;margin:2px auto;cursor:pointer;" onclick="window.open(this.src.replace(\'&sz=w600\',\'&sz=w1200\'),\'_blank\')">';
+    }
     if (typ === "graben") {
       return '<svg viewBox="0 0 80 64"><rect x="0" y="18" width="22" height="46" fill="#92400e"/><rect x="58" y="18" width="22" height="46" fill="#92400e"/><rect x="22" y="48" width="36" height="16" fill="#78350f"/><path d="M40 10 L40 42 M33 35 L40 43 L47 35" stroke="#2563eb" stroke-width="3" fill="none"/></svg>';
     }
