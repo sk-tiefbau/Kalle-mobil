@@ -675,34 +675,46 @@ function bereinigeAuftragsBeschreibung(raw) {
     };
   }
 
+ var SK_FALLBACK_PIKS = {
+    "PIK-01": { titel: "Kabel legen", regel: "Kabel spannungsfrei auf sauberem Sandbett im Graben verlegen, einsanden und mit Trassenwarnband abdecken.", svg: "kabel_sand" },
+    "PIK-02": { titel: "Haufwerk sichern", regel: "Haufwerk mit dem Baggerlöffel glatt abziehen und andrücken, damit Regenwasser abläuft.", svg: "verdichten" },
+    "PIK-03": { titel: "Baustellenordnung", regel: "Material und Werkzeuge ausschließlich in der markierten Lagerzone ablegen und Fahrwege freihalten.", svg: "zollstock" },
+    "PIK-07": { titel: "Graben ausschachten", regel: "Leitungsgraben exakt nach vorgegebener Trasse und Tiefe ausheben und Grabensohle sauber abziehen.", svg: "graben" },
+    "PIK-08": { titel: "50 cm Grabenabstand", regel: "Zwischen Grabenkante und Aushub zwingend mindestens 50 cm Schutzstreifen einhalten.", svg: "graben" },
+    "PIK-10": { titel: "Pflastern", regel: "Splittbettung exakt auf Gefälle abziehen, Pflastersteine nach Schnur verlegen, verfugen und mit Gummimatte abrütteln.", svg: "pflaster_check" },
+    "PIK-13": { titel: "Schacht setzen", regel: "Schachtunterteil auf verdichteter Tragschicht in Waage setzen, Rohranschlüsse dicht einbinden und Schachtringe lotrecht versetzen.", svg: "kabel_sand" },
+    "PIK-14": { titel: "Auskoffern & verladen", regel: "Fläche exakt auf vorgegebene Auskoffertiefe ausheben und Aushub direkt auf Kipper-LKW verladen.", svg: "graben" },
+    "PIK-15": { titel: "Tragschicht einbauen", regel: "Frostschutz- bzw. Schottertragschicht lagenweise profilgerecht einbauen und bis zur Tragfähigkeit verdichten.", svg: "verdichten" },
+    "PIK-17": { titel: "Messen & Denken", regel: "Vor jedem Baubeginn zuerst Pläne prüfen, Trasse und Sollhöhen sauber einmessen und anzeichnen.", svg: "zollstock" }
+  };
+
   function baueKompakteArbeitsschritte(text) {
     var low = (text || "").toLowerCase();
-    var b1 = { head: "Vorbereiten", svg: "zollstock" };
-    var b2 = { head: "Ausführen", svg: "verdichten" };
-    var b3 = { head: "Abschluss", svg: "zollstock" };
+    var p1 = SK_FALLBACK_PIKS["PIK-17"];
+    var p2 = SK_FALLBACK_PIKS["PIK-14"];
+    var p3 = SK_FALLBACK_PIKS["PIK-03"];
 
     if (low.indexOf("pflaster") !== -1 || low.indexOf("bord") !== -1 || low.indexOf("gehweg") !== -1) {
-      b1 = { head: "Borde & Planum", svg: "verdichten" };
-      b2 = { head: "Pflaster legen", svg: "pflaster_check" };
-      b3 = { head: "Abrütteln & Maß", svg: "pflaster_check" };
+      p2 = SK_FALLBACK_PIKS["PIK-10"];
+      p3 = SK_FALLBACK_PIKS["PIK-15"];
     } else if (low.indexOf("kanal") !== -1 || low.indexOf("schacht") !== -1 || low.indexOf("rohr") !== -1) {
-      b1 = { head: "Graben & Verbau", svg: "graben" };
-      b2 = { head: "Rohre & Schacht", svg: "kabel_sand" };
-      b3 = { head: "Verdichten & Maß", svg: "verdichten" };
+      p1 = SK_FALLBACK_PIKS["PIK-07"];
+      p2 = SK_FALLBACK_PIKS["PIK-13"];
+      p3 = SK_FALLBACK_PIKS["PIK-08"];
     } else if (low.indexOf("kabel") !== -1 || low.indexOf("graben") !== -1 || low.indexOf("leerrohr") !== -1) {
-      b1 = { head: "Graben ausheben", svg: "graben" };
-      b2 = { head: "Kabel & Sand", svg: "kabel_sand" };
-      b3 = { head: "Verdichten", svg: "verdichten" };
-    } else if (low.indexOf("abbruch") !== -1 || low.indexOf("erdbau") !== -1 || low.indexOf("aushub") !== -1 || low.indexOf("transport") !== -1 || low.indexOf("logistik") !== -1) {
-      b1 = { head: "Vorbereiten", svg: "graben" };
-      b2 = { head: "Transport / Bau", svg: "verdichten" };
-      b3 = { head: "Übergabe & Doku", svg: "zollstock" };
+      p1 = SK_FALLBACK_PIKS["PIK-07"];
+      p2 = SK_FALLBACK_PIKS["PIK-01"];
+      p3 = SK_FALLBACK_PIKS["PIK-08"];
     }
 
+    var b1 = { head: "PIK-17 · " + p1.titel, sub: p1.regel, svg: p1.svg };
+    var b2 = { head: p2.titel, sub: p2.regel, svg: p2.svg };
+    var b3 = { head: p3.titel, sub: p3.regel, svg: p3.svg };
+
     if (window.freigegebeneKachelnGlobal && window.freigegebeneKachelnGlobal.length === 3) {
-      b1 = { head: window.freigegebeneKachelnGlobal[0].head, svg: window.freigegebeneKachelnGlobal[0].svg || "zollstock" };
-      b2 = { head: window.freigegebeneKachelnGlobal[1].head, svg: window.freigegebeneKachelnGlobal[1].svg || "verdichten" };
-      b3 = { head: window.freigegebeneKachelnGlobal[2].head, svg: window.freigegebeneKachelnGlobal[2].svg || "zollstock" };
+      b1 = { head: window.freigegebeneKachelnGlobal[0].head, sub: window.freigegebeneKachelnGlobal[0].sub || "", svg: window.freigegebeneKachelnGlobal[0].svg || "zollstock" };
+      b2 = { head: window.freigegebeneKachelnGlobal[1].head, sub: window.freigegebeneKachelnGlobal[1].sub || "", svg: window.freigegebeneKachelnGlobal[1].svg || "verdichten" };
+      b3 = { head: window.freigegebeneKachelnGlobal[2].head, sub: window.freigegebeneKachelnGlobal[2].sub || "", svg: window.freigegebeneKachelnGlobal[2].svg || "zollstock" };
     }
 
     var rohText = document.getElementById("auftragText").innerText || text || "";
@@ -716,15 +728,30 @@ function bereinigeAuftragsBeschreibung(raw) {
     ];
 
     var gridEl = document.getElementById("miniSchritteGrid");
-    gridEl.className = "av-zeilen-liste";
+    gridEl.style.display = "flex";
+    gridEl.style.flexDirection = "column";
+    gridEl.style.gap = "10px";
+
     gridEl.innerHTML = zeilenDaten.map(function(item, idx) {
-      return '<div class="av-zeile">' +
-        '<div class="av-zeile-links">' +
-          '<span class="mini-schritt-nr">Schritt ' + (idx + 1) + '</span>' +
-          holeSkizzeSvg(item.schritt.svg) +
-          '<span class="mini-schritt-lbl">' + item.schritt.head + '</span>' +
+      var bildHtml = (item.schritt.svg && String(item.schritt.svg).indexOf("http") === 0)
+        ? '<img src="' + item.schritt.svg + '" alt="SK Piktogramm" style="width:104px;height:104px;object-fit:contain;border-radius:10px;border:3px solid #1b4332;background:#f8f6f0;display:block;flex-shrink:0;cursor:pointer;" onclick="window.open(this.src.replace(\'&sz=w600\',\'&sz=w1200\'),\'_blank\')">'
+        : '<div style="width:104px;height:104px;border-radius:10px;border:3px solid #1b4332;background:#f8f6f0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;flex-shrink:0;">' +
+            '<div style="width:100%;padding:8px 6px 2px 6px;box-sizing:border-box;">' + holeSkizzeSvg(item.schritt.svg) + '</div>' +
+            '<div style="width:100%;background:#1b4332;color:#ffffff;font-size:10px;font-weight:800;text-align:center;padding:3px 2px;letter-spacing:0.3px;">SCHRITT ' + (idx + 1) + '</div>' +
+          '</div>';
+
+      var regelHtml = item.schritt.sub
+        ? '<div style="font-size:12px;color:#1b4332;background:#eef5f0;border-left:3px solid #1b4332;padding:4px 7px;border-radius:4px;margin-top:5px;line-height:1.3;">' + item.schritt.sub + '</div>'
+        : '';
+
+      return '<div style="display:flex;align-items:stretch;gap:12px;background:#ffffff;border:2px solid #cbd5e1;border-radius:12px;padding:10px;box-shadow:0 2px 6px rgba(15,23,42,0.06);">' +
+        bildHtml +
+        '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;">' +
+          '<div style="font-size:11px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:0.5px;">Schritt ' + (idx + 1) + '</div>' +
+          '<div style="font-size:14px;font-weight:800;color:#0f172a;line-height:1.25;margin-top:1px;">' + item.schritt.head + '</div>' +
+          '<div style="font-size:13px;color:#334155;line-height:1.35;margin-top:4px;">' + item.txt + '</div>' +
+          regelHtml +
         '</div>' +
-        '<div class="av-zeile-rechts">' + item.txt + '</div>' +
       '</div>';
     }).join("");
 
