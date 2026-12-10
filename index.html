@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="./icon.png">
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 30px; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 34px; }
 
     /* HEADER */
     .header { background: #1A365D; color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.22); }
@@ -28,6 +28,12 @@
     .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
     .sec-label { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
 
+    /* GROSSES GRÜNES EMPFANGS-BANNER (DAMIT KEINER RÄTSELT, OB ES ANGEKOMMEN IST) */
+    .quittung-banner { display: none; background: #16a34a; color: #fff; border: 3px solid #14532d; border-radius: 14px; padding: 15px 14px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(22,163,74,0.32); }
+    .quittung-titel { font-size: 18px; font-weight: 900; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .quittung-text { font-size: 14.5px; font-weight: 700; line-height: 1.4; opacity: 0.98; }
+    .quittung-close { margin-top: 10px; background: rgba(255,255,255,0.2); color: #fff; border: 1.5px solid #fff; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
+
     /* PROJEKT-AUSWAHL GANZ OBEN + GPS-STATUS */
     .projekt-top-card { background: #fff; border: 2px solid #1A365D; border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
     .projekt-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
@@ -39,28 +45,29 @@
     .buero-banner-item { font-size: 13px; font-weight: 800; color: #065f46; line-height: 1.4; margin-bottom: 4px; }
     .buero-banner-item:last-child { margin-bottom: 0; }
 
-    /* KOMPAKTE ARBEITSVORBEREITUNGS-KARTE MIT 3 INTEGRIERTEN SCHRITT-KÄSTCHEN */
+    /* KOMPAKTE ARBEITSVORBEREITUNGS-KARTE */
     .auftrag-kopf { background: #eff6ff; border: 2px solid #3b82f6; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; }
     .auftrag-titel { font-size: 16px; font-weight: 900; color: #1A365D; margin-bottom: 8px; }
-
-    .av-zeilen-liste { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
-    .av-zeile { display: grid; grid-template-columns: 74px 1fr; gap: 9px; align-items: center; background: #ffffff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 7px 9px; }
-    .av-zeile-links { display: flex; flex-direction: column; align-items: center; text-align: center; border-right: 1px solid #e2e8f0; padding-right: 6px; }
-    .av-zeile-links svg { width: 42px; height: 34px; }
-    .mini-schritt-nr { font-size: 9px; font-weight: 900; color: #2563eb; text-transform: uppercase; }
-    .mini-schritt-lbl { font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.15; margin-top: 2px; }
-    .av-zeile-rechts { font-size: 13.5px; font-weight: 700; color: #1e293b; line-height: 1.35; }
-    .av-meta-bar { font-size: 12.5px; color: #334155; background: #f8fafc; border: 1px solid #bfdbfe; border-radius: 8px; padding: 7px 9px; line-height: 1.4; }
+    .av-meta-bar { font-size: 12.5px; color: #334155; background: #f8fafc; border: 1px solid #bfdbfe; border-radius: 8px; padding: 7px 9px; line-height: 1.4; margin-top: 8px; }
 
     /* 4 ORDNER-KACHELN */
     .ordner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
-    .ordner-btn { display: flex; align-items: center; justify-content: space-between; background: #1A365D; color: #fff; text-decoration: none; padding: 9px 10px; border-radius: 9px; font-size: 12px; font-weight: 800; }
-    .ordner-btn.leer { background: #cbd5e1; color: #475569; }
+    .ordner-btn { display: flex; align-items: center; justify-content: space-between; background: #1A365D; color: #fff; border: none; padding: 11px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: left; }
+    .ordner-btn.leer { background: #cbd5e1; color: #475569; cursor: default; }
     .ordner-cnt { background: rgba(255,255,255,0.22); padding: 2px 6px; border-radius: 6px; font-size: 11px; }
 
+    /* IN-APP DOKUMENTEN-OVERLAY (MIT GROSSEM ZURÜCK-BUTTON) */
+    .doc-overlay { display: none; position: fixed; inset: 0; background: #0f172a; z-index: 100; flex-direction: column; }
+    .doc-overlay-head { background: #1A365D; color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 3px solid #f59e0b; }
+    .doc-back-btn { background: #f59e0b; color: #0f172a; border: none; border-radius: 10px; padding: 11px 14px; font-size: 15px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .doc-list-bar { background: #1e293b; padding: 8px 10px; display: flex; gap: 6px; overflow-x: auto; }
+    .doc-tab-btn { background: #334155; color: #fff; border: 1.5px solid #64748b; border-radius: 8px; padding: 7px 11px; font-size: 12.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .doc-tab-btn.active { background: #2563eb; border-color: #93c5fd; }
+    .doc-frame { flex: 1; width: 100%; border: none; background: #fff; }
+
     /* MITTE: 4 KLARE MODUS-TABS (2x2) + 2 GROSSE HAUPT-BUTTONS */
-    .modus-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 12px; }
-    .modus-btn { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 11px 6px; font-size: 13px; font-weight: 900; text-align: center; cursor: pointer; color: #334155; }
+    .modus-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .modus-btn { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 11px; padding: 13px 6px; font-size: 14px; font-weight: 900; text-align: center; cursor: pointer; color: #334155; }
     .modus-btn.active { border-color: #1A365D; background: #1A365D; color: #fff; }
     .modus-btn.info.active { border-color: #d97706; background: #d97706; color: #fff; }
     .modus-btn.ticket.active { border-color: #7c3aed; background: #7c3aed; color: #fff; }
@@ -68,33 +75,33 @@
     .main-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .mega-btn { border: none; border-radius: 16px; padding: 22px 12px; color: #fff; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.16); transition: transform 0.1s; }
     .mega-btn:active { transform: scale(0.97); }
-    .mega-btn .ico { font-size: 36px; line-height: 1; }
+    .mega-btn .ico { font-size: 38px; line-height: 1; }
     .mega-btn .lbl { font-size: 18px; }
-    .mega-btn .sub { font-size: 11px; font-weight: 600; opacity: 0.92; }
+    .mega-btn .sub { font-size: 11.5px; font-weight: 700; opacity: 0.94; }
     .btn-sprechen { background: linear-gradient(135deg, #2563eb, #6d28d9); }
     .btn-sprechen.listening { background: #dc2626; animation: pulse 1.1s infinite; }
     .btn-fotos { background: linear-gradient(135deg, #0284c7, #0369a1); }
 
     /* FOTO-PAKET & FOTO-TÜRSTEHER */
-    .foto-box { display: none; margin-top: 12px; background: #f0f9ff; border: 2px solid #0284c7; border-radius: 12px; padding: 12px; }
+    .foto-box { display: none; margin-top: 12px; background: #f0f9ff; border: 2.5px solid #0284c7; border-radius: 12px; padding: 12px; }
     .foto-galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .foto-thumb-box { position: relative; border-radius: 8px; overflow: hidden; border: 2px solid #0284c7; background: #e2e8f0; aspect-ratio: 1 / 1; }
     .foto-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .foto-nr-badge { position: absolute; top: 4px; left: 4px; background: #1A365D; color: #fff; font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 6px; }
-    .foto-feedback { display: none; margin-top: 8px; padding: 10px; border-radius: 10px; background: #fff; border: 1.5px solid #0284c7; font-size: 13px; font-weight: 800; color: #0c4a6e; line-height: 1.4; }
+    .foto-feedback { display: none; margin-top: 8px; padding: 11px; border-radius: 10px; background: #fff; border: 2px solid #0284c7; font-size: 14px; font-weight: 800; color: #0c4a6e; line-height: 1.4; }
     .foto-feedback.warn { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
 
     /* SPRACH- & ANTWORT-FENSTER */
-    .dialog-box { display: none; margin-top: 12px; background: #f8fafc; border: 2px solid #2563eb; border-radius: 12px; padding: 12px; }
-    .dialog-status { font-size: 13px; font-weight: 800; color: #1d4ed8; margin-bottom: 6px; }
-    .kalle-prompt { display: none; background: #fefce8; border-left: 4px solid #eab308; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 800; color: #854d0e; margin-bottom: 8px; }
-    .user-bubble { background: #fff; border: 1.5px solid #93c5fd; padding: 10px; border-radius: 8px; font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 8px; min-height: 42px; }
-    .kalle-bubble { display: none; background: #fffbeb; border-left: 4px solid #d97706; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: 700; color: #78350f; margin-bottom: 8px; }
+    .dialog-box { display: none; margin-top: 12px; background: #f8fafc; border: 2.5px solid #2563eb; border-radius: 12px; padding: 12px; }
+    .dialog-status { font-size: 14px; font-weight: 900; color: #1d4ed8; margin-bottom: 6px; }
+    .kalle-prompt { display: none; background: #fefce8; border-left: 4px solid #eab308; padding: 9px; border-radius: 8px; font-size: 13.5px; font-weight: 800; color: #854d0e; margin-bottom: 8px; }
+    .user-bubble { background: #fff; border: 1.5px solid #93c5fd; padding: 11px; border-radius: 8px; font-size: 15.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; min-height: 44px; }
+    .kalle-bubble { display: none; background: #fffbeb; border-left: 5px solid #d97706; padding: 11px; border-radius: 8px; font-size: 15px; font-weight: 800; color: #78350f; margin-bottom: 8px; line-height: 1.4; }
     .din-card { display: none; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 10px; padding: 10px; margin-top: 8px; text-align: center; }
     .din-card svg { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
-    .dialog-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 8px; }
-    .mini-btn { border: none; border-radius: 10px; padding: 12px 8px; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .mini-send { background: #16a34a; color: #fff; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; margin-top: 8px; }
+    .mini-btn { border: none; border-radius: 11px; padding: 14px 8px; font-size: 15px; font-weight: 900; cursor: pointer; }
+    .mini-send { background: #16a34a; color: #fff; box-shadow: 0 3px 10px rgba(22,163,74,0.28); }
     .mini-stop { background: #e2e8f0; color: #1e293b; }
 
     .preview-img { max-width: 100%; max-height: 160px; border-radius: 8px; margin-top: 8px; display: none; }
@@ -135,6 +142,16 @@
   </div>
 </div>
 
+<!-- IN-APP DOKUMENTEN-ANSICHT (KEIN ABSPRUNG INS GOOGLE DRIVE) -->
+<div id="docOverlay" class="doc-overlay">
+  <div class="doc-overlay-head">
+    <button type="button" class="doc-back-btn" onclick="schliesseDokumentOverlay()">⬅️ Zurück zu Kalle Mobil</button>
+    <div id="docOverlayTitel" style="font-size:14px; font-weight:900; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Unterlagen</div>
+  </div>
+  <div id="docListBar" class="doc-list-bar"></div>
+  <iframe id="docFrame" class="doc-frame"></iframe>
+</div>
+
 <!-- EINMALIGER CODE-LOGIN -->
 <div id="loginScreen" class="container" style="display:none;">
   <div class="login-box">
@@ -150,6 +167,13 @@
 <!-- HAUPT-APP -->
 <div id="appMain" class="container" style="display:none;">
 
+  <!-- GROSSES GRÜNES QUITTUNGS-BANNER (ZEIGT SOFORT, DASS ALLES ANGEKOMMEN IST) -->
+  <div id="quittungBanner" class="quittung-banner">
+    <div class="quittung-titel">✅ Alles angekommen & gespeichert!</div>
+    <div id="quittungText" class="quittung-text">Dein Aufmaß und die Fotos liegen im Projektordner.</div>
+    <button type="button" class="quittung-close" onclick="document.getElementById('quittungBanner').style.display='none'">👍 Verstanden (Schließen)</button>
+  </div>
+
   <!-- BÜRO-RÜCKMELDUNGEN -->
   <div id="bueroBanner" class="buero-banner"></div>
 
@@ -164,7 +188,7 @@
     </select>
   </div>
 
-  <!-- 2. KOMPAKTE ARBEITSVORBEREITUNGS-KARTE (MIT 3 SCHRITT-KÄSTCHEN + UNTERORDNERN) -->
+  <!-- 2. KOMPAKTE ARBEITSVORBEREITUNGS-KARTE -->
   <div class="card">
     <span class="sec-label">📋 Arbeitsvorbereitung heute (ab 06:30 Uhr)</span>
     <div id="auftragBox" class="auftrag-kopf">
@@ -175,7 +199,7 @@
     </div>
   </div>
 
-  <!-- 3. MITTE: 4 KLARE MODI (AUFMASS / DOKU BAUHERR / INFO & FRAGE / TICKET BÜRO) -->
+  <!-- 3. MITTE: 4 KLARE MODI -->
   <div class="card">
     <span class="sec-label">1. Was willst du machen?</span>
 
@@ -190,7 +214,7 @@
       <button type="button" id="btnFotos" class="mega-btn btn-fotos" onclick="orteBaustellePerGps(false); document.getElementById('fotoInput').click();">
         <span class="ico">📷</span>
         <span class="lbl">Fotos (<span id="fotoCountLbl">0</span>/2)</span>
-        <span class="sub" id="subFotos">2 Fotos: 1x Übersicht + 1x Zollstock</span>
+        <span class="sub" id="subFotos">1x Übersicht + 1x Zollstock</span>
       </button>
 
       <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="orteBaustellePerGps(false); starteOderStoppeSprache(false);">
@@ -204,21 +228,21 @@
 
     <!-- FOTO-SAMMLER & KALLE FOTO-TÜRSTEHER -->
     <div id="fotoBox" class="foto-box">
-      <div style="font-size:12px; font-weight:900; color:#0369a1; margin-bottom:6px;">📸 DEINE FOTOS FÜR DIESEN ABSCHNITT:</div>
+      <div style="font-size:13px; font-weight:900; color:#0369a1; margin-bottom:6px;">📸 AUSGEWÄHLTE FOTOS (<span id="fotoBoxCount">0</span>):</div>
       <div id="fotoGalerie" class="foto-galerie"></div>
 
       <div id="fotoActionRow" class="dialog-actions" style="margin-top:4px;">
         <button type="button" class="mini-btn mini-stop" onclick="document.getElementById('fotoInput').click()">➕ Noch 1 Foto</button>
-        <button type="button" class="mini-btn mini-send" id="btnFotosPruefen" onclick="pruefeUndLadeFotosHoch()">📤 Fotos prüfen & hochladen</button>
+        <button type="button" class="mini-btn mini-send" id="btnFotosPruefen" onclick="pruefeUndLadeFotosHoch()">📤 Fotos jetzt hochladen</button>
       </div>
 
       <div id="fotoFeedback" class="foto-feedback"></div>
     </div>
 
-    <!-- SPRACH- & ANTWORT-FENSTER (DIREKT SICHTBAR OHNE SCROLLEN) -->
+    <!-- SPRACH- & ANTWORT-FENSTER -->
     <div id="dialogBox" class="dialog-box">
       <div id="dialogStatus" class="dialog-status">🔴 Mikrofon offen – sprich in Ruhe...</div>
-      <div id="kallePrompt" class="kalle-prompt">👷 Kalle fragt: Was genau hast du hier gemacht (z. B. Zaun gebaut, Mast gesetzt, Graben geschachtet, Fläche aufgeschottert) und wie sind die Maße?</div>
+      <div id="kallePrompt" class="kalle-prompt">👷 Kalle: Was genau hast du hier gemacht? Beschreib das kurz.</div>
 
       <div id="userBubble" class="user-bubble">...</div>
       <div id="kalleBubble" class="kalle-bubble"></div>
@@ -230,19 +254,19 @@
 
       <div class="dialog-actions">
         <button type="button" class="mini-btn mini-stop" onclick="beendeAufnahme(false)">⏹️ Abbrechen</button>
-        <button type="button" class="mini-btn mini-send" id="btnFertigSenden" onclick="beendeAufnahme(true)">✅ Aufmaß in 02_Berichte</button>
+        <button type="button" class="mini-btn mini-send" id="btnFertigSenden" onclick="beendeAufnahme(true)">✅ Aufmaß & Fotos absenden</button>
       </div>
     </div>
 
-    <!-- DIREKTES COPY-PASTE-AUFMASSFELD FÜR UNTERWEGS (DARUNTER) -->
+    <!-- DIREKTES COPY-PASTE-AUFMASSFELD FÜR UNTERWEGS -->
     <div id="copyPasteAufmassBox" style="margin-top:12px; background:#f8fafc; border:1.5px solid #94a3b8; border-radius:12px; padding:10px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <span style="font-size:12px; font-weight:900; color:#1A365D;">📋 AUFMASSKARTE EINFÜGEN (COPY &amp; PASTE)</span>
         <button type="button" onclick="fuegeAusZwischenablageEin()" style="background:#e0f2fe; color:#0369a1; border:1px solid #0284c7; border-radius:8px; padding:4px 9px; font-size:12px; font-weight:800; cursor:pointer;">📥 Einfügen</button>
       </div>
       <textarea id="aufmassPasteFeld" rows="2" placeholder="Aufmaß-Block aus dem Chat hier einfügen..." style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:14px; font-family:inherit; resize:vertical;"></textarea>
-      <button type="button" id="btnPasteSenden" onclick="sendeKopierteAufmasskarte()" style="width:100%; margin-top:7px; background:#1A365D; color:#fff; border:none; border-radius:10px; padding:11px; font-size:14px; font-weight:800; cursor:pointer;">✅ Aufmaßkarte in 02_Berichte speichern &amp; leeren</button>
-      <div id="pasteStatus" style="margin-top:6px; font-size:12px; font-weight:800; text-align:center;"></div>
+      <button type="button" id="btnPasteSenden" onclick="sendeKopierteAufmasskarte()" style="width:100%; margin-top:7px; background:#1A365D; color:#fff; border:none; border-radius:10px; padding:12px; font-size:14.5px; font-weight:900; cursor:pointer;">✅ Aufmaßkarte absenden &amp; speichern</button>
+      <div id="pasteStatus" style="margin-top:6px; font-size:13px; font-weight:800; text-align:center;"></div>
     </div>
   </div>
 
@@ -298,6 +322,7 @@
   var gpsOrtName = "";
   var alleProjekteListe = [];
   var manuellGewaehlt = false;
+  var aktuelleUnterlagen = null;
 
   var aktModus = "Aufmaß";
   var aktAbwTyp = "Krankmeldung";
@@ -309,7 +334,7 @@
   var recognition = null;
   var aufnahmeAktiv = false;
   var gesammelterText = "";
-  var besteDeutscheStimme = null;
+  var aktuellerAudioPlayer = null;
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistrations().then(function(regs) {
@@ -318,71 +343,40 @@
   }
 
   // ============================================================================
-  // NATÜRLICHE DEUTSCHE STIMME (OHNE MASCHINENGERATTER)
+  // STUDIO-STIMME ABSPIELEN (ECHTES MP3-AUDIO VOM SERVER, KEINE ROBOTERSTIMME)
   // ============================================================================
-  function waehleBesteDeutscheStimme() {
-    if (!("speechSynthesis" in window)) return null;
-    var stimmen = window.speechSynthesis.getVoices() || [];
-    var deStimmen = stimmen.filter(function(v) { return (v.lang || "").toLowerCase().indexOf("de") === 0; });
-    if (deStimmen.length === 0) return null;
-
-   var prio = [
-      "katja natural", "amala natural", "elke natural", "maja natural", "seraphina",
-      "google deutsch", "anna", "helena", "vicki", "petra", "marlene", "female"
-    ];
-    for (var p = 0; p < prio.length; p++) {
-      for (var i = 0; i < deStimmen.length; i++) {
-        if (deStimmen[i].name.toLowerCase().indexOf(prio[p]) !== -1) {
-          besteDeutscheStimme = deStimmen[i];
-          return besteDeutscheStimme;
-        }
-      }
+  function spieleStudioAudio(audioBase64, onEnde) {
+    if (aktuellerAudioPlayer) {
+      try { aktuellerAudioPlayer.pause(); } catch (e) {}
+      aktuellerAudioPlayer = null;
     }
-    besteDeutscheStimme = deStimmen[0];
-    return besteDeutscheStimme;
-  }
-
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.onvoiceschanged = waehleBesteDeutscheStimme;
-    waehleBesteDeutscheStimme();
-  }
-
-  function bereinigeTextFuerSprache(raw) {
-    return String(raw || "")
-      .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
-      .replace(/[*#_•|]/g, " ")
-      .replace(/\b02_Berichte\b/gi, "den Tagesberichten")
-      .replace(/\b03_Fotos\b/gi, "den Baustellenfotos")
-      .replace(/\b1x\b/gi, "ein")
-      .replace(/\b2x\b/gi, "zwei")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  function sprichFreundlich(text, onEnde) {
-    var sauber = bereinigeTextFuerSprache(text);
-    if (!sauber || !("speechSynthesis" in window)) {
+    if (!audioBase64) {
       if (onEnde) onEnde();
       return;
     }
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(sauber);
-    u.lang = "de-DE";
-    var stimme = besteDeutscheStimme || waehleBesteDeutscheStimme();
-    if (stimme) u.voice = stimme;
-    u.rate = 0.96;
-    u.pitch = 1.08;
-
-    var doneFlag = false;
-    function done() {
-      if (doneFlag) return;
-      doneFlag = true;
-      if (onEnde) setTimeout(onEnde, 220);
+    try {
+      var audio = new Audio("data:audio/mp3;base64," + audioBase64);
+      aktuellerAudioPlayer = audio;
+      var fertig = false;
+      function done() {
+        if (fertig) return;
+        fertig = true;
+        if (onEnde) setTimeout(onEnde, 200);
+      }
+      audio.onended = done;
+      audio.onerror = done;
+      audio.play().catch(done);
+    } catch (e) {
+      if (onEnde) onEnde();
     }
-    u.onend = done;
-    u.onerror = done;
-    setTimeout(done, Math.max(2400, sauber.length * 75));
-    window.speechSynthesis.speak(u);
+  }
+
+  function zeigeQuittungBanner(titel, text) {
+    var b = document.getElementById("quittungBanner");
+    document.querySelector(".quittung-titel").innerText = titel;
+    document.getElementById("quittungText").innerText = text;
+    b.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function callBackend(action, extraData) {
@@ -455,7 +449,7 @@
   }
 
   // ============================================================================
-  // AUTOMATISCHE GPS-ORTUNG & PROJEKT-ZUORDNUNG (INKL. NEUER BAUSTELLEN-FALLBACK)
+  // AUTOMATISCHE GPS-ORTUNG & PROJEKT-ZUORDNUNG
   // ============================================================================
   function orteBaustellePerGps(erzwinge) {
     if (!navigator.geolocation) {
@@ -521,7 +515,7 @@
   }
 
   // ============================================================================
-  // 1. ARBEITSAUFTRAG (AB 06:30 UHR) & 3 INTEGRIERTE ARBEITSSCHRITT-KÄSTCHEN
+  // 1. ARBEITSAUFTRAG (AB 06:30 UHR) & IN-APP DOKUMENTEN-OVERLAY
   // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
@@ -553,7 +547,7 @@
 
       if (res.vorSechsDreissig) {
         document.getElementById("auftragTitel").innerText = "⏰ Start ab 06:30 Uhr";
-        document.getElementById("auftragText").innerText = "Dein Arbeitsauftrag für heute wird pünktlich um 06:30 Uhr freigeschaltet.";
+        document.getElementById("auftragText").innerText = "Dein Arbeitsauftrag für heute wird pünktlich um 06:30 Uhr freigeeschaltet.";
         baueVierOrdnerKacheln(null);
         baueKompakteArbeitsschritte("");
         return;
@@ -596,32 +590,54 @@
   }
 
   function baueVierOrdnerKacheln(u) {
+    aktuelleUnterlagen = u;
     var grid = document.getElementById("ordnerGrid");
     if (!u) {
       grid.innerHTML = "";
       return;
     }
-    var urls = u.ordnerUrls || {};
     var kacheln = [
-      { label: "⚡ Schachtscheine", list: u.schachtscheine || [], url: urls.schachtscheine },
-      { label: "🚧 VAO",            list: u.vao || [],            url: urls.vao },
-      { label: "📐 Bauplan",        list: u.bauplan || [],        url: urls.bauplan },
-      { label: "📄 Baubeschreibung",list: u.baubeschreibung || [],url: urls.baubeschreibung }
+      { key: "schachtscheine", label: "⚡ Schachtscheine", list: u.schachtscheine || [] },
+      { key: "vao",            label: "🚧 VAO",            list: u.vao || [] },
+      { key: "bauplan",        label: "📐 Bauplan",        list: u.bauplan || [] },
+      { key: "baubeschreibung",label: "📄 Baubeschreibung",list: u.baubeschreibung || [] }
     ];
 
-    var html = "";
-    kacheln.forEach(function(k) {
-      var zielUrl = (k.list.length === 1) ? k.list[0].url : (k.url || (k.list[0] && k.list[0].url) || "");
-      if (zielUrl) {
-        html += '<a class="ordner-btn" href="' + zielUrl + '" target="_blank"><span>' + k.label + '</span><span class="ordner-cnt">' + k.list.length + '</span></a>';
-      } else {
-        html += '<div class="ordner-btn leer"><span>' + k.label + '</span><span class="ordner-cnt">0</span></div>';
+    grid.innerHTML = kacheln.map(function(k) {
+      if (k.list.length > 0) {
+        return '<button type="button" class="ordner-btn" onclick="oeffneUnterlagenInApp(\'' + k.key + '\', \'' + k.label + '\')"><span>' + k.label + '</span><span class="ordner-cnt">' + k.list.length + '</span></button>';
       }
-    });
-    grid.innerHTML = html;
+      return '<div class="ordner-btn leer"><span>' + k.label + '</span><span class="ordner-cnt">0</span></div>';
+    }).join("");
   }
 
-function bereinigeAuftragsBeschreibung(raw) {
+  function oeffneUnterlagenInApp(key, titel) {
+    if (!aktuelleUnterlagen || !aktuelleUnterlagen[key] || !aktuelleUnterlagen[key].length) return;
+    var liste = aktuelleUnterlagen[key];
+    document.getElementById("docOverlayTitel").innerText = titel;
+
+    var bar = document.getElementById("docListBar");
+    bar.innerHTML = liste.map(function(d, idx) {
+      return '<button type="button" class="doc-tab-btn' + (idx === 0 ? ' active' : '') + '" onclick="waehleOverlayDokument(this, \'' + d.url + '\')">' + d.name + '</button>';
+    }).join("");
+
+    document.getElementById("docOverlay").style.display = "flex";
+    waehleOverlayDokument(bar.firstChild, liste[0].url);
+  }
+
+  function waehleOverlayDokument(btn, rawUrl) {
+    document.querySelectorAll(".doc-tab-btn").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    var embedUrl = String(rawUrl || "").replace(/\/view(\?.*)?$/, "/preview").replace(/\/edit(\?.*)?$/, "/preview");
+    document.getElementById("docFrame").src = embedUrl;
+  }
+
+  function schliesseDokumentOverlay() {
+    document.getElementById("docOverlay").style.display = "none";
+    document.getElementById("docFrame").src = "about:blank";
+  }
+
+  function bereinigeAuftragsBeschreibung(raw) {
     var zeilen = String(raw || "").split(/\r?\n/);
     var sauberZeilen = [];
     var ueberspringeUrl = false;
@@ -644,7 +660,6 @@ function bereinigeAuftragsBeschreibung(raw) {
       if (z.indexOf("Auftrag:") === 0) {
         auftragText = z.replace(/^Auftrag:\s*/i, "").trim();
       } else if (z.indexOf("Mitarbeiter:") === 0 || z.indexOf("Baustelle:") === 0) {
-        // Steht schon oben im Titel bzw. Badge
       } else {
         metaZeilen.push(z);
       }
@@ -675,12 +690,12 @@ function bereinigeAuftragsBeschreibung(raw) {
     };
   }
 
- var SK_FALLBACK_PIKS = {
+  var SK_FALLBACK_PIKS = {
     "PIK-01": { titel: "Kabel legen", regel: "Kabel spannungsfrei auf sauberem Sandbett im Graben verlegen, einsanden und mit Trassenwarnband abdecken.", svg: "kabel_sand" },
     "PIK-02": { titel: "Haufwerk sichern", regel: "Haufwerk mit dem Baggerlöffel glatt abziehen und andrücken, damit Regenwasser abläuft.", svg: "verdichten" },
     "PIK-03": { titel: "Baustellenordnung", regel: "Material und Werkzeuge ausschließlich in der markierten Lagerzone ablegen und Fahrwege freihalten.", svg: "zollstock" },
     "PIK-07": { titel: "Graben ausschachten", regel: "Leitungsgraben exakt nach vorgegebener Trasse und Tiefe ausheben und Grabensohle sauber abziehen.", svg: "graben" },
-    "PIK-08": { titel: "50 cm Grabenabstand", regel: "Zwischen Grabenkante und Aushub zwingend mindestens 50 cm Schutzstreifen einhalten.", svg: "graben" },
+    "PIK-08": { titel: "50 cm Grabenabstand", regel: "Zwischen Grabenkante und Aushub zwingend einen freien Schutzstreifen von mindestens 50 cm einhalten.", svg: "graben" },
     "PIK-10": { titel: "Pflastern", regel: "Splittbettung exakt auf Gefälle abziehen, Pflastersteine nach Schnur verlegen, verfugen und mit Gummimatte abrütteln.", svg: "pflaster_check" },
     "PIK-13": { titel: "Schacht setzen", regel: "Schachtunterteil auf verdichteter Tragschicht in Waage setzen, Rohranschlüsse dicht einbinden und Schachtringe lotrecht versetzen.", svg: "kabel_sand" },
     "PIK-14": { titel: "Auskoffern & verladen", regel: "Fläche exakt auf vorgegebene Auskoffertiefe ausheben und Aushub direkt auf Kipper-LKW verladen.", svg: "graben" },
@@ -766,9 +781,6 @@ function bereinigeAuftragsBeschreibung(raw) {
   }
 
   function holeSkizzeSvg(typ) {
-    if (typ && String(typ).indexOf("http") === 0) {
-      return '<img src="' + typ + '" alt="SK Piktogramm" style="width:78px;height:78px;object-fit:contain;border-radius:8px;border:2px solid #1b4332;background:#f8f6f0;display:block;margin:2px auto;cursor:pointer;" onclick="window.open(this.src.replace(\'&sz=w600\',\'&sz=w1200\'),\'_blank\')">';
-    }
     if (typ === "graben") {
       return '<svg viewBox="0 0 80 64"><rect x="0" y="18" width="22" height="46" fill="#92400e"/><rect x="58" y="18" width="22" height="46" fill="#92400e"/><rect x="22" y="48" width="36" height="16" fill="#78350f"/><path d="M40 10 L40 42 M33 35 L40 43 L47 35" stroke="#2563eb" stroke-width="3" fill="none"/></svg>';
     }
@@ -785,7 +797,7 @@ function bereinigeAuftragsBeschreibung(raw) {
   }
 
   // ============================================================================
-  // 2. KLARE 4-MODUS-LOGIK + SAUBERER RESET BEI JEDEM WECHSEL
+  // 2. KLARE 4-MODUS-LOGIK + SAUBERER RESET
   // ============================================================================
   function setzeArbeitsbereichZurueck() {
     aufnahmeAktiv = false;
@@ -797,6 +809,7 @@ function bereinigeAuftragsBeschreibung(raw) {
 
     document.getElementById("fotoFeedback").style.display = "none";
     document.getElementById("dialogBox").style.display = "none";
+    document.getElementById("kallePrompt").style.display = "none";
     document.getElementById("kalleBubble").style.display = "none";
     document.getElementById("dinCard").style.display = "none";
     document.getElementById("userBubble").innerText = "...";
@@ -819,30 +832,30 @@ function bereinigeAuftragsBeschreibung(raw) {
     var promptBox = document.getElementById("kallePrompt");
 
     if (modus === "Aufmaß") {
-      subFotos.innerText = "2 Fotos: 1x Übersicht + 1x Zollstock";
+      subFotos.innerText = "1x Übersicht + 1x Zollstock";
       subSprechen.innerText = "Was gebaut + Maße ansagen";
-      sendBtn.innerText = "✅ Aufmaß in 02_Berichte";
-      promptBox.innerText = "👷 Kalle fragt: Was genau hast du hier gemacht (z. B. Zaun gebaut, Mast gesetzt, Graben geschachtet, Fläche aufgeschottert) und wie sind die Maße?";
+      sendBtn.innerText = "✅ Aufmaß & Fotos absenden";
+      promptBox.innerText = "👷 Kalle: Was genau hast du hier gemacht? Beschreib das kurz.";
     } else if (modus === "Doku / Bauherr") {
       subFotos.innerText = "Ringsum Fotos für den Bauherrn";
       subSprechen.innerText = "Optional: Kurze Notiz zur Doku";
-      sendBtn.innerText = "✅ Doku in 02_Berichte";
-      promptBox.innerText = "👷 Kalle fragt: Kurz in einem Satz – welcher Abschnitt für den Bauherrn ist das?";
+      sendBtn.innerText = "✅ Doku & Fotos absenden";
+      promptBox.innerText = "👷 Kalle: Was genau hast du hier gemacht? Beschreib das kurz.";
     } else if (modus === "Info / Frage") {
       subFotos.innerText = "1. Foto machen (optional)";
       subSprechen.innerText = "2. Frage an Kalle stellen";
-      sendBtn.innerText = "✅ Kalle fragen";
+      sendBtn.innerText = "✅ Frage an Kalle absenden";
       promptBox.innerText = "👷 Kalle: Stell jetzt deine Frage zum Foto!";
     } else if (modus === "Ticket / Büro") {
       subFotos.innerText = "Foto anhängen (optional)";
       subSprechen.innerText = "Bedarf / Mangel fürs Büro ansagen";
-      sendBtn.innerText = "🎫 Ticket an Büro / Kalle Tic";
-      promptBox.innerText = "👷 Kalle: Was brauchst du auf der Baustelle (z. B. Schotter, Material, Gerät) oder was muss im Büro geklärt werden?";
+      sendBtn.innerText = "🎫 Ticket an Büro absenden";
+      promptBox.innerText = "👷 Kalle: Was brauchst du auf der Baustelle oder was muss im Büro geklärt werden?";
     }
   }
 
   // ============================================================================
-  // 3. ZWEI-FOTOS-PFLICHT & FOTO-TÜRSTEHER (ZOLLSTOCK + ÜBERSICHT)
+  // 3. ZWEI-FOTOS-PFLICHT & FOTO-TÜRSTEHER
   // ============================================================================
   function fuegeFotoHinzu(input) {
     if (!input.files || !input.files[0]) return;
@@ -867,8 +880,8 @@ function bereinigeAuftragsBeschreibung(raw) {
           fb.style.display = "block";
           fb.classList.remove("warn");
           fb.innerText = (aktModus === "Ticket / Büro")
-            ? "✅ Foto bereit! Tippe jetzt auf 'Sprache' und sag kurz dazu, was gebraucht wird."
-            : "✅ Foto bereit! Tippe jetzt auf 'Sprache' und stell deine Frage dazu.";
+            ? "✅ Foto angehängt! Tippe jetzt auf 'Sprache' und sag kurz dazu, was gebraucht wird."
+            : "✅ Foto angehängt! Tippe jetzt auf 'Sprache' und stell deine Frage dazu.";
         }
         input.value = "";
       };
@@ -883,6 +896,8 @@ function bereinigeAuftragsBeschreibung(raw) {
     var actionRow = document.getElementById("fotoActionRow");
     var cnt = gesammelteFotos.length;
     document.getElementById("fotoCountLbl").innerText = String(cnt);
+    var boxCnt = document.getElementById("fotoBoxCount");
+    if (boxCnt) boxCnt.innerText = String(cnt);
 
     if (cnt === 0) {
       box.style.display = "none";
@@ -903,7 +918,7 @@ function bereinigeAuftragsBeschreibung(raw) {
     if (aktModus === "Aufmaß" && cnt < 2) {
       btn.innerText = "⚠️ Erst 1/2 Fotos (Zollstock fehlt noch)";
     } else {
-      btn.innerText = "📤 " + cnt + " Foto(s) prüfen & hochladen";
+      btn.innerText = "📤 " + cnt + " Foto(s) jetzt hochladen";
     }
   }
 
@@ -914,9 +929,7 @@ function bereinigeAuftragsBeschreibung(raw) {
       var fb = document.getElementById("fotoFeedback");
       fb.style.display = "block";
       fb.classList.add("warn");
-      var warnTxt = "Halt! Für ein Aufmaß brauche ich zwei Fotos: ein Übersichtsfoto und ein Detailfoto mit Zollstock. Mach bitte noch das zweite Foto.";
-      fb.innerText = "👷 Kalle: " + warnTxt;
-      sprichFreundlich(warnTxt);
+      fb.innerText = "⚠️ Für ein Aufmaß brauche ich 2 Fotos: 1 Übersichtsfoto + 1 Detailfoto mit Zollstock. Mach bitte noch das zweite Foto!";
       return;
     }
 
@@ -925,7 +938,7 @@ function bereinigeAuftragsBeschreibung(raw) {
     btn.disabled = true;
     fb.style.display = "block";
     fb.classList.remove("warn");
-    fb.innerText = "⏳ Fotos werden in 03_Fotos (" + aktProjektName + ") gespeichert & von Kalle geprüft...";
+    fb.innerText = "⏳ Fotos werden im Projektordner gespeichert & von Kalle geprüft...";
 
     callBackend("fotoPairCheck", {
       fotos: gesammelteFotos.map(function(f) { return { base64: f.base64, mime: f.mime }; }),
@@ -937,15 +950,16 @@ function bereinigeAuftragsBeschreibung(raw) {
     }).then(function(res) {
       btn.disabled = false;
       hochgeladeneFotoUrls = res.fotoUrls || [];
-      fb.innerText = "👷 Kalle: " + res.hinweisSprache;
+      fb.innerText = "✅ Fotos angekommen! Kalle sagt: " + res.hinweisSprache;
       if (res.nachbessernNoetig) fb.classList.add("warn");
 
       if (aktModus === "Doku / Bauherr") {
+        zeigeQuittungBanner("✅ Doku-Fotos im Projektordner abgelegt!", res.hinweisSprache);
         gesammelteFotos = [];
         zeichneFotoGalerie();
       }
 
-      sprichFreundlich(res.hinweisSprache, function() {
+      spieleStudioAudio(res.audioBase64, function() {
         if (res.frageNachTaetigkeit) {
           starteOderStoppeSprache(true);
         }
@@ -979,11 +993,12 @@ function bereinigeAuftragsBeschreibung(raw) {
     gesammelterText = "";
 
     document.getElementById("dialogBox").style.display = "block";
-    document.getElementById("kallePrompt").style.display = "block";
+    // Kalle-Rückfrage NUR einblenden, wenn tatsächlich schon Fotos angehängt wurden
+    document.getElementById("kallePrompt").style.display = (gesammelteFotos.length > 0 || hochgeladeneFotoUrls.length > 0) ? "block" : "none";
     document.getElementById("kalleBubble").style.display = "none";
     document.getElementById("dinCard").style.display = "none";
     document.getElementById("userBubble").innerText = "🎙️ Sprich jetzt in Ruhe los...";
-    document.getElementById("dialogStatus").innerText = "🔴 Aufnahme läuft (" + aktModus + ") – tippe auf Grün wenn fertig!";
+    document.getElementById("dialogStatus").innerText = "🔴 Mikrofon läuft (" + aktModus + ") – tippe auf Grün wenn fertig!";
 
     var btn = document.getElementById("btnSprechen");
     btn.classList.add("listening");
@@ -1034,7 +1049,8 @@ function bereinigeAuftragsBeschreibung(raw) {
       recognition.start();
     } catch (e) {}
   }
-function fuegeAusZwischenablageEin() {
+
+  function fuegeAusZwischenablageEin() {
     if (!navigator.clipboard || !navigator.clipboard.readText) {
       document.getElementById("aufmassPasteFeld").focus();
       return;
@@ -1063,7 +1079,7 @@ function fuegeAusZwischenablageEin() {
     }
 
     btn.disabled = true;
-    btn.innerText = "⏳ Wird in 02_Berichte gespeichert...";
+    btn.innerText = "⏳ Wird im Projektordner gespeichert...";
     callBackend("senden", {
       payload: {
         mitarbeiter: aktuellerMitarbeiter,
@@ -1076,19 +1092,19 @@ function fuegeAusZwischenablageEin() {
       }
     }).then(function(msg) {
       btn.disabled = false;
-      btn.innerText = "✅ Aufmaßkarte in 02_Berichte speichern & leeren";
+      btn.innerText = "✅ Aufmaßkarte absenden & speichern";
       feld.value = "";
       st.style.color = "#16a34a";
-      st.innerText = msg + " (Bereit für nächste Karte!)";
+      st.innerText = msg;
+      zeigeQuittungBanner("✅ Aufmaßkarte gespeichert!", msg + " – Bereit für den nächsten Abschnitt.");
     }).catch(function(err) {
       btn.disabled = false;
-      btn.innerText = "✅ Aufmaßkarte in 02_Berichte speichern & leeren";
+      btn.innerText = "✅ Aufmaßkarte absenden & speichern";
       st.style.color = "#dc2626";
       st.innerText = "❌ " + err.message;
     });
   }
 
-  
   function beendeAufnahme(speichern) {
     aufnahmeAktiv = false;
     if (recognition) {
@@ -1117,19 +1133,20 @@ function fuegeAusZwischenablageEin() {
 
     // MODUS 4: TICKET / BÜRO
     if (aktModus === "Ticket / Büro") {
-      document.getElementById("dialogStatus").innerText = "🎫 Ticket wird an Kalle Tic & Büro übergeben...";
+      document.getElementById("dialogStatus").innerText = "🎫 Ticket wird ans Büro übergeben...";
       callBackend("ticket", {
         mitarbeiter: aktuellerMitarbeiter,
         projekt: projektMitOrt,
         text: finalText,
         fotos: gesammelteFotos
       }).then(function(res) {
-        document.getElementById("dialogStatus").innerText = res.antwort || "🎫 Ticket übergeben!";
+        var antw = res.antwort || "Ticket im Büro & bei Kalle Tic eingegangen!";
+        document.getElementById("dialogStatus").innerText = "✅ " + antw;
+        zeigeQuittungBanner("🎫 Ticket im Büro eingegangen!", antw);
         gesammelteFotos = [];
         hochgeladeneFotoUrls = [];
         zeichneFotoGalerie();
         document.getElementById("fotoFeedback").style.display = "none";
-        sprichFreundlich("Alles klar, dein Ticket ist im Büro angekommen.");
       }).catch(function(err) {
         document.getElementById("dialogStatus").innerText = "❌ " + err.message;
       });
@@ -1163,7 +1180,7 @@ function fuegeAusZwischenablageEin() {
         hochgeladeneFotoUrls = [];
         zeichneFotoGalerie();
         document.getElementById("fotoFeedback").style.display = "none";
-        sprichFreundlich(res.antwortSprache);
+        spieleStudioAudio(res.audioBase64);
       }).catch(function(err) {
         document.getElementById("dialogStatus").innerText = "❌ " + err.message;
       });
@@ -1172,7 +1189,8 @@ function fuegeAusZwischenablageEin() {
 
     // MODUS 1 & 2: AUFMASS oder DOKU
     var kat = (aktModus === "Aufmaß") ? "Tagesaufmaß" : "Baustellendoku Bauherr";
-    document.getElementById("dialogStatus").innerText = "💾 Wird in 02_Berichte & Büro gespeichert...";
+    var anzahlFotos = hochgeladeneFotoUrls.length || gesammelteFotos.length;
+    document.getElementById("dialogStatus").innerText = "💾 Wird im Projektordner gespeichert...";
     callBackend("senden", {
       payload: {
         mitarbeiter: aktuellerMitarbeiter,
@@ -1184,12 +1202,18 @@ function fuegeAusZwischenablageEin() {
         gps: gpsCoords
       }
     }).then(function(msg) {
-      document.getElementById("dialogStatus").innerText = msg;
+      document.getElementById("dialogStatus").innerText = "✅ Gespeichert!";
+      var kb = document.getElementById("kalleBubble");
+      kb.style.display = "block";
+      kb.innerText = "👷 Kalle: Alles klar " + aktuellerMitarbeiter.split(" ")[0] + "! Dein " + kat + (anzahlFotos > 0 ? (" + " + anzahlFotos + " Foto(s)") : "") + " ist sauber in " + projektMitOrt + " abgelegt.";
+      zeigeQuittungBanner(
+        "✅ " + kat + " + " + anzahlFotos + " Foto(s) abgelegt!",
+        "Gespeichert in: " + projektMitOrt + " · Inhalt: „" + finalText + "“"
+      );
       gesammelteFotos = [];
       hochgeladeneFotoUrls = [];
       zeichneFotoGalerie();
       document.getElementById("fotoFeedback").style.display = "none";
-      sprichFreundlich("Alles klar, ist zusammen mit deinen Fotos gespeichert.");
     }).catch(function(err) {
       document.getElementById("dialogStatus").innerText = "❌ " + err.message;
     });
@@ -1255,6 +1279,7 @@ function fuegeAusZwischenablageEin() {
       btn.innerText = defaultTxt;
       st.style.color = "#16a34a";
       st.innerText = msg;
+      zeigeQuittungBanner("✅ " + aktAbwTyp + " gesendet!", msg);
       document.getElementById("abwHinweis").value = "";
       document.getElementById("abwFotoPreview").style.display = "none";
       abwFoto = { base64: "", mime: "" };
