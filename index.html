@@ -34,11 +34,17 @@
     .quittung-text { font-size: 14.5px; font-weight: 700; line-height: 1.4; opacity: 0.98; }
     .quittung-close { margin-top: 10px; background: rgba(255,255,255,0.2); color: #fff; border: 1.5px solid #fff; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
 
-    /* PROJEKT-AUSWAHL GANZ OBEN + GPS-STATUS */
+    /* PROJEKT-AUSWAHL UNTERHALB DER ARBEITSVORBEREITUNG (TAGESFEST GESPERRT) */
     .projekt-top-card { background: #fff; border: 2px solid #1A365D; border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
-    .projekt-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
-    .gps-ort-pill { font-size: 11px; font-weight: 800; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
-    .projekt-select-top { width: 100%; padding: 10px; border: 2px solid #3b82f6; border-radius: 10px; font-size: 15px; font-weight: 800; color: #0f172a; background: #f8fafc; }
+    .projekt-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; flex-wrap: wrap; }
+    .gps-ort-pill { font-size: 11.5px; font-weight: 800; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
+    .gps-ort-pill.offen { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    .projekt-select-top { width: 100%; padding: 11px; border: 2px solid #1A365D; border-radius: 10px; font-size: 15px; font-weight: 800; color: #0f172a; background: #f8fafc; }
+
+    /* UNÜBERSEHBARES ZIEL-PROJEKT-BANNER DIREKT ÜBER FOTOS & SPRACHE */
+    .ziel-projekt-banner { background: #fef3c7; border: 2.5px solid #d97706; border-left: 7px solid #b45309; border-radius: 11px; padding: 9px 11px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ziel-projekt-txt { font-size: 13.5px; font-weight: 900; color: #78350f; line-height: 1.3; }
+    .ziel-projekt-sub { font-size: 11px; font-weight: 700; color: #92400e; display: block; margin-top: 1px; }
 
     /* BÜRO-RÜCKMELDUNGEN BANNER */
     .buero-banner { display: none; background: #ecfdf5; border: 2px solid #10b981; border-left: 6px solid #059669; border-radius: 12px; padding: 11px 12px; margin-bottom: 12px; }
@@ -95,6 +101,7 @@
     /* SPRACH- & ANTWORT-FENSTER */
     .dialog-box { display: none; margin-top: 12px; background: #f8fafc; border: 2.5px solid #2563eb; border-radius: 12px; padding: 12px; }
     .dialog-status { font-size: 14px; font-weight: 900; color: #1d4ed8; margin-bottom: 6px; }
+    .dialog-ziel-pill { background: #1A365D; color: #fde047; font-size: 12.5px; font-weight: 900; padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; }
     .kalle-prompt { display: none; background: #fefce8; border-left: 4px solid #eab308; padding: 9px; border-radius: 8px; font-size: 13.5px; font-weight: 800; color: #854d0e; margin-bottom: 8px; }
     .user-bubble { background: #fff; border: 1.5px solid #93c5fd; padding: 11px; border-radius: 8px; font-size: 15.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; min-height: 44px; }
     .kalle-bubble { display: none; background: #fffbeb; border-left: 5px solid #d97706; padding: 11px; border-radius: 8px; font-size: 15px; font-weight: 800; color: #78350f; margin-bottom: 8px; line-height: 1.4; }
@@ -138,7 +145,7 @@
     <div id="userBadge" class="user-badge">👤 ...</div>
   </div>
   <div class="status-bar">
-    <span id="gpsText">📍 GPS sucht...</span>
+    <span id="gpsText">📍 GPS bereit</span>
     <span id="uhrWetterText">🕒 --:-- · ⛅ Lade Wetter...</span>
   </div>
 </div>
@@ -178,18 +185,7 @@
   <!-- BÜRO-RÜCKMELDUNGEN -->
   <div id="bueroBanner" class="buero-banner"></div>
 
-  <!-- 1. GANZ OBEN: AKTIVE BAUSTELLE / PROJEKTWAHL -->
-  <div class="projekt-top-card">
-    <div class="projekt-top-row">
-      <span class="sec-label" style="margin:0;">🏗️ Aktuelle Baustelle / Projekt</span>
-      <span id="gpsOrtBadge" class="gps-ort-pill" onclick="orteBaustellePerGps(true)">📡 Per GPS orten</span>
-    </div>
-    <select id="projektSelect" class="projekt-select-top" onchange="wechsleProjektManuell()">
-      <option value="">📍 Neue Baustelle / Bauhof (über GPS-Koordinaten)</option>
-    </select>
-  </div>
-
-  <!-- 2. KOMPAKTE ARBEITSVORBEREITUNGS-KARTE -->
+  <!-- 1. OBEN: KOMPAKTE ARBEITSVORBEREITUNGS-KARTE -->
   <div class="card">
     <span class="sec-label">📋 Arbeitsvorbereitung heute (ab 06:30 Uhr)</span>
     <div id="auftragBox" class="auftrag-kopf">
@@ -200,7 +196,18 @@
     </div>
   </div>
 
-  <!-- 3. MITTE: 4 KLARE MODI -->
+  <!-- 2. DARUNTER: TAGESFEST GESPERRTE BAUSTELLE / PROJEKTWAHL -->
+  <div class="projekt-top-card">
+    <div class="projekt-top-row">
+      <span class="sec-label" style="margin:0;">🏗️ Gewähltes Projekt für heute</span>
+      <span id="gpsOrtBadge" class="gps-ort-pill offen" onclick="entsperreUndOrtePerGps()">📡 Per GPS suchen</span>
+    </div>
+    <select id="projektSelect" class="projekt-select-top" onchange="wechsleProjektManuell()">
+      <option value="">📍 Neue Baustelle / Bauhof (über GPS-Koordinaten)</option>
+    </select>
+  </div>
+
+  <!-- 3. MITTE: 4 KLARE MODI + UNÜBERSEHBARER ZIEL-PROJEKT-BANNER -->
   <div class="card">
     <span class="sec-label">1. Was willst du machen?</span>
 
@@ -211,14 +218,22 @@
       <div class="modus-btn ticket" id="modTicket" onclick="waehleModus(this, 'Ticket / Büro')">🎫 Ticket / Büro</div>
     </div>
 
+    <!-- UNÜBERSEHBARES ZIEL-BANNER VOR DEM FOTOGRAFIEREN / SPRECHEN -->
+    <div class="ziel-projekt-banner">
+      <div class="ziel-projekt-txt">
+        <span id="zielProjektName">📍 Ziel-Projekt: Neue Baustelle / Bauhof</span>
+        <span class="ziel-projekt-sub">Hier landen deine Fotos &amp; Sprachansagen (springt nicht mehr um!)</span>
+      </div>
+    </div>
+
     <div class="main-actions">
-      <button type="button" id="btnFotos" class="mega-btn btn-fotos" onclick="orteBaustellePerGps(false); document.getElementById('fotoInput').click();">
+      <button type="button" id="btnFotos" class="mega-btn btn-fotos" onclick="document.getElementById('fotoInput').click();">
         <span class="ico">📷</span>
         <span class="lbl">Fotos (<span id="fotoCountLbl">0</span>/10)</span>
         <span class="sub" id="subFotos">Kamera oder Galerie (max. 10)</span>
       </button>
 
-      <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="orteBaustellePerGps(false); starteOderStoppeSprache(false);">
+      <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="starteOderStoppeSprache(false);">
         <span class="ico">🎙️</span>
         <span class="lbl">Sprache</span>
         <span class="sub" id="subSprechen">Was gebaut + Maße ansagen</span>
@@ -229,7 +244,7 @@
 
     <!-- FOTO-SAMMLER & KALLE FOTO-TÜRSTEHER -->
     <div id="fotoBox" class="foto-box">
-      <div style="font-size:13px; font-weight:900; color:#0369a1; margin-bottom:6px;">📸 AUSGEWÄHLTE FOTOS (<span id="fotoBoxCount">0</span>/10):</div>
+      <div style="font-size:13px; font-weight:900; color:#0369a1; margin-bottom:6px;">📸 AUSGEWÄHLTE FOTOS (<span id="fotoBoxCount">0</span>/10) → <span id="fotoZielKlein"></span>:</div>
       <div id="fotoGalerie" class="foto-galerie"></div>
 
       <div id="fotoActionRow" class="dialog-actions" style="margin-top:4px;">
@@ -243,6 +258,7 @@
     <!-- SPRACH- & ANTWORT-FENSTER -->
     <div id="dialogBox" class="dialog-box">
       <div id="dialogStatus" class="dialog-status">🔴 Mikrofon offen – sprich in Ruhe...</div>
+      <div id="dialogZielPill" class="dialog-ziel-pill">📁 Ablage in: ...</div>
       <div id="kallePrompt" class="kalle-prompt">👷 Kalle: Was genau hast du hier gemacht? Beschreib das kurz.</div>
 
       <div id="userBubble" class="user-bubble">...</div>
@@ -322,7 +338,7 @@
   var gpsCoords = "";
   var gpsOrtName = "";
   var alleProjekteListe = [];
-  var manuellGewaehlt = false;
+  var projektHeuteFest = false;
   var aktuelleUnterlagen = null;
 
   var aktModus = "Aufmaß";
@@ -343,8 +359,64 @@
     }).catch(function() {});
   }
 
+  function heuteIsoDatum() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+
   // ============================================================================
-  // STUDIO-STIMME ABSPIELEN + RUHIGER SPRACH-FALLBACK (DAMIT KALLE IMMER ANTWORTET)
+  // TAGESFESTE PROJEKT-SPERRE & UNÜBERSEHBARE ZIEL-ANZEIGE
+  // ============================================================================
+  function speichereTagesProjekt(id, name) {
+    aktProjektId = id || "";
+    aktProjektName = name || "Neue Baustelle / Bauhof";
+    projektHeuteFest = true;
+    try {
+      localStorage.setItem("sk_mobil_tagesprojekt", JSON.stringify({
+        datum: heuteIsoDatum(),
+        id: aktProjektId,
+        name: aktProjektName
+      }));
+    } catch (e) {}
+    aktualisiereZielProjektAnzeige();
+  }
+
+  function ladeGespeichertesTagesProjekt() {
+    try {
+      var raw = localStorage.getItem("sk_mobil_tagesprojekt");
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (obj && obj.datum === heuteIsoDatum() && obj.name) {
+        return obj;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function aktualisiereZielProjektAnzeige() {
+    var anzeigeName = aktProjektName || "Neue Baustelle / Bauhof";
+    var z1 = document.getElementById("zielProjektName");
+    var z2 = document.getElementById("dialogZielPill");
+    var z3 = document.getElementById("fotoZielKlein");
+    var badge = document.getElementById("gpsOrtBadge");
+
+    if (z1) z1.innerText = "📍 Ziel-Projekt: " + anzeigeName;
+    if (z2) z2.innerText = "📁 Ablage in: " + anzeigeName;
+    if (z3) z3.innerText = anzeigeName;
+
+    if (badge) {
+      if (projektHeuteFest) {
+        badge.className = "gps-ort-pill";
+        badge.innerText = "🔒 Fest für heute (GPS-Wechsel)";
+      } else {
+        badge.className = "gps-ort-pill offen";
+        badge.innerText = gpsOrtName ? ("📍 " + gpsOrtName) : "📡 Per GPS suchen";
+      }
+    }
+  }
+
+  // ============================================================================
+  // STUDIO-STIMME ABSPIELEN + RUHIGER SPRACH-FALLBACK
   // ============================================================================
   function spieleStudioAudio(audioBase64, fallbackText, onEnde) {
     if (aktuellerAudioPlayer) {
@@ -445,15 +517,24 @@
     document.getElementById("loginScreen").style.display = "none";
     document.getElementById("appMain").style.display = "block";
 
-    var now = new Date();
-    var iso = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    var iso = heuteIsoDatum();
     document.getElementById("datumVon").value = iso;
     document.getElementById("datumBis").value = iso;
+
+    var gespeichert = ladeGespeichertesTagesProjekt();
+    if (gespeichert) {
+      aktProjektId = gespeichert.id;
+      aktProjektName = gespeichert.name;
+      projektHeuteFest = true;
+    }
+    aktualisiereZielProjektAnzeige();
 
     aktualisiereUhrUndWetter();
     setInterval(aktualisiereUhrUndWetter, 60000);
     ladeStartDaten();
-    orteBaustellePerGps(false);
+    if (!projektHeuteFest) {
+      orteBaustellePerGps(false);
+    }
   }
 
   function aktualisiereUhrUndWetter() {
@@ -471,19 +552,28 @@
   }
 
   // ============================================================================
-  // AUTOMATISCHE GPS-ORTUNG & PROJEKT-ZUORDNUNG
+  // GPS-ORTUNG: NUR NOCH BEI ERSTSTART OHNE FESTES PROJEKT ODER AUF MANUELLEN TIPP
   // ============================================================================
+  function entsperreUndOrtePerGps() {
+    projektHeuteFest = false;
+    try { localStorage.removeItem("sk_mobil_tagesprojekt"); } catch (e) {}
+    orteBaustellePerGps(true);
+  }
+
   function orteBaustellePerGps(erzwinge) {
+    if (projektHeuteFest && !erzwinge) {
+      return;
+    }
     if (!navigator.geolocation) {
       document.getElementById("gpsText").innerText = "📍 GPS aus";
       return;
     }
     if (erzwinge) {
-      manuellGewaehlt = false;
       document.getElementById("gpsOrtBadge").innerText = "📡 Orte...";
     }
 
     navigator.geolocation.getCurrentPosition(function(pos) {
+      if (projektHeuteFest && !erzwinge) return;
       var lat = pos.coords.latitude;
       var lon = pos.coords.longitude;
       gpsCoords = lat.toFixed(5) + ", " + lon.toFixed(5);
@@ -492,11 +582,11 @@
       fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon + "&zoom=16")
         .then(function(r) { return r.json(); })
         .then(function(geo) {
+          if (projektHeuteFest && !erzwinge) return;
           var addr = (geo && geo.address) || {};
           var ort = addr.city || addr.town || addr.village || addr.municipality || "";
           var strasse = addr.road || "";
           gpsOrtName = [strasse, ort].filter(Boolean).join(", ");
-          document.getElementById("gpsOrtBadge").innerText = gpsOrtName ? ("📍 " + gpsOrtName) : "📍 GPS aktiv";
 
           var sel = document.getElementById("projektSelect");
           if (sel && sel.options.length > 0) {
@@ -505,7 +595,7 @@
               : ("📍 Neue Baustelle / Bauhof (" + gpsCoords + ")");
           }
 
-          if (!manuellGewaehlt && ort && alleProjekteListe.length > 0) {
+          if (ort && alleProjekteListe.length > 0) {
             var ortLow = ort.toLowerCase();
             var treffer = null;
             for (var i = 0; i < alleProjekteListe.length; i++) {
@@ -515,24 +605,26 @@
                 break;
               }
             }
-            if (treffer && aktProjektId !== treffer.id) {
-              aktProjektId = treffer.id;
-              aktProjektName = treffer.name;
+            if (treffer) {
               sel.value = treffer.id;
+              speichereTagesProjekt(treffer.id, treffer.name);
               callBackend("dateien", { projektId: aktProjektId }).then(function(u) {
                 baueVierOrdnerKacheln(u);
               });
-            } else if (!aktProjektId) {
-              aktProjektName = gpsOrtName ? ("Ohne Projekt – " + gpsOrtName) : ("Ohne Projekt (" + gpsCoords + ")");
+              return;
             }
           }
+          if (!aktProjektId) {
+            aktProjektName = gpsOrtName ? ("Ohne Projekt – " + gpsOrtName) : ("Ohne Projekt (" + gpsCoords + ")");
+          }
+          aktualisiereZielProjektAnzeige();
         })
         .catch(function() {
-          document.getElementById("gpsOrtBadge").innerText = "📍 " + gpsCoords;
+          aktualisiereZielProjektAnzeige();
         });
     }, function() {
       document.getElementById("gpsText").innerText = "📍 GPS Standort aus";
-      document.getElementById("gpsOrtBadge").innerText = "📍 GPS aus";
+      aktualisiereZielProjektAnzeige();
     }, { enableHighAccuracy: true, timeout: 8000 });
   }
 
@@ -567,6 +659,15 @@
         sel.appendChild(opt);
       });
 
+      var gespeichert = ladeGespeichertesTagesProjekt();
+      if (gespeichert) {
+        aktProjektId = gespeichert.id;
+        aktProjektName = gespeichert.name;
+        projektHeuteFest = true;
+        if (aktProjektId) sel.value = aktProjektId;
+        aktualisiereZielProjektAnzeige();
+      }
+
       if (res.vorSechsDreissig) {
         document.getElementById("auftragTitel").innerText = "⏰ Start ab 06:30 Uhr";
         document.getElementById("auftragText").innerText = "Dein Arbeitsauftrag für heute wird pünktlich um 06:30 Uhr freigeschaltet.";
@@ -578,19 +679,25 @@
       var einsaetze = res.heutigeEinsaetze || [];
       if (einsaetze.length > 0) {
         var e = einsaetze[0];
-        aktProjektId = e.projektId || "";
-        aktProjektName = e.projektName || e.titel;
+        if (!projektHeuteFest) {
+          speichereTagesProjekt(e.projektId || "", e.projektName || e.titel);
+        }
         if (aktProjektId) sel.value = aktProjektId;
         document.getElementById("auftragTitel").innerText = "🏗️ " + (e.projektName || e.titel);
         document.getElementById("auftragText").innerText = e.beschreibung;
         baueVierOrdnerKacheln(e.unterlagen);
         baueKompakteArbeitsschritte(e.titel + " " + e.beschreibung);
       } else {
-        document.getElementById("auftragTitel").innerText = "Freier Einsatz / GPS-Baustelle";
-        document.getElementById("auftragText").innerText = "Heute steht kein fester Kalendereintrag drin – oben ist deine Baustelle (oder GPS-Standort) direkt ausgewählt.";
-        baueVierOrdnerKacheln(null);
+        document.getElementById("auftragTitel").innerText = "Freier Einsatz / gewählte Baustelle";
+        document.getElementById("auftragText").innerText = "Heute steht kein fester Kalendereintrag drin – unten ist dein Projekt fest für heute ausgewählt.";
+        if (aktProjektId) {
+          callBackend("dateien", { projektId: aktProjektId }).then(function(u) { baueVierOrdnerKacheln(u); });
+        } else {
+          baueVierOrdnerKacheln(null);
+        }
         baueKompakteArbeitsschritte("allgemein");
       }
+      aktualisiereZielProjektAnzeige();
     }).catch(function() {
       document.getElementById("auftragTitel").innerText = "⚠️ Offline / Verbindungsproblem";
       baueKompakteArbeitsschritte("allgemein");
@@ -598,10 +705,11 @@
   }
 
   function wechsleProjektManuell() {
-    manuellGewaehlt = true;
     var sel = document.getElementById("projektSelect");
-    aktProjektId = sel.value;
-    aktProjektName = sel.options[sel.selectedIndex].text;
+    var gewaehlteId = sel.value;
+    var gewaehlterName = sel.options[sel.selectedIndex].text;
+    speichereTagesProjekt(gewaehlteId, gewaehlterName);
+
     if (aktProjektId) {
       callBackend("dateien", { projektId: aktProjektId }).then(function(u) {
         baueVierOrdnerKacheln(u);
@@ -819,7 +927,7 @@
   }
 
   // ============================================================================
-  // 2. KLARE 4-MODUS-LOGIK + SAUBERER RESET
+  // 2. KLARE 4-MODUS-LOGIK + SAUBERER RESET (OHNE GPS-UMSCHALTEN!)
   // ============================================================================
   function setzeArbeitsbereichZurueck() {
     aufnahmeAktiv = false;
@@ -845,7 +953,6 @@
     document.querySelectorAll(".modus-btn").forEach(function(b) { b.classList.remove("active"); });
     el.classList.add("active");
     aktModus = modus;
-    orteBaustellePerGps(false);
     setzeArbeitsbereichZurueck();
 
     var subFotos = document.getElementById("subFotos");
@@ -938,6 +1045,7 @@
     document.getElementById("fotoCountLbl").innerText = String(cnt);
     var boxCnt = document.getElementById("fotoBoxCount");
     if (boxCnt) boxCnt.innerText = String(cnt);
+    aktualisiereZielProjektAnzeige();
 
     if (cnt === 0) {
       box.style.display = "none";
@@ -958,7 +1066,7 @@
     if (aktModus === "Aufmaß" && cnt < 2) {
       btn.innerText = "⚠️ Erst 1/2 Fotos (Zollstock fehlt noch)";
     } else {
-      btn.innerText = "📤 " + cnt + " Foto(s) jetzt hochladen";
+      btn.innerText = "📤 " + cnt + " Foto(s) in „" + aktProjektName + "“ hochladen";
     }
   }
 
@@ -980,7 +1088,7 @@
     btn.disabled = true;
     fb.style.display = "block";
     fb.classList.remove("warn");
-    fb.innerText = "⏳ " + gesammelteFotos.length + " Foto(s) werden im Projektordner gespeichert & von Kalle geprüft...";
+    fb.innerText = "⏳ " + gesammelteFotos.length + " Foto(s) werden in „" + aktProjektName + "“ gespeichert & geprüft...";
 
     callBackend("fotoPairCheck", {
       fotos: gesammelteFotos.map(function(f) { return { base64: f.base64, mime: f.mime }; }),
@@ -992,11 +1100,11 @@
     }).then(function(res) {
       btn.disabled = false;
       hochgeladeneFotoUrls = res.fotoUrls || [];
-      fb.innerText = "✅ Fotos angekommen! Kalle sagt: " + res.hinweisSprache;
+      fb.innerText = "✅ Fotos in „" + aktProjektName + "“ angekommen! Kalle sagt: " + res.hinweisSprache;
       if (res.nachbessernNoetig) fb.classList.add("warn");
 
       if (aktModus === "Doku / Bauherr") {
-        zeigeQuittungBanner("✅ Doku-Fotos im Projektordner abgelegt!", res.hinweisSprache);
+        zeigeQuittungBanner("✅ Doku-Fotos in „" + aktProjektName + "“ abgelegt!", res.hinweisSprache);
         gesammelteFotos = [];
         zeichneFotoGalerie();
       }
@@ -1033,6 +1141,7 @@
 
     aufnahmeAktiv = true;
     gesammelterText = "";
+    aktualisiereZielProjektAnzeige();
 
     document.getElementById("dialogBox").style.display = "block";
     document.getElementById("kallePrompt").style.display = (gesammelteFotos.length > 0 || hochgeladeneFotoUrls.length > 0) ? "block" : "none";
@@ -1120,14 +1229,14 @@
     }
 
     btn.disabled = true;
-    btn.innerText = "⏳ Wird im Projektordner gespeichert...";
+    btn.innerText = "⏳ Wird in „" + projektMitOrt + "“ gespeichert...";
     callBackend("senden", {
       payload: {
         mitarbeiter: aktuellerMitarbeiter,
         kategorie: "Aufmaßkarte (Copy-Paste)",
         projektId: aktProjektId,
         projektName: projektMitOrt,
-        text: inhalt + (gpsOrtName ? (" [GPS-Ort: " + gpsOrtName + "]") : ""),
+        text: inhalt,
         fotoUrls: hochgeladeneFotoUrls,
         gps: gpsCoords
       }
@@ -1139,7 +1248,7 @@
       feld.value = "";
       st.style.color = "#16a34a";
       st.innerText = msgText;
-      zeigeQuittungBanner("✅ Aufmaßkarte gespeichert!", msgText + " – Bereit für den nächsten Abschnitt.");
+      zeigeQuittungBanner("✅ Aufmaßkarte in „" + projektMitOrt + "“ gespeichert!", msgText);
       spieleStudioAudio(res && res.audioBase64, spracheText);
     }).catch(function(err) {
       btn.disabled = false;
@@ -1238,21 +1347,21 @@
     // MODUS 1 & 2: AUFMASS oder DOKU
     var kat = (aktModus === "Aufmaß") ? "Tagesaufmaß" : "Baustellendoku Bauherr";
     var anzahlFotos = hochgeladeneFotoUrls.length || gesammelteFotos.length;
-    document.getElementById("dialogStatus").innerText = "💾 Wird im Projektordner gespeichert...";
+    document.getElementById("dialogStatus").innerText = "💾 Wird in „" + projektMitOrt + "“ gespeichert...";
     callBackend("senden", {
       payload: {
         mitarbeiter: aktuellerMitarbeiter,
         kategorie: kat,
         projektId: aktProjektId,
         projektName: projektMitOrt,
-        text: finalText + (gpsOrtName ? (" [GPS-Ort: " + gpsOrtName + "]") : ""),
+        text: finalText,
         fotoUrls: hochgeladeneFotoUrls,
         gps: gpsCoords
       }
     }).then(function(res) {
       var antwGespeichert = (res && res.antwortSprache)
         ? res.antwortSprache
-        : ("Alles klar " + aktuellerMitarbeiter.split(" ")[0] + "! Dein " + kat + (anzahlFotos > 0 ? (" und " + anzahlFotos + " Fotos") : "") + " ist sauber im Projektordner gespeichert.");
+        : ("Alles klar " + aktuellerMitarbeiter.split(" ")[0] + "! Dein " + kat + (anzahlFotos > 0 ? (" und " + anzahlFotos + " Fotos") : "") + " ist sauber in " + projektMitOrt + " gespeichert.");
       document.getElementById("dialogStatus").innerText = "✅ Gespeichert!";
       var kb = document.getElementById("kalleBubble");
       kb.style.display = "block";
