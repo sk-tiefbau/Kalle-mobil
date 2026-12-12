@@ -34,12 +34,13 @@
     .quittung-text { font-size: 14.5px; font-weight: 700; line-height: 1.4; opacity: 0.98; }
     .quittung-close { margin-top: 10px; background: rgba(255,255,255,0.2); color: #fff; border: 1.5px solid #fff; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
 
-    /* PROJEKT-AUSWAHL UNTERHALB DER ARBEITSVORBEREITUNG (TAGESFEST GESPERRT) */
+    /* PROJEKT-AUSWAHL UNTERHALB DER ARBEITSVORBEREITUNG */
     .projekt-top-card { background: #fff; border: 2px solid #1A365D; border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
     .projekt-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; flex-wrap: wrap; }
     .gps-ort-pill { font-size: 11.5px; font-weight: 800; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
     .gps-ort-pill.offen { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
     .projekt-select-top { width: 100%; padding: 11px; border: 2px solid #1A365D; border-radius: 10px; font-size: 15px; font-weight: 800; color: #0f172a; background: #f8fafc; }
+    .projekt-select-top:disabled { background: #eef2ff; border-color: #3b82f6; color: #1e3a8a; opacity: 1; }
 
     /* UNÜBERSEHBARES ZIEL-PROJEKT-BANNER DIREKT ÜBER FOTOS & SPRACHE */
     .ziel-projekt-banner { background: #fef3c7; border: 2.5px solid #d97706; border-left: 7px solid #b45309; border-radius: 11px; padding: 9px 11px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -55,7 +56,7 @@
     .auftrag-kopf { background: #eff6ff; border: 2px solid #3b82f6; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; }
     .auftrag-titel { font-size: 16px; font-weight: 900; color: #1A365D; margin-bottom: 8px; }
     .av-meta-bar { font-size: 12.5px; color: #334155; background: #f8fafc; border: 1px solid #bfdbfe; border-radius: 8px; padding: 7px 9px; line-height: 1.4; margin-top: 8px; }
-.av-steckbrief { background: #fff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 9px 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .av-steckbrief { background: #fff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 9px 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
     .av-sb-row { font-size: 13px; color: #1e293b; line-height: 1.35; }
     .av-navi-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #16a34a; color: #fff; text-decoration: none; border-radius: 9px; padding: 10px 12px; font-size: 13.5px; font-weight: 900; box-shadow: 0 2px 6px rgba(22,163,74,0.28); }
     
@@ -200,10 +201,10 @@
     </div>
   </div>
 
-  <!-- 2. DARUNTER: TAGESFEST GESPERRTE BAUSTELLE / PROJEKTWAHL -->
+  <!-- 2. DARUNTER: BAUSTELLE / PROJEKTWAHL (FÜR JUNGS GESPERRT ÜBER STEMPELUHR/KALENDER, FÜR TILO FREI) -->
   <div class="projekt-top-card">
     <div class="projekt-top-row">
-      <span class="sec-label" style="margin:0;">🏗️ Gewähltes Projekt für heute</span>
+      <span class="sec-label" style="margin:0;">🏗️ Baustelle / Projekt heute</span>
       <span id="gpsOrtBadge" class="gps-ort-pill offen" onclick="entsperreUndOrtePerGps()">📡 Per GPS suchen</span>
     </div>
     <select id="projektSelect" class="projekt-select-top" onchange="wechsleProjektManuell()">
@@ -226,7 +227,7 @@
     <div class="ziel-projekt-banner">
       <div class="ziel-projekt-txt">
         <span id="zielProjektName">📍 Ziel-Projekt: Neue Baustelle / Bauhof</span>
-        <span class="ziel-projekt-sub">Hier landen deine Fotos &amp; Sprachansagen (springt nicht mehr um!)</span>
+        <span class="ziel-projekt-sub">Wird automatisch auf alle Fotos &amp; Sprachansagen gestempelt</span>
       </div>
     </div>
 
@@ -337,6 +338,7 @@
   };
 
   var aktuellerMitarbeiter = "";
+  var istBauleitungUser = false;
   var aktProjektId = "";
   var aktProjektName = "Neue Baustelle / Bauhof";
   var gpsCoords = "";
@@ -369,15 +371,16 @@
   }
 
   // ============================================================================
-  // TAGESFESTE PROJEKT-SPERRE & UNÜBERSEHBARE ZIEL-ANZEIGE
+  // STEMPELUHR-/KALENDER-SPERRE FÜR DIE MANNSCHAFT · FREIE WAHL FÜR TILO
   // ============================================================================
   function speichereTagesProjekt(id, name) {
     aktProjektId = id || "";
     aktProjektName = name || "Neue Baustelle / Bauhof";
-    projektHeuteFest = true;
+    projektHeuteFest = !istBauleitungUser;
     try {
       localStorage.setItem("sk_mobil_tagesprojekt", JSON.stringify({
         datum: heuteIsoDatum(),
+        user: aktuellerMitarbeiter,
         id: aktProjektId,
         name: aktProjektName
       }));
@@ -390,7 +393,7 @@
       var raw = localStorage.getItem("sk_mobil_tagesprojekt");
       if (!raw) return null;
       var obj = JSON.parse(raw);
-      if (obj && obj.datum === heuteIsoDatum() && obj.name) {
+      if (obj && obj.datum === heuteIsoDatum() && obj.user === aktuellerMitarbeiter && obj.name) {
         return obj;
       }
     } catch (e) {}
@@ -403,19 +406,53 @@
     var z2 = document.getElementById("dialogZielPill");
     var z3 = document.getElementById("fotoZielKlein");
     var badge = document.getElementById("gpsOrtBadge");
+    var sel = document.getElementById("projektSelect");
 
     if (z1) z1.innerText = "📍 Ziel-Projekt: " + anzeigeName;
     if (z2) z2.innerText = "📁 Ablage in: " + anzeigeName;
     if (z3) z3.innerText = anzeigeName;
 
+    if (sel) {
+      sel.disabled = (!istBauleitungUser && projektHeuteFest && !!aktProjektId);
+    }
+
     if (badge) {
-      if (projektHeuteFest) {
+      if (istBauleitungUser) {
+        badge.className = "gps-ort-pill offen";
+        badge.innerText = "🔓 Bauleitung: Freie Projektwahl";
+      } else if (projektHeuteFest && aktProjektId) {
         badge.className = "gps-ort-pill";
-        badge.innerText = "🔒 Fest für heute (GPS-Wechsel)";
+        badge.innerText = "🔒 Stempeluhr / Kalender aktiv";
       } else {
         badge.className = "gps-ort-pill offen";
         badge.innerText = gpsOrtName ? ("📍 " + gpsOrtName) : "📡 Per GPS suchen";
       }
+    }
+  }
+
+  function zeigeSteckbriefImKopf(sb, fallbackOrt) {
+    var sbEl = document.getElementById("avSteckbrief");
+    if (!sbEl) return;
+    var bauort = (sb && sb.bauort) || fallbackOrt || "";
+    var auftraggeber = (sb && sb.auftraggeber) || "";
+    var bauvorhaben = (sb && sb.bauvorhaben) || "";
+
+    var sbHtml = [];
+    if (bauort) {
+      var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(bauort);
+      sbHtml.push('<a class="av-navi-bar" href="' + mapsUrl + '" target="_blank"><span>📍 ' + bauort + '</span><span>🗺️ Navi</span></a>');
+    }
+    if (auftraggeber) {
+      sbHtml.push('<div class="av-sb-row"><strong>🏢 Bauherr:</strong> ' + auftraggeber + '</div>');
+    }
+    if (bauvorhaben) {
+      sbHtml.push('<div class="av-sb-row"><strong>🔨 Vorhaben:</strong> ' + bauvorhaben + '</div>');
+    }
+    if (sbHtml.length > 0) {
+      sbEl.innerHTML = sbHtml.join("");
+      sbEl.style.display = "flex";
+    } else {
+      sbEl.style.display = "none";
     }
   }
 
@@ -517,6 +554,7 @@
   function starteAppFuerCode(code) {
     localStorage.setItem("sk_mobil_code", code);
     aktuellerMitarbeiter = USER_CODES[code];
+    istBauleitungUser = (code === "tilo" || code === "soeren");
     document.getElementById("userBadge").innerText = "👤 " + aktuellerMitarbeiter;
     document.getElementById("loginScreen").style.display = "none";
     document.getElementById("appMain").style.display = "block";
@@ -529,14 +567,14 @@
     if (gespeichert) {
       aktProjektId = gespeichert.id;
       aktProjektName = gespeichert.name;
-      projektHeuteFest = true;
+      projektHeuteFest = !istBauleitungUser;
     }
     aktualisiereZielProjektAnzeige();
 
     aktualisiereUhrUndWetter();
     setInterval(aktualisiereUhrUndWetter, 60000);
     ladeStartDaten();
-    if (!projektHeuteFest) {
+    if (!projektHeuteFest || istBauleitungUser) {
       orteBaustellePerGps(false);
     }
   }
@@ -556,16 +594,20 @@
   }
 
   // ============================================================================
-  // GPS-ORTUNG: NUR NOCH BEI ERSTSTART OHNE FESTES PROJEKT ODER AUF MANUELLEN TIPP
+  // GPS-ORTUNG
   // ============================================================================
   function entsperreUndOrtePerGps() {
+    if (!istBauleitungUser && projektHeuteFest && aktProjektId) {
+      alert("Deine Baustelle für heute (" + aktProjektName + ") ist über die Stempeluhr & den Einsatzplan fest zugewiesen.");
+      return;
+    }
     projektHeuteFest = false;
     try { localStorage.removeItem("sk_mobil_tagesprojekt"); } catch (e) {}
     orteBaustellePerGps(true);
   }
 
   function orteBaustellePerGps(erzwinge) {
-    if (projektHeuteFest && !erzwinge) {
+    if (!istBauleitungUser && projektHeuteFest && !erzwinge) {
       return;
     }
     if (!navigator.geolocation) {
@@ -577,7 +619,7 @@
     }
 
     navigator.geolocation.getCurrentPosition(function(pos) {
-      if (projektHeuteFest && !erzwinge) return;
+      if (!istBauleitungUser && projektHeuteFest && !erzwinge) return;
       var lat = pos.coords.latitude;
       var lon = pos.coords.longitude;
       gpsCoords = lat.toFixed(5) + ", " + lon.toFixed(5);
@@ -586,7 +628,7 @@
       fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon + "&zoom=16")
         .then(function(r) { return r.json(); })
         .then(function(geo) {
-          if (projektHeuteFest && !erzwinge) return;
+          if (!istBauleitungUser && projektHeuteFest && !erzwinge) return;
           var addr = (geo && geo.address) || {};
           var ort = addr.city || addr.town || addr.village || addr.municipality || "";
           var strasse = addr.road || "";
@@ -599,7 +641,7 @@
               : ("📍 Neue Baustelle / Bauhof (" + gpsCoords + ")");
           }
 
-          if (ort && alleProjekteListe.length > 0) {
+          if (ort && alleProjekteListe.length > 0 && (!aktProjektId || erzwinge)) {
             var ortLow = ort.toLowerCase();
             var treffer = null;
             for (var i = 0; i < alleProjekteListe.length; i++) {
@@ -633,12 +675,13 @@
   }
 
   // ============================================================================
-  // 1. ARBEITSAUFTRAG (AB 06:30 UHR) & IN-APP DOKUMENTEN-OVERLAY
+  // 1. ARBEITSAUFTRAG (AB 06:30 UHR) & STEMPELUHR-SYNCHRONISATION
   // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
       window.freigegebeneKachelnGlobal = res.freigegebeneKacheln || null;
       alleProjekteListe = res.projekte || [];
+      if (typeof res.istBauleitung === "boolean") istBauleitungUser = res.istBauleitung;
 
       var rm = res.rueckmeldungen || [];
       var banner = document.getElementById("bueroBanner");
@@ -667,7 +710,7 @@
       if (gespeichert) {
         aktProjektId = gespeichert.id;
         aktProjektName = gespeichert.name;
-        projektHeuteFest = true;
+        projektHeuteFest = !istBauleitungUser;
         if (aktProjektId) sel.value = aktProjektId;
         aktualisiereZielProjektAnzeige();
       }
@@ -683,17 +726,23 @@
       var einsaetze = res.heutigeEinsaetze || [];
       if (einsaetze.length > 0) {
         var e = einsaetze[0];
-        if (!projektHeuteFest) {
-          speichereTagesProjekt(e.projektId || "", e.projektName || e.titel);
+        // Für die Jungs draußen: Stempeluhr/Kalender-Projekt immer verbindlich setzen!
+        if (!istBauleitungUser && e.projektId) {
+          speichereTagesProjekt(e.projektId, e.projektName || e.titel);
+        } else if (!aktProjektId && e.projektId) {
+          speichereTagesProjekt(e.projektId, e.projektName || e.titel);
         }
         if (aktProjektId) sel.value = aktProjektId;
         document.getElementById("auftragTitel").innerText = "🏗️ " + (e.projektName || e.titel);
         document.getElementById("auftragText").innerText = e.beschreibung;
+        zeigeSteckbriefImKopf(e.steckbrief, "");
         baueVierOrdnerKacheln(e.unterlagen);
         baueKompakteArbeitsschritte(e.titel + " " + e.beschreibung);
       } else {
-        document.getElementById("auftragTitel").innerText = "Freier Einsatz / gewählte Baustelle";
-        document.getElementById("auftragText").innerText = "Heute steht kein fester Kalendereintrag drin – unten ist dein Projekt fest für heute ausgewählt.";
+        document.getElementById("auftragTitel").innerText = istBauleitungUser ? "Bauleitung · Freie Projektwahl" : "Freier Einsatz / gewählte Baustelle";
+        document.getElementById("auftragText").innerText = istBauleitungUser
+          ? "Wähle unten im Dropdown die gewünschte Baustelle für Fotos, Aufmaß oder Unterlagen aus."
+          : "Heute steht kein fester Eintrag in Stempeluhr/Kalender – prüfe unten kurz deine Baustelle.";
         if (aktProjektId) {
           callBackend("dateien", { projektId: aktProjektId }).then(function(u) { baueVierOrdnerKacheln(u); });
         } else {
@@ -715,6 +764,9 @@
     speichereTagesProjekt(gewaehlteId, gewaehlterName);
 
     if (aktProjektId) {
+      document.getElementById("auftragTitel").innerText = "🏗️ " + gewaehlterName;
+      var ortFallback = gewaehlterName.replace(/^2[4-9]-\d{3}[_\s]+/, "").replace(/_/g, " ").trim();
+      zeigeSteckbriefImKopf(null, ortFallback);
       callBackend("dateien", { projektId: aktProjektId }).then(function(u) {
         baueVierOrdnerKacheln(u);
       });
@@ -809,25 +861,8 @@
       }
     });
 
-    var sbEl = document.getElementById("avSteckbrief");
-    if (sbEl) {
-      var sbHtml = [];
-      if (bauort) {
-        var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(bauort);
-        sbHtml.push('<a class="av-navi-bar" href="' + mapsUrl + '" target="_blank"><span>📍 ' + bauort + '</span><span>🗺️ Navi</span></a>');
-      }
-      if (auftraggeber) {
-        sbHtml.push('<div class="av-sb-row"><strong>🏢 Bauherr:</strong> ' + auftraggeber + '</div>');
-      }
-      if (bauvorhaben) {
-        sbHtml.push('<div class="av-sb-row"><strong>🔨 Vorhaben:</strong> ' + bauvorhaben + '</div>');
-      }
-      if (sbHtml.length > 0) {
-        sbEl.innerHTML = sbHtml.join("");
-        sbEl.style.display = "flex";
-      } else {
-        sbEl.style.display = "none";
-      }
+    if (bauort || auftraggeber || bauvorhaben) {
+      zeigeSteckbriefImKopf({ bauort: bauort, auftraggeber: auftraggeber, bauvorhaben: bauvorhaben }, "");
     }
 
     if (!auftragText) {
@@ -858,7 +893,7 @@
   var SK_FALLBACK_PIKS = {
     "PIK-01": { titel: "Kabel legen", regel: "Kabel spannungsfrei auf sauberem Sandbett im Graben verlegen, einsanden und mit Trassenwarnband abdecken.", svg: "kabel_sand" },
     "PIK-02": { titel: "Haufwerk sichern", regel: "Haufwerk mit dem Baggerlöffel glatt abziehen und andrücken, damit Regenwasser abläuft.", svg: "verdichten" },
-    "PIK-03": { titel: "Baustellenordnung", regel: "Material und Werkzeuge ausschließlich in der markierten Lagerzone ablegen und Fahrwege freihalten.", svg: "zollstock" },
+    "PIK-03": { titel: "Baustellenordnung", regel: "Material und Werkzeuge ausschließlich in der markierten Lagerzone geordnet ablegen und Fahrwege freihalten.", svg: "zollstock" },
     "PIK-07": { titel: "Graben ausschachten", regel: "Leitungsgraben exakt nach vorgegebener Trasse und Tiefe ausheben und Grabensohle sauber abziehen.", svg: "graben" },
     "PIK-08": { titel: "50 cm Grabenabstand", regel: "Zwischen Grabenkante und Aushub zwingend einen freien Schutzstreifen von mindestens 50 cm einhalten.", svg: "graben" },
     "PIK-10": { titel: "Pflastern", regel: "Splittbettung exakt auf Gefälle abziehen, Pflastersteine nach Schnur verlegen, verfugen und mit Gummimatte abrütteln.", svg: "pflaster_check" },
@@ -962,7 +997,7 @@
   }
 
   // ============================================================================
-  // 2. KLARE 4-MODUS-LOGIK + SAUBERER RESET (OHNE GPS-UMSCHALTEN!)
+  // 2. KLARE 4-MODUS-LOGIK + SAUBERER RESET
   // ============================================================================
   function setzeArbeitsbereichZurueck() {
     aufnahmeAktiv = false;
