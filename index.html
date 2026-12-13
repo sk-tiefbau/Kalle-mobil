@@ -349,7 +349,7 @@
   var projektHeuteFest = false;
   var aktuelleUnterlagen = null;
 
-  var aktModus = "Aufmaß";
+var aktModus = "Aufmaß: Von – Bis";
   var aktAbwTyp = "Krankmeldung";
   var abwFoto = { base64: "", mime: "" };
 
@@ -728,7 +728,6 @@
       var einsaetze = res.heutigeEinsaetze || [];
       if (einsaetze.length > 0) {
         var e = einsaetze[0];
-        // Für die Jungs draußen: Stempeluhr/Kalender-Projekt immer verbindlich setzen!
         if (!istBauleitungUser && e.projektId) {
           speichereTagesProjekt(e.projektId, e.projektName || e.titel);
         } else if (!aktProjektId && e.projektId) {
@@ -999,7 +998,7 @@
   }
 
   // ============================================================================
-  // 2. KLARE 4-MODUS-LOGIK + SAUBERER RESET
+  // 2. KLARE QUELL-MODUS-LOGIK + SAUBERER RESET
   // ============================================================================
   function setzeArbeitsbereichZurueck() {
     aufnahmeAktiv = false;
@@ -1032,16 +1031,26 @@
     var sendBtn = document.getElementById("btnFertigSenden");
     var promptBox = document.getElementById("kallePrompt");
 
-    if (modus === "Aufmaß") {
-      subFotos.innerText = "Kamera oder Galerie (max. 10)";
-      subSprechen.innerText = "Was gebaut + Maße ansagen";
-      sendBtn.innerText = "✅ Aufmaß & Fotos absenden";
-      promptBox.innerText = "👷 Kalle: Was genau hast du hier gemacht? Beschreib das kurz.";
-    } else if (modus === "Doku / Bauherr") {
-      subFotos.innerText = "Kamera oder Galerie (max. 10)";
-      subSprechen.innerText = "Optional: Kurze Notiz zur Doku";
-      sendBtn.innerText = "✅ Doku & Fotos absenden";
-      promptBox.innerText = "👷 Kalle: Was genau hast du hier gemacht? Beschreib das kurz.";
+    if (modus === "Aufmaß: Von – Bis") {
+      subFotos.innerText = "1. Startpunkt (VON) + 2. Endpunkt (BIS)";
+      subSprechen.innerText = "Strecke / Maße (L × B × T) ansagen";
+      sendBtn.innerText = "✅ Von–Bis-Aufmaß & Fotos absenden";
+      promptBox.innerText = "👷 Kalle: Sag kurz, was zwischen Start- und Endpunkt gebaut wurde und wie lang/breit es ist.";
+    } else if (modus === "Aufmaß: Detail / Zollstock") {
+      subFotos.innerText = "1. Übersicht + 2. Zollstock / Laser";
+      subSprechen.innerText = "Bauteil & Zollstock-Maß ansagen";
+      sendBtn.innerText = "✅ Detail-Aufmaß & Fotos absenden";
+      promptBox.innerText = "👷 Kalle: Was genau ist auf dem Zollstock-Foto zu sehen (z. B. Tiefe, Schacht, Stückzahl)?";
+    } else if (modus === "Frühfoto") {
+      subFotos.innerText = "Ausgangszustand vor Arbeitsbeginn";
+      subSprechen.innerText = "Optional: Notiz zum Bestand";
+      sendBtn.innerText = "✅ Frühfoto & Notiz absenden";
+      promptBox.innerText = "👷 Kalle: Optional – gibt es Besonderheiten am Ausgangszustand?";
+    } else if (modus === "Nachmittagsfoto") {
+      subFotos.innerText = "Fertiges Tagesergebnis / Bauherr / Werbung";
+      subSprechen.innerText = "Optional: Kurze Tages-Info";
+      sendBtn.innerText = "✅ Nachmittagsfoto absenden";
+      promptBox.innerText = "👷 Kalle: Optional – kurze Info zum Tagesabschluss?";
     } else if (modus === "Info / Frage") {
       subFotos.innerText = "Kamera / Galerie (optional)";
       subSprechen.innerText = "2. Frage an Kalle stellen";
