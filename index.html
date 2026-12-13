@@ -1118,7 +1118,7 @@ var aktModus = "Aufmaß: Von – Bis";
     zeichneFotoGalerie();
   }
 
-  function zeichneFotoGalerie() {
+ function zeichneFotoGalerie() {
     var box = document.getElementById("fotoBox");
     var gal = document.getElementById("fotoGalerie");
     var actionRow = document.getElementById("fotoActionRow");
@@ -1137,14 +1137,23 @@ var aktModus = "Aufmaß: Von – Bis";
     actionRow.style.display = (aktModus === "Info / Frage" || aktModus === "Ticket / Büro") ? "none" : "grid";
 
     gal.innerHTML = gesammelteFotos.map(function(f, idx) {
-      var lbl = (aktModus === "Info / Frage" || aktModus === "Ticket / Büro")
-        ? ("Foto " + (idx + 1))
-        : ((idx === 0) ? "1 Übersicht" : ((idx === 1) ? "2 Zollstock" : "Foto " + (idx + 1)));
+      var lbl = "Foto " + (idx + 1);
+      if (aktModus === "Aufmaß: Von – Bis") {
+        lbl = (idx === 0) ? "1 Start (VON)" : ((idx === 1) ? "2 Ende (BIS)" : "Foto " + (idx + 1));
+      } else if (aktModus === "Aufmaß: Detail / Zollstock") {
+        lbl = (idx === 0) ? "1 Übersicht" : ((idx === 1) ? "2 Zollstock" : "Foto " + (idx + 1));
+      } else if (aktModus === "Frühfoto") {
+        lbl = "Frühfoto " + (idx + 1);
+      } else if (aktModus === "Nachmittagsfoto") {
+        lbl = "Nachmittag " + (idx + 1);
+      }
       return '<div class="foto-thumb-box"><img src="' + f.dataUrl + '"><span class="foto-nr-badge">' + lbl + '</span><button type="button" class="foto-del-btn" onclick="entferneFoto(' + idx + ')">✕</button></div>';
     }).join("");
 
     var btn = document.getElementById("btnFotosPruefen");
-    if (aktModus === "Aufmaß" && cnt < 2) {
+    if (aktModus === "Aufmaß: Von – Bis" && cnt < 2) {
+      btn.innerText = "⚠️ Erst 1/2 Fotos (Endpunkt BIS fehlt noch)";
+    } else if (aktModus === "Aufmaß: Detail / Zollstock" && cnt < 2) {
       btn.innerText = "⚠️ Erst 1/2 Fotos (Zollstock fehlt noch)";
     } else {
       btn.innerText = "📤 " + cnt + " Foto(s) in „" + aktProjektName + "“ hochladen";
@@ -1154,11 +1163,13 @@ var aktModus = "Aufmaß: Von – Bis";
   function pruefeUndLadeFotosHoch() {
     if (gesammelteFotos.length === 0) return;
 
-    if (aktModus === "Aufmaß" && gesammelteFotos.length < 2) {
+    if (aktModus.indexOf("Aufmaß") === 0 && gesammelteFotos.length < 2) {
       var fb = document.getElementById("fotoFeedback");
       fb.style.display = "block";
       fb.classList.add("warn");
-      var warnTxt = "Für ein Aufmaß brauche ich 2 Fotos: 1 Übersichtsfoto und 1 Detailfoto mit Zollstock. Wähle bitte noch das zweite Foto aus.";
+      var warnTxt = (aktModus === "Aufmaß: Von – Bis")
+        ? "Für Von–Bis-Aufmaß brauche ich 2 Fotos: 1 Startpunkt (VON) und 1 Endpunkt (BIS). Bitte noch das zweite Foto machen."
+        : "Für Detail-Aufmaß brauche ich 2 Fotos: 1 Übersichtsfoto und 1 Zollstock-Detailfoto. Bitte noch das zweite Foto machen.";
       fb.innerText = "⚠️ " + warnTxt;
       spieleStudioAudio("", warnTxt);
       return;
@@ -1184,8 +1195,8 @@ var aktModus = "Aufmaß: Von – Bis";
       fb.innerText = "✅ Fotos in „" + aktProjektName + "“ angekommen! Kalle sagt: " + res.hinweisSprache;
       if (res.nachbessernNoetig) fb.classList.add("warn");
 
-      if (aktModus === "Doku / Bauherr") {
-        zeigeQuittungBanner("✅ Doku-Fotos in „" + aktProjektName + "“ abgelegt!", res.hinweisSprache);
+      if (aktModus === "Frühfoto" || aktModus === "Nachmittagsfoto") {
+        zeigeQuittungBanner("✅ " + aktModus + " in „" + aktProjektName + "“ abgelegt!", res.hinweisSprache);
         gesammelteFotos = [];
         zeichneFotoGalerie();
       }
@@ -1365,7 +1376,7 @@ var aktModus = "Aufmaß: Von – Bis";
       projektMitOrt = "Ohne Projekt (" + gpsOrtName + ")";
     }
 
-    // MODUS 4: TICKET / BÜRO
+    // MODUS: TICKET / BÜRO
     if (aktModus === "Ticket / Büro") {
       document.getElementById("dialogStatus").innerText = "🎫 Ticket wird ans Büro übergeben...";
       callBackend("ticket", {
@@ -1391,7 +1402,7 @@ var aktModus = "Aufmaß: Von – Bis";
       return;
     }
 
-    // MODUS 3: INFO / FRAGE
+    // MODUS: INFO / FRAGE
     if (aktModus === "Info / Frage") {
       var letztesFoto = gesammelteFotos.length > 0 ? gesammelteFotos[gesammelteFotos.length - 1] : null;
       document.getElementById("dialogStatus").innerText = letztesFoto
@@ -1425,8 +1436,8 @@ var aktModus = "Aufmaß: Von – Bis";
       return;
     }
 
-    // MODUS 1 & 2: AUFMASS oder DOKU
-    var kat = (aktModus === "Aufmaß") ? "Tagesaufmaß" : "Baustellendoku Bauherr";
+    // MODUS: AUFMASS (VON-BIS / DETAIL) oder FRÜH-/NACHMITTAGSFOTO
+    var kat = aktModus;
     var anzahlFotos = hochgeladeneFotoUrls.length || gesammelteFotos.length;
     document.getElementById("dialogStatus").innerText = "💾 Wird in „" + projektMitOrt + "“ gespeichert...";
     callBackend("senden", {
