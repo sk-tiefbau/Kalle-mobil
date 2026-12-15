@@ -13,60 +13,59 @@
   <link rel="apple-touch-icon" href="./icon.png">
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 34px; }
+    body { margin: 0; background: #f4f6f8; color: #1f2937; padding-bottom: 34px; }
 
     /* HEADER */
-    .header { background: #1A365D; color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.22); }
+    .header { background: #1A365D; color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 30; box-shadow: 0 1px 4px rgba(0,0,0,0.14); }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .header h1 { margin: 0; font-size: 17px; letter-spacing: 0.2px; }
-    .header small { display: block; font-size: 11px; color: #93c5fd; font-weight: 700; }
+    .header small { display: block; font-size: 11px; color: #cbd5e1; font-weight: 700; }
     .user-badge { background: #2c5282; color: #fff; border: 1px solid #63b3ed; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 800; white-space: nowrap; }
     .status-bar { margin-top: 8px; font-size: 12px; background: rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .container { padding: 12px; max-width: 600px; margin: 0 auto; }
-    .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
     .sec-label { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
 
     /* GROSSES GRÜNES EMPFANGS-BANNER */
     .quittung-banner { display: none; background: #16a34a; color: #fff; border: 3px solid #14532d; border-radius: 14px; padding: 15px 14px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(22,163,74,0.32); }
     .quittung-titel { font-size: 18px; font-weight: 900; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
     .quittung-text { font-size: 14.5px; font-weight: 700; line-height: 1.4; opacity: 0.98; }
-    .quittung-close { margin-top: 10px; background: rgba(255,255,255,0.2); color: #fff; border: 1.5px solid #fff; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .quittung-close { margin-top: 10px; background: rgba(255,255,255,0.22); color: #fff; border: 1.5px solid #fff; border-radius: 8px; padding: 9px 14px; font-size: 14px; font-weight: 800; cursor: pointer; }
 
     /* PROJEKT-AUSWAHL UNTERHALB DER ARBEITSVORBEREITUNG */
-    .projekt-top-card { background: #fff; border: 2px solid #1A365D; border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
+    .projekt-top-card { background: #fff; border: 1.5px solid #1A365D; border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; }
     .projekt-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; flex-wrap: wrap; }
     .gps-ort-pill { font-size: 11.5px; font-weight: 800; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
     .gps-ort-pill.offen { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
-    .projekt-select-top { width: 100%; padding: 11px; border: 2px solid #1A365D; border-radius: 10px; font-size: 15px; font-weight: 800; color: #0f172a; background: #f8fafc; }
+    .projekt-select-top { width: 100%; padding: 11px; border: 1.5px solid #1A365D; border-radius: 10px; font-size: 15px; font-weight: 800; color: #0f172a; background: #f8fafc; }
     .projekt-select-top:disabled { background: #eef2ff; border-color: #3b82f6; color: #1e3a8a; opacity: 1; }
 
-    /* UNÜBERSEHBARES ZIEL-PROJEKT-BANNER DIREKT ÜBER FOTOS & SPRACHE */
-    .ziel-projekt-banner { background: #fef3c7; border: 2.5px solid #d97706; border-left: 7px solid #b45309; border-radius: 11px; padding: 9px 11px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    /* ZIEL-PROJEKT-BANNER */
+    .ziel-projekt-banner { background: #fef3c7; border: 2px solid #d97706; border-left: 6px solid #b45309; border-radius: 11px; padding: 9px 11px; margin-bottom: 11px; }
     .ziel-projekt-txt { font-size: 13.5px; font-weight: 900; color: #78350f; line-height: 1.3; }
     .ziel-projekt-sub { font-size: 11px; font-weight: 700; color: #92400e; display: block; margin-top: 1px; }
 
     /* BÜRO-RÜCKMELDUNGEN BANNER */
     .buero-banner { display: none; background: #ecfdf5; border: 2px solid #10b981; border-left: 6px solid #059669; border-radius: 12px; padding: 11px 12px; margin-bottom: 12px; }
     .buero-banner-item { font-size: 13px; font-weight: 800; color: #065f46; line-height: 1.4; margin-bottom: 4px; }
-    .buero-banner-item:last-child { margin-bottom: 0; }
 
-    /* KOMPAKTE ARBEITSVORBEREITUNGS-KARTE */
-    .auftrag-kopf { background: #eff6ff; border: 2px solid #3b82f6; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; }
+    /* ARBEITSVORBEREITUNG */
+    .auftrag-kopf { background: #eff6ff; border: 1.5px solid #93c5fd; border-left: 6px solid #1A365D; border-radius: 12px; padding: 12px; }
     .auftrag-titel { font-size: 16px; font-weight: 900; color: #1A365D; margin-bottom: 8px; }
     .av-meta-bar { font-size: 12.5px; color: #334155; background: #f8fafc; border: 1px solid #bfdbfe; border-radius: 8px; padding: 7px 9px; line-height: 1.4; margin-top: 8px; }
     .av-steckbrief { background: #fff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 9px 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
     .av-sb-row { font-size: 13px; color: #1e293b; line-height: 1.35; }
-    .av-navi-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #16a34a; color: #fff; text-decoration: none; border-radius: 9px; padding: 10px 12px; font-size: 13.5px; font-weight: 900; box-shadow: 0 2px 6px rgba(22,163,74,0.28); }
-    
+    .av-navi-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #16a34a; color: #fff; text-decoration: none; border-radius: 9px; padding: 10px 12px; font-size: 13.5px; font-weight: 900; }
+
     /* 4 ORDNER-KACHELN */
     .ordner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
     .ordner-btn { display: flex; align-items: center; justify-content: space-between; background: #1A365D; color: #fff; border: none; padding: 11px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: left; }
     .ordner-btn.leer { background: #cbd5e1; color: #475569; cursor: default; }
     .ordner-cnt { background: rgba(255,255,255,0.22); padding: 2px 6px; border-radius: 6px; font-size: 11px; }
 
-    /* IN-APP DOKUMENTEN-OVERLAY (MIT GROSSEM ZURÜCK-BUTTON) */
+    /* IN-APP DOKUMENTEN-OVERLAY */
     .doc-overlay { display: none; position: fixed; inset: 0; background: #0f172a; z-index: 100; flex-direction: column; }
     .doc-overlay-head { background: #1A365D; color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 3px solid #f59e0b; }
     .doc-back-btn { background: #f59e0b; color: #0f172a; border: none; border-radius: 10px; padding: 11px 14px; font-size: 15px; font-weight: 900; cursor: pointer; white-space: nowrap; }
@@ -75,54 +74,55 @@
     .doc-tab-btn.active { background: #2563eb; border-color: #93c5fd; }
     .doc-frame { flex: 1; width: 100%; border: none; background: #fff; }
 
-/* MITTE: 4 KLARE MODUS-TABS (2x2, RUHIGES GOOGLE-CHAT-DESIGN) + 2 GROSSE HAUPT-BUTTONS */
+    /* 4 KLARE MODUS-TABS (2x2, RUHIGES GOOGLE-CHAT-DESIGN) */
     .modus-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .modus-btn { border: 1.5px solid #cbd5e1; background: #f8fafc; border-radius: 12px; padding: 14px 8px; font-size: 14.5px; font-weight: 800; text-align: center; cursor: pointer; color: #1e293b; box-shadow: 0 1px 2px rgba(15,23,42,0.04); transition: all 0.12s ease; }
-    .modus-btn.active { border-color: #1A365D; background: #1A365D; color: #fff; box-shadow: 0 2px 6px rgba(26,54,93,0.22); }
+    .modus-btn { border: 1.5px solid #cbd5e1; background: #f8fafc; border-radius: 12px; padding: 14px 8px; font-size: 15px; font-weight: 800; text-align: center; cursor: pointer; color: #1e293b; transition: all 0.12s ease; }
+    .modus-btn.active { border-color: #1A365D; background: #1A365D; color: #fff; }
     .modus-btn.lieferschein.active { border-color: #047857; background: #047857; color: #fff; }
     .modus-btn.foto.active { border-color: #0369a1; background: #0369a1; color: #fff; }
     .modus-btn.ticket.active { border-color: #b45309; background: #b45309; color: #fff; }
 
     .main-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .mega-btn { border: none; border-radius: 16px; padding: 22px 12px; color: #fff; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.16); transition: transform 0.1s; }
+    .mega-btn { border: none; border-radius: 16px; padding: 20px 12px; color: #fff; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
     .mega-btn:active { transform: scale(0.97); }
-    .mega-btn .ico { font-size: 38px; line-height: 1; }
-    .mega-btn .lbl { font-size: 18px; }
+    .mega-btn .ico { font-size: 34px; line-height: 1; }
+    .mega-btn .lbl { font-size: 17px; }
     .mega-btn .sub { font-size: 11.5px; font-weight: 700; opacity: 0.94; }
-    .btn-sprechen { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .btn-sprechen { background: #1d4ed8; }
     .btn-sprechen.listening { background: #dc2626; animation: pulse 1.1s infinite; }
-    .btn-fotos { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .btn-fotos { background: #0369a1; }
 
-    /* FOTO-PAKET & FOTO-TÜRSTEHER */
-    .foto-box { display: none; margin-top: 12px; background: #f8fafc; border: 2px solid #0284c7; border-radius: 12px; padding: 12px; }
-    .foto-galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .foto-thumb-box { position: relative; border-radius: 8px; overflow: hidden; border: 2px solid #0284c7; background: #e2e8f0; aspect-ratio: 1 / 1; }
+    /* FOTO-VORSCHAU OHNE DOPPELTEN UPLOAD-BUTTON */
+    .foto-box { display: none; margin-top: 12px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px; }
+    .foto-galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .foto-thumb-box { position: relative; border-radius: 8px; overflow: hidden; border: 1.5px solid #94a3b8; background: #e2e8f0; aspect-ratio: 1 / 1; }
     .foto-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .foto-nr-badge { position: absolute; top: 4px; left: 4px; background: #1A365D; color: #fff; font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 6px; }
     .foto-del-btn { position: absolute; top: 4px; right: 4px; background: rgba(220,38,38,0.92); color: #fff; border: none; border-radius: 6px; font-size: 11px; font-weight: 900; padding: 2px 6px; cursor: pointer; }
-    .foto-feedback { display: none; margin-top: 8px; padding: 11px; border-radius: 10px; background: #fff; border: 2px solid #0284c7; font-size: 14px; font-weight: 800; color: #0c4a6e; line-height: 1.4; }
-    .foto-feedback.warn { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
 
     /* SPRACH- & ANTWORT-FENSTER */
-    .dialog-box { display: none; margin-top: 12px; background: #f8fafc; border: 2px solid #2563eb; border-radius: 12px; padding: 12px; }
-    .dialog-status { font-size: 14px; font-weight: 900; color: #1d4ed8; margin-bottom: 6px; }
-    .dialog-ziel-pill { background: #1A365D; color: #fde047; font-size: 12.5px; font-weight: 900; padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; }
-    .kalle-prompt { display: none; background: #fefce8; border-left: 4px solid #eab308; padding: 9px; border-radius: 8px; font-size: 13.5px; font-weight: 800; color: #854d0e; margin-bottom: 8px; }
-    .user-bubble { background: #fff; border: 1.5px solid #93c5fd; padding: 11px; border-radius: 8px; font-size: 15.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; min-height: 44px; }
-    .kalle-bubble { display: none; background: #fffbeb; border-left: 5px solid #d97706; padding: 11px; border-radius: 8px; font-size: 15px; font-weight: 800; color: #78350f; margin-bottom: 8px; line-height: 1.4; }
+    .dialog-box { display: none; margin-top: 12px; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 12px; padding: 11px; }
+    .dialog-status { font-size: 13.5px; font-weight: 800; color: #1d4ed8; margin-bottom: 6px; }
+    .kalle-prompt { display: none; background: #fefce8; border-left: 4px solid #eab308; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; color: #854d0e; margin-bottom: 8px; }
+    .user-bubble { background: #fff; border: 1.5px solid #cbd5e1; padding: 10px; border-radius: 8px; font-size: 15px; font-weight: 700; color: #0f172a; min-height: 42px; }
+    .kalle-bubble { display: none; background: #fffbeb; border-left: 5px solid #d97706; padding: 11px; border-radius: 8px; font-size: 15px; font-weight: 800; color: #78350f; margin-top: 8px; line-height: 1.4; }
     .din-card { display: none; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 10px; padding: 10px; margin-top: 8px; text-align: center; }
     .din-card svg { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
-    .dialog-actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; margin-top: 8px; }
-    .mini-btn { border: none; border-radius: 11px; padding: 14px 8px; font-size: 15px; font-weight: 900; cursor: pointer; }
+
+    /* EIN EINZIGER ZENTRALER GRÜNER SENDE-BUTTON */
+    .single-send-bar { display: none; margin-top: 12px; padding-top: 10px; border-top: 1.5px solid #e2e8f0; }
+    .single-send-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+    .mini-btn { border: none; border-radius: 12px; padding: 15px 10px; font-size: 15.5px; font-weight: 900; cursor: pointer; }
     .mini-send { background: #16a34a; color: #fff; box-shadow: 0 3px 10px rgba(22,163,74,0.28); }
+    .mini-send:disabled { background: #86efac; cursor: wait; }
     .mini-stop { background: #e2e8f0; color: #1e293b; }
 
     .preview-img { max-width: 100%; max-height: 160px; border-radius: 8px; margin-top: 8px; display: none; }
 
-    /* UNTEN: KRANK & URLAUB (KOMPAKT) */
-    .abw-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; }
+    /* UNTEN: KRANK & URLAUB */
+    .abw-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
     .abw-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .abw-tab { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 10px 6px; font-size: 14px; font-weight: 800; text-align: center; cursor: pointer; }
+    .abw-tab { border: 1.5px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 10px 6px; font-size: 14px; font-weight: 800; text-align: center; cursor: pointer; }
     .abw-tab.krank.active { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
     .abw-tab.urlaub.active { border-color: #0284c7; background: #e0f2fe; color: #075985; }
     .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
@@ -155,7 +155,7 @@
   </div>
 </div>
 
-<!-- IN-APP DOKUMENTEN-ANSICHT (KEIN ABSPRUNG INS GOOGLE DRIVE) -->
+<!-- IN-APP DOKUMENTEN-ANSICHT -->
 <div id="docOverlay" class="doc-overlay">
   <div class="doc-overlay-head">
     <button type="button" class="doc-back-btn" onclick="schliesseDokumentOverlay()">⬅️ Zurück zu Kalle Mobil</button>
@@ -184,7 +184,7 @@
   <div id="quittungBanner" class="quittung-banner">
     <div class="quittung-titel">✅ Alles angekommen & gespeichert!</div>
     <div id="quittungText" class="quittung-text">Dein Aufmaß und die Fotos liegen im Projektordner.</div>
-    <button type="button" class="quittung-close" onclick="document.getElementById('quittungBanner').style.display='none'">👍 Verstanden (Schließen)</button>
+    <button type="button" class="quittung-close" onclick="document.getElementById('quittungBanner').style.display='none'">👍 Hab verstanden, passt</button>
   </div>
 
   <!-- BÜRO-RÜCKMELDUNGEN -->
@@ -202,7 +202,7 @@
     </div>
   </div>
 
-  <!-- 2. DARUNTER: BAUSTELLE / PROJEKTWAHL (FÜR JUNGS GESPERRT ÜBER STEMPELUHR/KALENDER, FÜR TILO FREI) -->
+  <!-- 2. DARUNTER: BAUSTELLE / PROJEKTWAHL -->
   <div class="projekt-top-card">
     <div class="projekt-top-row">
       <span class="sec-label" style="margin:0;">🏗️ Baustelle / Projekt heute</span>
@@ -213,7 +213,7 @@
     </select>
   </div>
 
-  <!-- 3. MITTE: 4 KLARE MODI + UNÜBERSEHBARER ZIEL-PROJEKT-BANNER -->
+  <!-- 3. MITTE: 4 KLARE MODI + FOTOS & SPRACHE + EIN EINZIGER GRÜNER SENDE-BUTTON -->
   <div class="card">
     <span class="sec-label">1. Was willst du machen?</span>
 
@@ -224,7 +224,6 @@
       <div class="modus-btn ticket" id="modInfoTicket" onclick="waehleModus(this, 'Info / Ticket')">💬 Info / Ticket</div>
     </div>
 
-    <!-- UNÜBERSEHBARES ZIEL-BANNER VOR DEM FOTOGRAFIEREN / SPRECHEN -->
     <div class="ziel-projekt-banner">
       <div class="ziel-projekt-txt">
         <span id="zielProjektName">📍 Ziel-Projekt: Neue Baustelle / Bauhof</span>
@@ -248,49 +247,42 @@
 
     <input type="file" id="fotoInput" accept="image/*" multiple style="display:none;" onchange="fuegeFotoHinzu(this)">
 
-    <!-- FOTO-SAMMLER & KALLE FOTO-TÜRSTEHER -->
+    <!-- FOTO-VORSCHAU (REINE ANSICHT, OHNE DOPPELTEN SENDE-BUTTON) -->
     <div id="fotoBox" class="foto-box">
-      <div style="font-size:13px; font-weight:900; color:#0369a1; margin-bottom:6px;">📸 AUSGEWÄHLTE FOTOS (<span id="fotoBoxCount">0</span>/10) → <span id="fotoZielKlein"></span>:</div>
-      <div id="fotoGalerie" class="foto-galerie"></div>
-
-      <div id="fotoActionRow" class="dialog-actions" style="margin-top:4px;">
-        <button type="button" class="mini-btn mini-stop" onclick="document.getElementById('fotoInput').click()">➕ Weitere Fotos</button>
-        <button type="button" class="mini-btn mini-send" id="btnFotosPruefen" onclick="pruefeUndLadeFotosHoch()">📤 Fotos jetzt hochladen</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:12.5px; font-weight:800; color:#0369a1;">📸 Ausgewählte Fotos (<span id="fotoBoxCount">0</span>/10)</span>
+        <button type="button" onclick="document.getElementById('fotoInput').click()" style="background:#e0f2fe; color:#0369a1; border:1px solid #0284c7; border-radius:7px; padding:4px 8px; font-size:12px; font-weight:800; cursor:pointer;">➕ Weiteres Foto</button>
       </div>
-
-      <div id="fotoFeedback" class="foto-feedback"></div>
+      <div id="fotoGalerie" class="foto-galerie"></div>
     </div>
 
     <!-- SPRACH- & ANTWORT-FENSTER -->
     <div id="dialogBox" class="dialog-box">
       <div id="dialogStatus" class="dialog-status">🔴 Mikrofon offen – sprich in Ruhe...</div>
-      <div id="dialogZielPill" class="dialog-ziel-pill">📁 Ablage in: ...</div>
-      <div id="kallePrompt" class="kalle-prompt">👷 Kalle: Was genau hast du hier gemacht? Beschreib das kurz.</div>
-
+      <div id="kallePrompt" class="kalle-prompt">👷 Kalle: Sag kurz, was gebaut wurde und welche Maße dazugehören.</div>
       <div id="userBubble" class="user-bubble">...</div>
       <div id="kalleBubble" class="kalle-bubble"></div>
-
       <div id="dinCard" class="din-card">
         <div style="font-size:12px; font-weight:900; color:#92400e; margin-bottom:4px;">📐 SO SIEHT'S RICHTIG / NACH DIN AUS:</div>
         <div id="dinSvgContainer"></div>
       </div>
+    </div>
 
-      <div class="dialog-actions">
-        <button type="button" class="mini-btn mini-stop" onclick="beendeAufnahme(false)">⏹️ Abbrechen</button>
-        <button type="button" class="mini-btn mini-send" id="btnFertigSenden" onclick="beendeAufnahme(true)">✅ Aufmaß & Fotos absenden</button>
+    <!-- EIN EINZIGER ZENTRALER GRÜNER SENDE-BUTTON (ERSCHEINT NUR WENN ETWAS DA IST) -->
+    <div id="singleSendBar" class="single-send-bar">
+      <div class="single-send-grid">
+        <button type="button" class="mini-btn mini-stop" onclick="setzeArbeitsbereichZurueck()">🗑️ Löschen</button>
+        <button type="button" class="mini-btn mini-send" id="btnEinzigerSenden" onclick="sendeAllesGemeinsam()">✅ Jetzt absenden</button>
       </div>
     </div>
 
-    <!-- DIREKTES COPY-PASTE-AUFMASSFELD FÜR UNTERWEGS -->
-    <div id="copyPasteAufmassBox" style="margin-top:12px; background:#f8fafc; border:1.5px solid #94a3b8; border-radius:12px; padding:10px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <span style="font-size:12px; font-weight:900; color:#1A365D;">📋 AUFMASSKARTE EINFÜGEN (COPY &amp; PASTE)</span>
-        <button type="button" onclick="fuegeAusZwischenablageEin()" style="background:#e0f2fe; color:#0369a1; border:1px solid #0284c7; border-radius:8px; padding:4px 9px; font-size:12px; font-weight:800; cursor:pointer;">📥 Einfügen</button>
+    <!-- EINKLAPPBARES TEXTFELD FÜR COPY-PASTE-AUFMASSKARTE -->
+    <details style="margin-top:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px;">
+      <summary style="font-size:12.5px; font-weight:800; color:#475569; cursor:pointer;">📋 Aufmaß-Text aus Chat einfügen (optional)</summary>
+      <div style="margin-top:8px;">
+        <textarea id="aufmassPasteFeld" rows="2" placeholder="Aufmaß-Block aus dem Chat hier einfügen..." oninput="aktualisiereEinzigenSendeButton()" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:14px; font-family:inherit; resize:vertical;"></textarea>
       </div>
-      <textarea id="aufmassPasteFeld" rows="2" placeholder="Aufmaß-Block aus dem Chat hier einfügen..." style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:14px; font-family:inherit; resize:vertical;"></textarea>
-      <button type="button" id="btnPasteSenden" onclick="sendeKopierteAufmasskarte()" style="width:100%; margin-top:7px; background:#1A365D; color:#fff; border:none; border-radius:10px; padding:12px; font-size:14.5px; font-weight:900; cursor:pointer;">✅ Aufmaßkarte absenden &amp; speichern</button>
-      <div id="pasteStatus" style="margin-top:6px; font-size:13px; font-weight:800; text-align:center;"></div>
-    </div>
+    </details>
   </div>
 
   <!-- 4. UNTEN: KRANKMELDUNG & URLAUBSANTRAG -->
@@ -353,8 +345,6 @@
   var abwFoto = { base64: "", mime: "" };
 
   var gesammelteFotos = [];
-  var hochgeladeneFotoUrls = [];
-
   var recognition = null;
   var aufnahmeAktiv = false;
   var gesammelterText = "";
@@ -371,9 +361,6 @@
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
 
-  // ============================================================================
-  // STEMPELUHR-/KALENDER-SPERRE FÜR DIE MANNSCHAFT · FREIE WAHL FÜR TILO
-  // ============================================================================
   function speichereTagesProjekt(id, name) {
     aktProjektId = id || "";
     aktProjektName = name || "Neue Baustelle / Bauhof";
@@ -404,18 +391,11 @@
   function aktualisiereZielProjektAnzeige() {
     var anzeigeName = aktProjektName || "Neue Baustelle / Bauhof";
     var z1 = document.getElementById("zielProjektName");
-    var z2 = document.getElementById("dialogZielPill");
-    var z3 = document.getElementById("fotoZielKlein");
     var badge = document.getElementById("gpsOrtBadge");
     var sel = document.getElementById("projektSelect");
 
     if (z1) z1.innerText = "📍 Ziel-Projekt: " + anzeigeName;
-    if (z2) z2.innerText = "📁 Ablage in: " + anzeigeName;
-    if (z3) z3.innerText = anzeigeName;
-
-    if (sel) {
-      sel.disabled = (!istBauleitungUser && projektHeuteFest && !!aktProjektId);
-    }
+    if (sel) sel.disabled = (!istBauleitungUser && projektHeuteFest && !!aktProjektId);
 
     if (badge) {
       if (istBauleitungUser) {
@@ -429,6 +409,30 @@
         badge.innerText = gpsOrtName ? ("📍 " + gpsOrtName) : "📡 Per GPS suchen";
       }
     }
+    aktualisiereEinzigenSendeButton();
+  }
+
+  function aktualisiereEinzigenSendeButton() {
+    var bar = document.getElementById("singleSendBar");
+    var btn = document.getElementById("btnEinzigerSenden");
+    if (!bar || !btn) return;
+
+    var pasteTxt = (document.getElementById("aufmassPasteFeld") ? document.getElementById("aufmassPasteFeld").value : "").trim();
+    var bubbleTxt = document.getElementById("userBubble").innerText.replace(/^🗣️\s*/, "").trim();
+    if (bubbleTxt === "..." || bubbleTxt.indexOf("Sprich jetzt") !== -1) bubbleTxt = "";
+    var hatText = Boolean(gesammelterText.trim() || bubbleTxt || pasteTxt || aufnahmeAktiv);
+    var hatFotos = gesammelteFotos.length > 0;
+
+    if (!hatFotos && !hatText) {
+      bar.style.display = "none";
+      return;
+    }
+
+    bar.style.display = "block";
+    var teile = [];
+    if (hatFotos) teile.push(gesammelteFotos.length + " Foto" + (gesammelteFotos.length > 1 ? "s" : ""));
+    if (hatText) teile.push("Sprache/Text");
+    btn.innerText = "✅ " + aktModus + " (" + teile.join(" + ") + ") absenden";
   }
 
   function zeigeSteckbriefImKopf(sb, fallbackOrt) {
@@ -443,12 +447,9 @@
       var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(bauort);
       sbHtml.push('<a class="av-navi-bar" href="' + mapsUrl + '" target="_blank"><span>📍 ' + bauort + '</span><span>🗺️ Navi</span></a>');
     }
-    if (auftraggeber) {
-      sbHtml.push('<div class="av-sb-row"><strong>🏢 Bauherr:</strong> ' + auftraggeber + '</div>');
-    }
-    if (bauvorhaben) {
-      sbHtml.push('<div class="av-sb-row"><strong>🔨 Vorhaben:</strong> ' + bauvorhaben + '</div>');
-    }
+    if (auftraggeber) sbHtml.push('<div class="av-sb-row"><strong>🏢 Bauherr:</strong> ' + auftraggeber + '</div>');
+    if (bauvorhaben) sbHtml.push('<div class="av-sb-row"><strong>🔨 Vorhaben:</strong> ' + bauvorhaben + '</div>');
+
     if (sbHtml.length > 0) {
       sbEl.innerHTML = sbHtml.join("");
       sbEl.style.display = "flex";
@@ -457,9 +458,6 @@
     }
   }
 
-  // ============================================================================
-  // STUDIO-STIMME ABSPIELEN + RUHIGER SPRACH-FALLBACK
-  // ============================================================================
   function spieleStudioAudio(audioBase64, fallbackText, onEnde) {
     if (aktuellerAudioPlayer) {
       try { aktuellerAudioPlayer.pause(); } catch (e) {}
@@ -594,9 +592,6 @@
       });
   }
 
-  // ============================================================================
-  // GPS-ORTUNG
-  // ============================================================================
   function entsperreUndOrtePerGps() {
     if (!istBauleitungUser && projektHeuteFest && aktProjektId) {
       alert("Deine Baustelle für heute (" + aktProjektName + ") ist über die Stempeluhr & den Einsatzplan fest zugewiesen.");
@@ -608,16 +603,12 @@
   }
 
   function orteBaustellePerGps(erzwinge) {
-    if (!istBauleitungUser && projektHeuteFest && !erzwinge) {
-      return;
-    }
+    if (!istBauleitungUser && projektHeuteFest && !erzwinge) return;
     if (!navigator.geolocation) {
       document.getElementById("gpsText").innerText = "📍 GPS aus";
       return;
     }
-    if (erzwinge) {
-      document.getElementById("gpsOrtBadge").innerText = "📡 Orte...";
-    }
+    if (erzwinge) document.getElementById("gpsOrtBadge").innerText = "📡 Orte...";
 
     navigator.geolocation.getCurrentPosition(function(pos) {
       if (!istBauleitungUser && projektHeuteFest && !erzwinge) return;
@@ -655,9 +646,7 @@
             if (treffer) {
               sel.value = treffer.id;
               speichereTagesProjekt(treffer.id, treffer.name);
-              callBackend("dateien", { projektId: aktProjektId }).then(function(u) {
-                baueVierOrdnerKacheln(u);
-              });
+              callBackend("dateien", { projektId: aktProjektId }).then(function(u) { baueVierOrdnerKacheln(u); });
               return;
             }
           }
@@ -666,18 +655,13 @@
           }
           aktualisiereZielProjektAnzeige();
         })
-        .catch(function() {
-          aktualisiereZielProjektAnzeige();
-        });
+        .catch(function() { aktualisiereZielProjektAnzeige(); });
     }, function() {
       document.getElementById("gpsText").innerText = "📍 GPS Standort aus";
       aktualisiereZielProjektAnzeige();
     }, { enableHighAccuracy: true, timeout: 8000 });
   }
 
-  // ============================================================================
-  // 1. ARBEITSAUFTRAG (AB 06:30 UHR) & STEMPELUHR-SYNCHRONISATION
-  // ============================================================================
   function ladeStartDaten() {
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
       window.freigegebeneKachelnGlobal = res.freigegebeneKacheln || null;
@@ -688,9 +672,7 @@
       var banner = document.getElementById("bueroBanner");
       if (rm.length > 0) {
         banner.style.display = "block";
-        banner.innerHTML = rm.map(function(txt) {
-          return '<div class="buero-banner-item">' + txt + '</div>';
-        }).join("");
+        banner.innerHTML = rm.map(function(txt) { return '<div class="buero-banner-item">' + txt + '</div>'; }).join("");
       } else {
         banner.style.display = "none";
       }
@@ -767,9 +749,7 @@
       document.getElementById("auftragTitel").innerText = "🏗️ " + gewaehlterName;
       var ortFallback = gewaehlterName.replace(/^2[4-9]-\d{3}[_\s]+/, "").replace(/_/g, " ").trim();
       zeigeSteckbriefImKopf(null, ortFallback);
-      callBackend("dateien", { projektId: aktProjektId }).then(function(u) {
-        baueVierOrdnerKacheln(u);
-      });
+      callBackend("dateien", { projektId: aktProjektId }).then(function(u) { baueVierOrdnerKacheln(u); });
     } else {
       baueVierOrdnerKacheln(null);
     }
@@ -778,17 +758,13 @@
   function baueVierOrdnerKacheln(u) {
     aktuelleUnterlagen = u;
     var grid = document.getElementById("ordnerGrid");
-    if (!u) {
-      grid.innerHTML = "";
-      return;
-    }
+    if (!u) { grid.innerHTML = ""; return; }
     var kacheln = [
       { key: "schachtscheine", label: "⚡ Schachtscheine", list: u.schachtscheine || [] },
       { key: "vao",            label: "🚧 VAO",            list: u.vao || [] },
       { key: "bauplan",        label: "📐 Bauplan",        list: u.bauplan || [] },
       { key: "baubeschreibung",label: "📄 Baubeschreibung",list: u.baubeschreibung || [] }
     ];
-
     grid.innerHTML = kacheln.map(function(k) {
       if (k.list.length > 0) {
         return '<button type="button" class="ordner-btn" onclick="oeffneUnterlagenInApp(\'' + k.key + '\', \'' + k.label + '\')"><span>' + k.label + '</span><span class="ordner-cnt">' + k.list.length + '</span></button>';
@@ -801,12 +777,10 @@
     if (!aktuelleUnterlagen || !aktuelleUnterlagen[key] || !aktuelleUnterlagen[key].length) return;
     var liste = aktuelleUnterlagen[key];
     document.getElementById("docOverlayTitel").innerText = titel;
-
     var bar = document.getElementById("docListBar");
     bar.innerHTML = liste.map(function(d, idx) {
       return '<button type="button" class="doc-tab-btn' + (idx === 0 ? ' active' : '') + '" onclick="waehleOverlayDokument(this, \'' + d.url + '\')">' + d.name + '</button>';
     }).join("");
-
     document.getElementById("docOverlay").style.display = "flex";
     waehleOverlayDokument(bar.firstChild, liste[0].url);
   }
@@ -840,46 +814,28 @@
   }
 
   function teileAuftragInDreiTeile(sauberZeilen) {
-    var auftragText = "";
-    var bauort = "";
-    var auftraggeber = "";
-    var bauvorhaben = "";
-    var metaZeilen = [];
-
+    var auftragText = "", bauort = "", auftraggeber = "", bauvorhaben = "", metaZeilen = [];
     sauberZeilen.forEach(function(z) {
-      if (z.indexOf("Auftrag:") === 0) {
-        auftragText = z.replace(/^Auftrag:\s*/i, "").trim();
-      } else if (z.indexOf("Bauort:") === 0 || z.indexOf("Adresse:") === 0) {
-        bauort = z.replace(/^(Bauort|Adresse):\s*/i, "").trim();
-      } else if (z.indexOf("Auftraggeber:") === 0 || z.indexOf("Bauherr:") === 0) {
-        auftraggeber = z.replace(/^(Auftraggeber|Bauherr):\s*/i, "").trim();
-      } else if (z.indexOf("Bauvorhaben:") === 0) {
-        bauvorhaben = z.replace(/^Bauvorhaben:\s*/i, "").trim();
-      } else if (z.indexOf("Projekt-Nr") === 0 || z.indexOf("Mitarbeiter:") === 0 || z.indexOf("Team / Einheit:") === 0 || z.indexOf("Baustelle:") === 0) {
-      } else {
-        metaZeilen.push(z);
-      }
+      if (z.indexOf("Auftrag:") === 0) auftragText = z.replace(/^Auftrag:\s*/i, "").trim();
+      else if (z.indexOf("Bauort:") === 0 || z.indexOf("Adresse:") === 0) bauort = z.replace(/^(Bauort|Adresse):\s*/i, "").trim();
+      else if (z.indexOf("Auftraggeber:") === 0 || z.indexOf("Bauherr:") === 0) auftraggeber = z.replace(/^(Auftraggeber|Bauherr):\s*/i, "").trim();
+      else if (z.indexOf("Bauvorhaben:") === 0) bauvorhaben = z.replace(/^Bauvorhaben:\s*/i, "").trim();
+      else if (z.indexOf("Projekt-Nr") === 0 || z.indexOf("Mitarbeiter:") === 0 || z.indexOf("Team / Einheit:") === 0 || z.indexOf("Baustelle:") === 0) {}
+      else metaZeilen.push(z);
     });
-
     if (bauort || auftraggeber || bauvorhaben) {
       zeigeSteckbriefImKopf({ bauort: bauort, auftraggeber: auftraggeber, bauvorhaben: bauvorhaben }, "");
     }
-
     if (!auftragText) {
       auftragText = metaZeilen.join(" · ") || "Tagesauftrag laut Arbeitsvorbereitung ausführen.";
       metaZeilen = [];
     }
-
     var saetze = auftragText.split(/(?<=[.!?])\s+|(?:\s*;\s*|\s+und\s+(?=[A-ZÄÖÜ]))/).map(function(s) { return s.trim(); }).filter(Boolean);
     if (saetze.length === 1) {
       var woerter = saetze[0].split(/\s+/);
       if (woerter.length >= 6) {
         var d = Math.ceil(woerter.length / 3);
-        saetze = [
-          woerter.slice(0, d).join(" "),
-          woerter.slice(d, d * 2).join(" "),
-          woerter.slice(d * 2).join(" ")
-        ];
+        saetze = [woerter.slice(0, d).join(" "), woerter.slice(d, d * 2).join(" "), woerter.slice(d * 2).join(" ")];
       }
     }
     return {
@@ -910,16 +866,11 @@
     var p3 = SK_FALLBACK_PIKS["PIK-03"];
 
     if (low.indexOf("pflaster") !== -1 || low.indexOf("bord") !== -1 || low.indexOf("gehweg") !== -1) {
-      p2 = SK_FALLBACK_PIKS["PIK-10"];
-      p3 = SK_FALLBACK_PIKS["PIK-15"];
+      p2 = SK_FALLBACK_PIKS["PIK-10"]; p3 = SK_FALLBACK_PIKS["PIK-15"];
     } else if (low.indexOf("kanal") !== -1 || low.indexOf("schacht") !== -1 || low.indexOf("rohr") !== -1) {
-      p1 = SK_FALLBACK_PIKS["PIK-07"];
-      p2 = SK_FALLBACK_PIKS["PIK-13"];
-      p3 = SK_FALLBACK_PIKS["PIK-08"];
+      p1 = SK_FALLBACK_PIKS["PIK-07"]; p2 = SK_FALLBACK_PIKS["PIK-13"]; p3 = SK_FALLBACK_PIKS["PIK-08"];
     } else if (low.indexOf("kabel") !== -1 || low.indexOf("graben") !== -1 || low.indexOf("leerrohr") !== -1) {
-      p1 = SK_FALLBACK_PIKS["PIK-07"];
-      p2 = SK_FALLBACK_PIKS["PIK-01"];
-      p3 = SK_FALLBACK_PIKS["PIK-08"];
+      p1 = SK_FALLBACK_PIKS["PIK-07"]; p2 = SK_FALLBACK_PIKS["PIK-01"]; p3 = SK_FALLBACK_PIKS["PIK-08"];
     }
 
     var b1 = { head: "PIK-17 · " + p1.titel, sub: p1.regel, svg: p1.svg };
@@ -959,7 +910,7 @@
         ? '<div style="font-size:12px;color:#1b4332;background:#eef5f0;border-left:3px solid #1b4332;padding:4px 7px;border-radius:4px;margin-top:5px;line-height:1.3;">' + item.schritt.sub + '</div>'
         : '';
 
-      return '<div style="display:flex;align-items:stretch;gap:12px;background:#ffffff;border:2px solid #cbd5e1;border-radius:12px;padding:10px;box-shadow:0 2px 6px rgba(15,23,42,0.06);">' +
+      return '<div style="display:flex;align-items:stretch;gap:12px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px;">' +
         bildHtml +
         '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;">' +
           '<div style="font-size:11px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:0.5px;">Schritt ' + (idx + 1) + '</div>' +
@@ -981,33 +932,24 @@
   }
 
   function holeSkizzeSvg(typ) {
-    if (typ === "graben") {
-      return '<svg viewBox="0 0 80 64"><rect x="0" y="18" width="22" height="46" fill="#92400e"/><rect x="58" y="18" width="22" height="46" fill="#92400e"/><rect x="22" y="48" width="36" height="16" fill="#78350f"/><path d="M40 10 L40 42 M33 35 L40 43 L47 35" stroke="#2563eb" stroke-width="3" fill="none"/></svg>';
-    }
-    if (typ === "kabel_sand") {
-      return '<svg viewBox="0 0 80 64"><rect x="6" y="14" width="68" height="44" fill="#fde68a" stroke="#d97706" stroke-width="2"/><circle cx="28" cy="38" r="8" fill="#ea580c"/><circle cx="52" cy="38" r="6" fill="#1e293b"/><path d="M12 28 L68 28" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/></svg>';
-    }
-    if (typ === "verdichten") {
-      return '<svg viewBox="0 0 80 64"><rect x="10" y="46" width="60" height="12" fill="#94a3b8"/><rect x="24" y="26" width="26" height="18" rx="3" fill="#eab308" stroke="#0f172a" stroke-width="2"/><path d="M48 26 L60 12" stroke="#0f172a" stroke-width="3"/><path d="M58 6 L63 11 L73 2" stroke="#16a34a" stroke-width="3" fill="none"/></svg>';
-    }
-    if (typ === "pflaster_check") {
-      return '<svg viewBox="0 0 80 64"><rect x="4" y="10" width="32" height="44" rx="4" fill="#fee2e2"/><path d="M6 34 Q20 44 34 34" stroke="#dc2626" stroke-width="3" fill="none"/><rect x="44" y="10" width="32" height="44" rx="4" fill="#dcfce7"/><line x1="46" y1="34" x2="74" y2="34" stroke="#16a34a" stroke-width="3"/></svg>';
-    }
+    if (typ === "graben") return '<svg viewBox="0 0 80 64"><rect x="0" y="18" width="22" height="46" fill="#92400e"/><rect x="58" y="18" width="22" height="46" fill="#92400e"/><rect x="22" y="48" width="36" height="16" fill="#78350f"/><path d="M40 10 L40 42 M33 35 L40 43 L47 35" stroke="#2563eb" stroke-width="3" fill="none"/></svg>';
+    if (typ === "kabel_sand") return '<svg viewBox="0 0 80 64"><rect x="6" y="14" width="68" height="44" fill="#fde68a" stroke="#d97706" stroke-width="2"/><circle cx="28" cy="38" r="8" fill="#ea580c"/><circle cx="52" cy="38" r="6" fill="#1e293b"/><path d="M12 28 L68 28" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/></svg>';
+    if (typ === "verdichten") return '<svg viewBox="0 0 80 64"><rect x="10" y="46" width="60" height="12" fill="#94a3b8"/><rect x="24" y="26" width="26" height="18" rx="3" fill="#eab308" stroke="#0f172a" stroke-width="2"/><path d="M48 26 L60 12" stroke="#0f172a" stroke-width="3"/><path d="M58 6 L63 11 L73 2" stroke="#16a34a" stroke-width="3" fill="none"/></svg>';
+    if (typ === "pflaster_check") return '<svg viewBox="0 0 80 64"><rect x="4" y="10" width="32" height="44" rx="4" fill="#fee2e2"/><path d="M6 34 Q20 44 34 34" stroke="#dc2626" stroke-width="3" fill="none"/><rect x="44" y="10" width="32" height="44" rx="4" fill="#dcfce7"/><line x1="46" y1="34" x2="74" y2="34" stroke="#16a34a" stroke-width="3"/></svg>';
     return '<svg viewBox="0 0 80 64"><rect x="10" y="22" width="60" height="16" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="2"/><line x1="20" y1="22" x2="20" y2="30" stroke="#000" stroke-width="2"/><line x1="30" y1="22" x2="30" y2="32" stroke="#000" stroke-width="2"/><line x1="40" y1="22" x2="40" y2="30" stroke="#000" stroke-width="2"/><line x1="50" y1="22" x2="50" y2="32" stroke="#000" stroke-width="2"/></svg>';
   }
 
   // ============================================================================
-  // 2. KLARE QUELL-MODUS-LOGIK + SAUBERER RESET
+  // RESET & MODUSWAHL
   // ============================================================================
   function setzeArbeitsbereichZurueck() {
     aufnahmeAktiv = false;
     if (recognition) { try { recognition.stop(); } catch (e) {} }
     gesammelterText = "";
     gesammelteFotos = [];
-    hochgeladeneFotoUrls = [];
+    if (document.getElementById("aufmassPasteFeld")) document.getElementById("aufmassPasteFeld").value = "";
     zeichneFotoGalerie();
 
-    document.getElementById("fotoFeedback").style.display = "none";
     document.getElementById("dialogBox").style.display = "none";
     document.getElementById("kallePrompt").style.display = "none";
     document.getElementById("kalleBubble").style.display = "none";
@@ -1017,9 +959,10 @@
     var btnS = document.getElementById("btnSprechen");
     btnS.classList.remove("listening");
     btnS.querySelector(".lbl").innerText = "Sprache";
+    aktualisiereEinzigenSendeButton();
   }
 
-function waehleModus(el, modus) {
+  function waehleModus(el, modus) {
     document.querySelectorAll(".modus-btn").forEach(function(b) { b.classList.remove("active"); });
     el.classList.add("active");
     aktModus = modus;
@@ -1027,34 +970,29 @@ function waehleModus(el, modus) {
 
     var subFotos = document.getElementById("subFotos");
     var subSprechen = document.getElementById("subSprechen");
-    var sendBtn = document.getElementById("btnFertigSenden");
     var promptBox = document.getElementById("kallePrompt");
 
     if (modus === "Aufmaß") {
       subFotos.innerText = "Übersicht + Zollstock / Strecke (max. 10)";
       subSprechen.innerText = "Was gebaut + Maße ansagen";
-      sendBtn.innerText = "✅ Aufmaß & Fotos absenden";
       promptBox.innerText = "👷 Kalle: Sag kurz, was gebaut wurde und welche Maße (Länge, Breite, Tiefe oder Stückzahl) dazugehören.";
     } else if (modus === "Lieferschein") {
       subFotos.innerText = "Lieferschein abfotografieren (gut lesbar)";
       subSprechen.innerText = "Optional: Material / Menge ansagen";
-      sendBtn.innerText = "✅ Lieferschein absenden";
       promptBox.innerText = "👷 Kalle: Optional – kurzes Stichwort zum Lieferschein (z. B. Schotter, Beton, Asphalt).";
     } else if (modus === "Baustellenfoto") {
       subFotos.innerText = "Baufortschritt / Übersicht / Doku";
       subSprechen.innerText = "Optional: Kurze Notiz zum Bild";
-      sendBtn.innerText = "✅ Baustellenfoto absenden";
       promptBox.innerText = "👷 Kalle: Optional – kurze Info zum Baufortschritt?";
     } else if (modus === "Info / Ticket") {
       subFotos.innerText = "Kamera / Galerie (optional)";
       subSprechen.innerText = "Frage an Kalle oder Aufgabe ans Büro";
-      sendBtn.innerText = "💬 Info / Ticket absenden";
       promptBox.innerText = "👷 Kalle: Stell deine Frage an Kalle oder sag an, was im Büro/auf der Baustelle gebraucht wird.";
     }
   }
 
   // ============================================================================
-  // 3. FOTO-UPLOAD AUS KAMERA ODER HANDYSPEICHER (MAX. 10 STÜCK)
+  // FOTOS SAMMELN
   // ============================================================================
   function fuegeFotoHinzu(input) {
     if (!input.files || !input.files.length) return;
@@ -1065,9 +1003,6 @@ function waehleModus(el, modus) {
       return;
     }
     var dateien = Array.prototype.slice.call(input.files, 0, restPlatz);
-    if (input.files.length > restPlatz) {
-      alert("Es wurden die ersten " + restPlatz + " Fotos übernommen (max. 10 Stück).");
-    }
 
     dateien.forEach(function(file) {
       var reader = new FileReader();
@@ -1085,13 +1020,6 @@ function waehleModus(el, modus) {
 
           gesammelteFotos.push({ base64: b64, mime: "image/jpeg", dataUrl: dataUrl });
           zeichneFotoGalerie();
-
-          if (aktModus === "Info / Ticket") {
-            var fb = document.getElementById("fotoFeedback");
-            fb.style.display = "block";
-            fb.classList.remove("warn");
-            fb.innerText = "✅ " + gesammelteFotos.length + " Foto(s) angehängt! Tippe jetzt auf 'Sprache' und sag kurz dazu, worum es geht.";
-          }
         };
         img.src = e.target.result;
       };
@@ -1108,105 +1036,43 @@ function waehleModus(el, modus) {
   function zeichneFotoGalerie() {
     var box = document.getElementById("fotoBox");
     var gal = document.getElementById("fotoGalerie");
-    var actionRow = document.getElementById("fotoActionRow");
     var cnt = gesammelteFotos.length;
     document.getElementById("fotoCountLbl").innerText = String(cnt);
     var boxCnt = document.getElementById("fotoBoxCount");
     if (boxCnt) boxCnt.innerText = String(cnt);
-    aktualisiereZielProjektAnzeige();
 
     if (cnt === 0) {
       box.style.display = "none";
       gal.innerHTML = "";
+      aktualisiereEinzigenSendeButton();
       return;
     }
     box.style.display = "block";
-    actionRow.style.display = (aktModus === "Info / Ticket") ? "none" : "grid";
-
     gal.innerHTML = gesammelteFotos.map(function(f, idx) {
       var lbl = "Foto " + (idx + 1);
-      if (aktModus === "Aufmaß") {
-        lbl = (idx === 0) ? "1 Übersicht" : ((idx === 1) ? "2 Zollstock" : "Aufmaß " + (idx + 1));
-      } else if (aktModus === "Lieferschein") {
-        lbl = "Liefersch. " + (idx + 1);
-      } else if (aktModus === "Baustellenfoto") {
-        lbl = "Bau-Foto " + (idx + 1);
-      }
+      if (aktModus === "Aufmaß") lbl = (idx === 0) ? "1 Übersicht" : ((idx === 1) ? "2 Zollstock" : "Aufmaß " + (idx + 1));
+      else if (aktModus === "Lieferschein") lbl = "Liefersch. " + (idx + 1);
+      else if (aktModus === "Baustellenfoto") lbl = "Bau-Foto " + (idx + 1);
       return '<div class="foto-thumb-box"><img src="' + f.dataUrl + '"><span class="foto-nr-badge">' + lbl + '</span><button type="button" class="foto-del-btn" onclick="entferneFoto(' + idx + ')">✕</button></div>';
     }).join("");
-
-    var btn = document.getElementById("btnFotosPruefen");
-    if (aktModus === "Aufmaß" && cnt < 2) {
-      btn.innerText = "⚠️ Erst 1/2 Fotos (2. Foto / Zollstock fehlt noch)";
-    } else if (aktModus === "Lieferschein") {
-      btn.innerText = "🧾 " + cnt + " Lieferschein(e) in „" + aktProjektName + "“ speichern";
-    } else {
-      btn.innerText = "📤 " + cnt + " Foto(s) in „" + aktProjektName + "“ hochladen";
-    }
-  }
-
-  function pruefeUndLadeFotosHoch() {
-    if (gesammelteFotos.length === 0) return;
-
-    if (aktModus === "Aufmaß" && gesammelteFotos.length < 2) {
-      var fb = document.getElementById("fotoFeedback");
-      fb.style.display = "block";
-      fb.classList.add("warn");
-      var warnTxt = "Für das Aufmaß brauche ich mindestens 2 Fotos: 1 Übersichtsfoto und 1 Zollstock- bzw. Endpunkt-Foto. Bitte noch das zweite Foto machen.";
-      fb.innerText = "⚠️ " + warnTxt;
-      spieleStudioAudio("", warnTxt);
-      return;
-    }
-
-    var fb = document.getElementById("fotoFeedback");
-    var btn = document.getElementById("btnFotosPruefen");
-    btn.disabled = true;
-    fb.style.display = "block";
-    fb.classList.remove("warn");
-    fb.innerText = "⏳ " + gesammelteFotos.length + " Foto(s) werden in „" + aktProjektName + "“ gespeichert & geprüft...";
-
-    callBackend("fotoPairCheck", {
-      fotos: gesammelteFotos.map(function(f) { return { base64: f.base64, mime: f.mime }; }),
-      mitarbeiter: aktuellerMitarbeiter,
-      projektId: aktProjektId,
-      projektName: aktProjektName,
-      zweck: aktModus,
-      gps: gpsCoords
-    }).then(function(res) {
-      btn.disabled = false;
-      hochgeladeneFotoUrls = res.fotoUrls || [];
-      fb.innerText = "✅ In „" + aktProjektName + "“ angekommen! Kalle sagt: " + res.hinweisSprache;
-      if (res.nachbessernNoetig) fb.classList.add("warn");
-
-      if (aktModus === "Baustellenfoto" || aktModus === "Lieferschein") {
-        zeigeQuittungBanner("✅ " + aktModus + " in „" + aktProjektName + "“ abgelegt!", res.hinweisSprache);
-        gesammelteFotos = [];
-        zeichneFotoGalerie();
-      }
-
-      spieleStudioAudio(res.audioBase64, res.hinweisSprache, function() {
-        if (res.frageNachTaetigkeit) {
-          starteOderStoppeSprache(true);
-        }
-      });
-    }).catch(function(err) {
-      btn.disabled = false;
-      fb.classList.add("warn");
-      fb.innerText = "❌ Fehler beim Foto-Upload: " + err.message;
-    });
+    aktualisiereEinzigenSendeButton();
   }
 
   // ============================================================================
-  // 4. SPRACHE (BESCHREIBUNG ZU DEN FOTOS, FRAGE ODER TICKET AN KALLE TIC)
+  // SPRACHE AUFNEHMEN
   // ============================================================================
   function starteOderStoppeSprache(vonKalleAusgeloest) {
     if (aufnahmeAktiv && !vonKalleAusgeloest) {
-      beendeAufnahme(true);
+      aufnahmeAktiv = false;
+      if (recognition) { try { recognition.stop(); } catch (e) {} }
+      var btnStop = document.getElementById("btnSprechen");
+      btnStop.classList.remove("listening");
+      btnStop.querySelector(".lbl").innerText = "Sprache";
+      document.getElementById("dialogStatus").innerText = "⏸️ Sprache erfasst – unten auf Grün tippen zum Absenden!";
+      aktualisiereEinzigenSendeButton();
       return;
     }
-    if (aufnahmeAktiv && vonKalleAusgeloest) {
-      return;
-    }
+    if (aufnahmeAktiv && vonKalleAusgeloest) return;
 
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
@@ -1215,20 +1081,17 @@ function waehleModus(el, modus) {
     }
 
     aufnahmeAktiv = true;
-    gesammelterText = "";
-    aktualisiereZielProjektAnzeige();
-
     document.getElementById("dialogBox").style.display = "block";
-    document.getElementById("kallePrompt").style.display = (gesammelteFotos.length > 0 || hochgeladeneFotoUrls.length > 0) ? "block" : "none";
+    document.getElementById("kallePrompt").style.display = "block";
     document.getElementById("kalleBubble").style.display = "none";
     document.getElementById("dinCard").style.display = "none";
-    document.getElementById("userBubble").innerText = "🎙️ Sprich jetzt in Ruhe los...";
-    document.getElementById("dialogStatus").innerText = "🔴 Mikrofon läuft (" + aktModus + ") – tippe auf Grün wenn fertig!";
+    if (!gesammelterText) document.getElementById("userBubble").innerText = "🎙️ Sprich jetzt in Ruhe los...";
+    document.getElementById("dialogStatus").innerText = "🔴 Mikrofon läuft (" + aktModus + ") – tippe unten auf Grün zum Absenden!";
 
     var btn = document.getElementById("btnSprechen");
     btn.classList.add("listening");
-    btn.querySelector(".lbl").innerText = "Fertig / Senden";
-
+    btn.querySelector(".lbl").innerText = "Mikro pausieren";
+    aktualisiereEinzigenSendeButton();
     starteDauerMikrofon();
   }
 
@@ -1251,6 +1114,7 @@ function waehleModus(el, modus) {
       var anzeige = (gesammelterText + " " + aktuellerBlock).trim();
       if (anzeige) {
         document.getElementById("userBubble").innerText = "🗣️ " + anzeige;
+        aktualisiereEinzigenSendeButton();
       }
     };
 
@@ -1259,9 +1123,8 @@ function waehleModus(el, modus) {
         gesammelterText = (gesammelterText + " " + aktuellerBlock).trim();
         aktuellerBlock = "";
       }
-      if (aufnahmeAktiv) {
-        setTimeout(starteDauerMikrofon, 150);
-      }
+      aktualisiereEinzigenSendeButton();
+      if (aufnahmeAktiv) setTimeout(starteDauerMikrofon, 150);
     };
 
     recognition.onerror = function(err) {
@@ -1270,136 +1133,71 @@ function waehleModus(el, modus) {
       }
     };
 
-    try {
-      recognition.start();
-    } catch (e) {}
+    try { recognition.start(); } catch (e) {}
   }
 
-  function fuegeAusZwischenablageEin() {
-    if (!navigator.clipboard || !navigator.clipboard.readText) {
-      document.getElementById("aufmassPasteFeld").focus();
-      return;
-    }
-    navigator.clipboard.readText().then(function(txt) {
-      if (txt) document.getElementById("aufmassPasteFeld").value = txt;
-    }).catch(function() {
-      document.getElementById("aufmassPasteFeld").focus();
-    });
-  }
-
-  function sendeKopierteAufmasskarte() {
-    var feld = document.getElementById("aufmassPasteFeld");
-    var st = document.getElementById("pasteStatus");
-    var btn = document.getElementById("btnPasteSenden");
-    var inhalt = (feld.value || "").trim();
-    if (!inhalt) {
-      st.style.color = "#dc2626";
-      st.innerText = "⚠️ Bitte zuerst eine Aufmaßkarte einfügen.";
-      return;
-    }
-
-    var projektMitOrt = aktProjektName;
-    if (!aktProjektId && gpsOrtName) {
-      projektMitOrt = "Ohne Projekt (" + gpsOrtName + ")";
-    }
-
-    btn.disabled = true;
-    btn.innerText = "⏳ Wird in „" + projektMitOrt + "“ gespeichert...";
-    callBackend("senden", {
-      payload: {
-        mitarbeiter: aktuellerMitarbeiter,
-        kategorie: "Aufmaßkarte (Copy-Paste)",
-        projektId: aktProjektId,
-        projektName: projektMitOrt,
-        text: inhalt,
-        fotoUrls: hochgeladeneFotoUrls,
-        gps: gpsCoords
-      }
-    }).then(function(res) {
-      var msgText = (typeof res === "string") ? res : (res.text || "Aufmaßkarte gespeichert!");
-      var spracheText = (res && res.antwortSprache) ? res.antwortSprache : ("Alles klar " + aktuellerMitarbeiter.split(" ")[0] + "! Deine Aufmaßkarte ist gespeichert.");
-      btn.disabled = false;
-      btn.innerText = "✅ Aufmaßkarte absenden & speichern";
-      feld.value = "";
-      st.style.color = "#16a34a";
-      st.innerText = msgText;
-      zeigeQuittungBanner("✅ Aufmaßkarte in „" + projektMitOrt + "“ gespeichert!", msgText);
-      spieleStudioAudio(res && res.audioBase64, spracheText);
-    }).catch(function(err) {
-      btn.disabled = false;
-      btn.innerText = "✅ Aufmaßkarte absenden & speichern";
-      st.style.color = "#dc2626";
-      st.innerText = "❌ " + err.message;
-    });
-  }
-
-  function beendeAufnahme(speichern) {
+  // ============================================================================
+  // EIN EINZIGER ZENTRALER ABSENDE-VORGANG (FOTOS + SPRACHE/TEXT IN EINEM RUTSCH)
+  // ============================================================================
+  function sendeAllesGemeinsam() {
     aufnahmeAktiv = false;
-    if (recognition) {
-      try { recognition.stop(); } catch (e) {}
-    }
+    if (recognition) { try { recognition.stop(); } catch (e) {} }
+    var btnS = document.getElementById("btnSprechen");
+    btnS.classList.remove("listening");
+    btnS.querySelector(".lbl").innerText = "Sprache";
 
-    var btn = document.getElementById("btnSprechen");
-    btn.classList.remove("listening");
-    btn.querySelector(".lbl").innerText = "Sprache";
-
+    var pasteTxt = (document.getElementById("aufmassPasteFeld") ? document.getElementById("aufmassPasteFeld").value : "").trim();
     var finalText = gesammelterText.trim();
     if (!finalText) {
       var bubbleText = document.getElementById("userBubble").innerText.replace(/^🗣️\s*/, "").trim();
-      if (bubbleText && bubbleText.indexOf("Sprich jetzt") === -1) finalText = bubbleText;
+      if (bubbleText && bubbleText !== "..." && bubbleText.indexOf("Sprich jetzt") === -1) finalText = bubbleText;
     }
+    if (pasteTxt) finalText = finalText ? (finalText + "\n" + pasteTxt) : pasteTxt;
 
-    if (!speichern || !finalText) {
-      setzeArbeitsbereichZurueck();
-      return;
-    }
+    var anzahlFotos = gesammelteFotos.length;
+    if (anzahlFotos === 0 && !finalText) return;
+
+    var sendBtn = document.getElementById("btnEinzigerSenden");
+    sendBtn.disabled = true;
+    sendBtn.innerText = "⏳ Wird gesendet & geprüft...";
 
     var projektMitOrt = aktProjektName;
-    if (!aktProjektId && gpsOrtName) {
-      projektMitOrt = "Ohne Projekt (" + gpsOrtName + ")";
-    }
+    if (!aktProjektId && gpsOrtName) projektMitOrt = "Ohne Projekt (" + gpsOrtName + ")";
 
-    // MODUS: INFO / TICKET (erkennt automatisch, ob Aufgabe/Bedarf fürs Büro oder Fachfrage an Kalle)
+    // FALL 1: INFO / TICKET
     if (aktModus === "Info / Ticket") {
       var istTicketAnfrage = /(ticket|büro|buero|bestell|brauch|fehlt|mangel|kaputt|defekt|nachbestell|schotter|kies|beton|asphalt|container|entsorg|abhol|chef|tilo|sören|soeren|madeleine)/i.test(finalText);
       if (istTicketAnfrage) {
-        document.getElementById("dialogStatus").innerText = "🎫 Ticket wird ans Büro übergeben...";
         callBackend("ticket", {
           mitarbeiter: aktuellerMitarbeiter,
           projekt: projektMitOrt,
-          text: finalText,
+          text: finalText || "Foto-Ticket von der Baustelle",
           fotos: gesammelteFotos
         }).then(function(res) {
+          sendBtn.disabled = false;
           var antw = res.antwort || "Ticket im Büro & bei Kalle Tic eingegangen!";
-          document.getElementById("dialogStatus").innerText = "✅ " + antw;
-          var kb = document.getElementById("kalleBubble");
-          kb.style.display = "block";
-          kb.innerText = "👷 Kalle: " + antw;
           zeigeQuittungBanner("🎫 Ticket im Büro eingegangen!", antw);
           spieleStudioAudio(res.audioBase64, "Alles klar " + aktuellerMitarbeiter.split(" ")[0] + "! Dein Ticket ist im Büro angekommen.");
-          gesammelteFotos = [];
-          hochgeladeneFotoUrls = [];
-          zeichneFotoGalerie();
-          document.getElementById("fotoFeedback").style.display = "none";
+          setzeArbeitsbereichZurueck();
         }).catch(function(err) {
-          document.getElementById("dialogStatus").innerText = "❌ " + err.message;
+          sendBtn.disabled = false;
+          aktualisiereEinzigenSendeButton();
+          alert("Fehler: " + err.message);
         });
         return;
       }
 
-      var letztesFoto = gesammelteFotos.length > 0 ? gesammelteFotos[gesammelteFotos.length - 1] : null;
-      document.getElementById("dialogStatus").innerText = letztesFoto
-        ? "⏳ Kalle schaut sich dein Foto & deine Frage an..."
-        : "⏳ Kalle überlegt...";
-
+      var letztesFoto = anzahlFotos > 0 ? gesammelteFotos[anzahlFotos - 1] : null;
       callBackend("kalleInfo", {
-        text: finalText,
+        text: finalText || "Bitte schau dir dieses Baustellenfoto an.",
         fotoBase64: letztesFoto ? letztesFoto.base64 : "",
         fotoMime: letztesFoto ? letztesFoto.mime : "",
         mitarbeiter: aktuellerMitarbeiter,
         projektName: projektMitOrt,
         gps: gpsCoords
       }).then(function(res) {
+        sendBtn.disabled = false;
+        document.getElementById("dialogBox").style.display = "block";
         document.getElementById("dialogStatus").innerText = "✅ Antwort von Kalle:";
         var kb = document.getElementById("kalleBubble");
         kb.style.display = "block";
@@ -1408,55 +1206,69 @@ function waehleModus(el, modus) {
           document.getElementById("dinCard").style.display = "block";
           document.getElementById("dinSvgContainer").innerHTML = holeSkizzeSvg(res.skizzeTyp);
         }
-        gesammelteFotos = [];
-        hochgeladeneFotoUrls = [];
-        zeichneFotoGalerie();
-        document.getElementById("fotoFeedback").style.display = "none";
         spieleStudioAudio(res.audioBase64, res.antwortSprache);
+        gesammelteFotos = [];
+        zeichneFotoGalerie();
       }).catch(function(err) {
-        document.getElementById("dialogStatus").innerText = "❌ " + err.message;
+        sendBtn.disabled = false;
+        aktualisiereEinzigenSendeButton();
+        alert("Fehler: " + err.message);
       });
       return;
     }
 
-    // MODUS: AUFMASS, LIEFERSCHEIN oder BAUSTELLENFOTO
-    var kat = aktModus;
-    var anzahlFotos = hochgeladeneFotoUrls.length || gesammelteFotos.length;
-    document.getElementById("dialogStatus").innerText = "💾 Wird in „" + projektMitOrt + "“ gespeichert...";
-    callBackend("senden", {
-      payload: {
-        mitarbeiter: aktuellerMitarbeiter,
-        kategorie: kat,
-        projektId: aktProjektId,
-        projektName: projektMitOrt,
-        text: finalText,
-        fotoUrls: hochgeladeneFotoUrls,
-        gps: gpsCoords
-      }
-    }).then(function(res) {
-      var antwGespeichert = (res && res.antwortSprache)
-        ? res.antwortSprache
-        : ("Alles klar " + aktuellerMitarbeiter.split(" ")[0] + "! Dein " + kat + (anzahlFotos > 0 ? (" und " + anzahlFotos + " Fotos") : "") + " ist sauber in " + projektMitOrt + " gespeichert.");
-      document.getElementById("dialogStatus").innerText = "✅ Gespeichert!";
-      var kb = document.getElementById("kalleBubble");
-      kb.style.display = "block";
-      kb.innerText = "👷 Kalle: " + antwGespeichert;
-      zeigeQuittungBanner(
-        "✅ " + kat + " + " + anzahlFotos + " Foto(s) abgelegt!",
-        "Gespeichert in: " + projektMitOrt + " · Inhalt: „" + finalText + "“"
-      );
-      spieleStudioAudio(res && res.audioBase64, antwGespeichert);
-      gesammelteFotos = [];
-      hochgeladeneFotoUrls = [];
-      zeichneFotoGalerie();
-      document.getElementById("fotoFeedback").style.display = "none";
+    // FALL 2: AUFMASS, LIEFERSCHEIN ODER BAUSTELLENFOTO
+    var uploadPromise = (anzahlFotos > 0)
+      ? callBackend("fotoPairCheck", {
+          fotos: gesammelteFotos.map(function(f) { return { base64: f.base64, mime: f.mime }; }),
+          mitarbeiter: aktuellerMitarbeiter,
+          projektId: aktProjektId,
+          projektName: projektMitOrt,
+          zweck: aktModus,
+          gps: gpsCoords
+        })
+      : Promise.resolve({ fotoUrls: [], hinweisSprache: "", audioBase64: "" });
+
+    uploadPromise.then(function(fotoRes) {
+      var urls = (fotoRes && fotoRes.fotoUrls) ? fotoRes.fotoUrls : [];
+      var beschreibung = finalText || (aktModus + " (" + anzahlFotos + " Foto(s) hochgeladen)");
+
+      return callBackend("senden", {
+        payload: {
+          mitarbeiter: aktuellerMitarbeiter,
+          kategorie: aktModus,
+          projektId: aktProjektId,
+          projektName: projektMitOrt,
+          text: beschreibung,
+          fotoUrls: urls,
+          gps: gpsCoords
+        }
+      }).then(function(sendRes) {
+        sendBtn.disabled = false;
+        var vorname = aktuellerMitarbeiter.split(" ")[0];
+        var ansage = (fotoRes && fotoRes.hinweisSprache && !finalText)
+          ? fotoRes.hinweisSprache
+          : ((sendRes && sendRes.antwortSprache)
+              ? sendRes.antwortSprache
+              : ("Alles klar " + vorname + "! Dein " + aktModus + (anzahlFotos > 0 ? (" mit " + anzahlFotos + " Foto" + (anzahlFotos > 1 ? "s" : "")) : "") + " liegt sauber in " + projektMitOrt + "."));
+        var audioB64 = (sendRes && sendRes.audioBase64) ? sendRes.audioBase64 : (fotoRes && fotoRes.audioBase64 ? fotoRes.audioBase64 : "");
+
+        zeigeQuittungBanner(
+          "✅ " + aktModus + " angekommen & gespeichert!",
+          ansage
+        );
+        spieleStudioAudio(audioB64, ansage);
+        setzeArbeitsbereichZurueck();
+      });
     }).catch(function(err) {
-      document.getElementById("dialogStatus").innerText = "❌ " + err.message;
+      sendBtn.disabled = false;
+      aktualisiereEinzigenSendeButton();
+      alert("Fehler beim Senden: " + err.message);
     });
   }
 
   // ============================================================================
-  // 5. KRANKMELDUNG & URLAUBSANTRAG
+  // KRANKMELDUNG & URLAUBSANTRAG
   // ============================================================================
   function waehleAbwTyp(typ) {
     aktAbwTyp = typ;
