@@ -1191,13 +1191,14 @@
       return;
     }
 
-    var uploadPromise = (anzahlFotos > 0)
+   var uploadPromise = (anzahlFotos > 0)
       ? callBackend("fotoPairCheck", {
           fotos: gesammelteFotos.map(function(f) { return { base64: f.base64, mime: f.mime }; }),
           mitarbeiter: aktuellerMitarbeiter,
           projektId: aktProjektId,
           projektName: projektMitOrt,
           zweck: aktModus,
+          begleitText: finalText,
           gps: gpsCoords
         })
       : Promise.resolve({ fotoUrls: [], hinweisSprache: "", audioBase64: "" });
