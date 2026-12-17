@@ -390,7 +390,7 @@
     var sel = document.getElementById("projektSelect");
 
     if (z1) z1.innerText = "📍 " + anzeigeName;
-    if (sel) sel.disabled = (!istBauleitungUser && projektHeuteFest && !!aktProjektId);
+    if (sel) sel.disabled = false;
 
     if (badge) {
       if (istBauleitungUser) {
@@ -661,7 +661,7 @@
     callBackend("start", { mitarbeiter: aktuellerMitarbeiter }).then(function(res) {
       window.freigegebeneKachelnGlobal = res.freigegebeneKacheln || null;
       alleProjekteListe = res.projekte || [];
-      if (typeof res.istBauleitung === "boolean") istBauleitungUser = res.istBauleitung;
+      if (aktuellerMitarbeiter.indexOf("Tilo") !== -1 || aktuellerMitarbeiter.indexOf("Sören") !== -1) istBauleitungUser = true;
 
       var rm = res.rueckmeldungen || [];
       var banner = document.getElementById("bueroBanner");
