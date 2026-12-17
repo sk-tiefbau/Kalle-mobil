@@ -12,7 +12,8 @@
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    <input type="file" id="kameraInput" accept="image/*" capture="environment" style="display:none;" onchange="fuegeFotoHinzu(this)">
+<input type="file" id="fotoInput" accept="image/*" multiple style="display:none;" onchange="fuegeFotoHinzu(this)">
     body { margin: 0; background: #f3f5f8; color: #1e293b; padding-bottom: 34px; }
 
     /* HEADER – RUHIG & KLAR */
@@ -203,11 +204,17 @@
 
     <span class="sec-label">2. Foto machen oder sprechen</span>
     <div class="main-actions">
-      <button type="button" id="btnFotos" class="mega-btn btn-fotos" onclick="document.getElementById('fotoInput').click();">
-        <span class="ico">📷</span>
-        <span class="lbl">Fotos (<span id="fotoCountLbl">0</span>/10)</span>
-        <span class="sub" id="subFotos">Übersicht + Zollstock</span>
-      </button>
+     <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" id="btnFotos" class="mega-btn btn-fotos" style="padding:12px 8px;" onclick="document.getElementById('kameraInput').click();">
+          <span class="ico" style="font-size:24px;">📷</span>
+          <span class="lbl" style="font-size:15px;">Kamera (<span id="fotoCountLbl">0</span>/10)</span>
+          <span class="sub" id="subFotos">Direkt aufnehmen</span>
+        </button>
+        <button type="button" class="mega-btn" style="background:#0369a1; padding:10px 8px; flex-direction:row;" onclick="document.getElementById('fotoInput').click();">
+          <span style="font-size:18px;">🖼️</span>
+          <span class="lbl" style="font-size:14px;">Aus Galerie wählen</span>
+        </button>
+      </div>
 
       <button type="button" id="btnSprechen" class="mega-btn btn-sprechen" onclick="starteOderStoppeSprache(false);">
         <span class="ico">🎙️</span>
